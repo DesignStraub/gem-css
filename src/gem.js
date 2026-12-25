@@ -24,8 +24,8 @@ if (saved === 'yin' || saved === 'yang') root.setAttribute('tone', saved)
 if (store.get('gem-still')) root.setAttribute('motion', 'none')
 
 const words = {
-  en: { menu: 'Menu', theme: 'Switch light and dark', copy: 'Copy', copied: 'Copied', back: 'Back', next: 'Next', top: 'Back to top', begin: 'Begin', stop: 'Stop', in: 'Breathe in', out: 'Breathe out', done: 'Well done.', ready: 'Four breaths, whenever you like.', news: 'new', less: 'Less', more: 'More', show: 'Show password', remove: 'Remove', close: 'Close', search: 'Search', none: 'Nothing found', compare: 'Move the dividing line', open: 'Open', days: 'days', hours: 'hours', minutes: 'min', seconds: 'sec', month: 'Next month', before: 'Previous month' },
-  de: { menu: 'Menü', theme: 'Hell und dunkel wechseln', copy: 'Kopieren', copied: 'Kopiert', back: 'Zurück', next: 'Weiter', top: 'Nach oben', begin: 'Beginnen', stop: 'Beenden', in: 'Einatmen', out: 'Ausatmen', done: 'Schön.', ready: 'Vier Atemzüge, wann du magst.', news: 'neu', less: 'Weniger', more: 'Mehr', show: 'Passwort zeigen', remove: 'Entfernen', close: 'Schließen', search: 'Suchen', none: 'Nichts gefunden', compare: 'Trennlinie verschieben', open: 'Öffnen', days: 'Tage', hours: 'Std.', minutes: 'Min.', seconds: 'Sek.', month: 'Nächster Monat', before: 'Voriger Monat' },
+  en: { menu: 'Menu', theme: 'Switch light and dark', copy: 'Copy', copied: 'Copied', back: 'Back', next: 'Next', top: 'Back to top', news: 'new', less: 'Less', more: 'More', show: 'Show password', remove: 'Remove', close: 'Close', search: 'Search', none: 'Nothing found', compare: 'Move the dividing line', days: 'days', hours: 'hours', minutes: 'min', seconds: 'sec', month: 'Next month', before: 'Previous month' },
+  de: { menu: 'Menü', theme: 'Hell und dunkel wechseln', copy: 'Kopieren', copied: 'Kopiert', back: 'Zurück', next: 'Weiter', top: 'Nach oben', news: 'neu', less: 'Weniger', more: 'Mehr', show: 'Passwort zeigen', remove: 'Entfernen', close: 'Schließen', search: 'Suchen', none: 'Nichts gefunden', compare: 'Trennlinie verschieben', days: 'Tage', hours: 'Std.', minutes: 'Min.', seconds: 'Sek.', month: 'Nächster Monat', before: 'Voriger Monat' },
 }
 const say = k => (words[(root.lang || 'en').slice(0, 2)] || words.en)[k] || words.en[k]
 const still = () => root.getAttribute('motion') === 'none' || matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -77,7 +77,8 @@ const num = s => {
 const id = el => el.id || (el.id = 'gem-' + ++uid)
 __WORLD__
 const build = {
-  world,
+  world, stone,
+  cover(el) { el.prepend(make(`<span class="gem-sign" aria-hidden="true">${svg('gem')}</span>`)) },
   pile: el => [...el.children].forEach((c, n) => c.style.setProperty('--n', n)),
   journey(el) { // scrolling down moves sideways
     const pin = make('<div class="gem-pin"><div class="gem-lane"></div></div>'), lane = pin.firstElementChild
@@ -229,22 +230,6 @@ const build = {
       el.style.setProperty('--p', p); el.toggleAttribute('data-on', scrollY > 240)
     }
     addEventListener('scroll', draw, { passive: true }); addEventListener('resize', draw); draw()
-  },
-  breath(el) {
-    const sign = make(`<span class="gem-stone">${svg('gem')}</span>`), text = make('<p role="status"></p>'), b = make('<button type="button" gem="ghost"></button>')
-    let timer, on = false
-    const stop = msg => { on = false; clearTimeout(timer); sign.removeAttribute('data-in'); el.style.setProperty('--part', .1); sign.style.rotate = ''; text.textContent = msg; b.textContent = say('begin') }
-    const step = (n) => {
-      if (n >= 8) return stop(say('done'))
-      const into = n % 2 === 0, part = into ? .4 : .6 // the way out is longer than the way in
-      el.style.setProperty('--part', part)
-      sign.toggleAttribute('data-in', into); sign.style.rotate = (n + 1) * 90 + 'deg'
-      text.textContent = say(into ? 'in' : 'out')
-      timer = setTimeout(() => step(n + 1), ms('--breath') * part)
-    }
-    b.addEventListener('click', () => on ? stop(say('ready')) : (on = true, b.textContent = say('stop'), step(0)))
-    el.append(sign, text, b); stop(say('ready'))
-    doc.addEventListener('gem:lang', () => on || stop(say('ready')))
   },
   number(el) {
     const input = el.querySelector('input'); if (!input) return
@@ -644,7 +629,7 @@ function check(scope = doc) {
       if (attr === 'icon' && el.matches('input, img, textarea, select')) add(el, `<${el.localName}> cannot hold an icon`, 'Wrap it: <span gem="field" icon="search"><input></span>')
     }
   }
-  for (const [k, inner] of Object.entries({ field: 'input, select, textarea', number: 'input[type=number]', tags: 'input', drop: 'input[type=file]', ring: 'progress', gallery: 'img', palette: 'a, .gem-found button', world: 'a', calendar: 'input[type=date]', wizard: 'fieldset', journey: '.gem-lane > *', pile: ':scope > *', plans: ':scope > *', bars: 'tbody td', sort: 'thead th' })) {
+  for (const [k, inner] of Object.entries({ field: 'input, select, textarea', number: 'input[type=number]', tags: 'input', drop: 'input[type=file]', ring: 'progress', gallery: 'img', palette: 'a, .gem-found button', world: 'a', cover: 'h1, h2', calendar: 'input[type=date]', wizard: 'fieldset', journey: '.gem-lane > *', pile: ':scope > *', plans: ':scope > *', bars: 'tbody td', sort: 'thead th' })) {
     $$(`[gem=${k}]`, scope).forEach(el => el.querySelector(inner) || add(el, `gem="${k}" is missing its content`, `Put this inside: ${inner}`))
   }
   $$('[gem=compare]', scope).forEach(el => el.children.length === 3 || add(el, 'gem="compare" needs exactly two children', 'Put two images or two blocks inside'))

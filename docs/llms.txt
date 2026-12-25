@@ -1,9 +1,9 @@
-# GEM CSS 0.4.0
+# GEM CSS 0.5.0
 
 > A black and white web framework with one rhythm. One script, plain HTML, seven attributes. No build step, no class names.
 
 ## Rules
-1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.4.0/dist/gem.js"></script>
+1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.5.0/dist/gem.js"></script>
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
 3. Use only these seven attributes: gem, icon, badge, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
@@ -32,7 +32,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Title</title>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.4.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.5.0/dist/gem.js"></script>
 </head>
 <body>
   <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
@@ -264,6 +264,11 @@ gem="split": Two halves, stacked on phones.
 </div>
 ```
 
+gem="cover": The large opening with the sign. The headline is always the opposite of what lies behind it. Keep it to two to five words.
+```html
+<div gem="cover" style="--tall:460px"><h2>Two tones, one rhythm.</h2></div>
+```
+
 gem="hero": The centred opening of a page.
 ```html
 <div gem="hero" style="min-height:300px">
@@ -274,16 +279,19 @@ gem="hero": The centred opening of a page.
 ```
 
 ### Navigation
-gem="world" (only on nav): A map to walk through. Each link becomes a place, the stone hops along the path, then the page closes and opens like a gate. Click a place, use the arrow keys, or the buttons below. Three to twelve links; `aria-current` sets where the walk begins.
+gem="world": A small world as navigation, and a complete head for a page. Every link in the `nav` becomes an island, the stone hops across, then the page closes and opens like a gate. Click an island or use the arrow keys. A heading and a paragraph on top are optional. Three to ten links; `aria-current` sets where the walk begins, `--tall` the height.
 ```html
-<nav gem="world" aria-label="Map">
-  <a href="#buttons" icon="play">Buttons</a>
-  <a href="#forms" icon="edit">Forms</a>
-  <a href="#navigation" icon="map">Navigation</a>
-  <a href="#content" icon="book">Content</a>
-  <a href="#motion" icon="wind">Motion</a>
-  <a href="#icons" icon="star">Icons</a>
-</nav>
+<header gem="world" style="--tall:640px">
+  <h2>Where to?</h2>
+  <p>Pick an island.</p>
+  <nav aria-label="World">
+    <a href="#buttons" icon="play">Buttons</a>
+    <a href="#forms" icon="edit">Forms</a>
+    <a href="#content" icon="book">Content</a>
+    <a href="#motion" icon="wind">Motion</a>
+    <a href="#icons" icon="star">Icons</a>
+  </nav>
+</header>
 ```
 
 gem="bar": The top bar. On phones the links fold into a menu.
@@ -437,6 +445,11 @@ gem="list" (only on ul, ol): Rows with an icon in front and something at the end
   <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
   <li icon="mail">Messages <span gem="badge">5</span></li>
 </ul>
+```
+
+gem="stone": A cut stone in real 3D. Drag to spin it, tap to break it, and it pulls itself together again. It also turns with the scroll. `--size` sets its width.
+```html
+<div gem="stone" aria-label="A cut stone"></div>
 ```
 
 gem="pile": Cards that stack up on each other while you scroll.
@@ -616,18 +629,13 @@ Tooltip with `tip`, short message with `GEM.toast()`.
 
 gem="banner": A line at the very top of the page, before the `bar`. Visitors can close it. With an `id` it stays closed.
 ```html
-<div gem="banner" icon="spark"><p>Version 0.4 is here. <a href="#content">See what is new</a></p></div>
+<div gem="banner" icon="spark"><p>Version 0.5 is here. <a href="#content">See what is new</a></p></div>
 ```
 
 gem="loader": Waiting. For content that is still loading, put `aria-busy="true"` on it.
 ```html
 <span gem="loader">Loading</span>
 <p aria-busy="true">This text is still loading.</p>
-```
-
-gem="breath": A pause for your visitors: four breaths, in 40 %, out 60 %.
-```html
-<div gem="breath"></div>
 ```
 
 ## Adjust

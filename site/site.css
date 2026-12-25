@@ -1,11 +1,6 @@
 .lang { font-size: 14px; }
 .kicker { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 14px; }
 
-/* the opening: a headline that is always the opposite of what lies behind it */
-.open { position: relative; display: grid; place-items: center; min-height: min(86vh, 820px); padding-block: 20px 60px !important; text-align: center; isolation: isolate; background: var(--pure-2); overflow: clip; }
-.open .disc { grid-area: 1/1; width: min(92vw, 720px); aspect-ratio: 1; color: var(--pure); }
-.open .disc .gem-i { display: block; width: 100%; height: 100%; stroke-width: .12; }
-.open h1 { grid-area: 1/1; z-index: 1; color: #fff; mix-blend-mode: difference; font-size: clamp(42px, 9.2vw, 124px); max-width: 11ch; margin: 0; }
 .under { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 22px; text-align: center; padding-block: 0 80px; background: var(--pure-2); }
 .under p { font-size: clamp(18px, 1.7vw, 22px); max-width: 48ch; color: var(--ink-2); margin: 0; }
 .under pre { max-width: 100%; margin: 0; text-align: left; }
@@ -58,3 +53,5 @@ button.mo:hover { background: var(--surface-2); }
 .scrolls h3 { font-family: var(--mono); font-size: clamp(20px, 3vw, 32px); }
 .ex .demo > :is(time, figure, span[gem=marquee]) { flex: 1 1 100%; margin: 0; } .ex .demo time[gem=countdown] { flex: none; }
 .ex .demo [gem=tree] { max-width: 340px; }
+.ex .demo [gem=stone] { max-width: 320px; }
+.ex .demo :is([gem=world], [gem=cover]) { border-radius: var(--r-lg); border: 1px solid var(--line); }

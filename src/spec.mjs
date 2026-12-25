@@ -78,6 +78,7 @@ export const groups = [
   <div><h3>Left</h3><p>Text on one side.</p></div>
   <div gem="card">Picture on the other.</div>
 </div>`],
+    ['cover', '', 'The large opening with the sign. The headline is always the opposite of what lies behind it. Keep it to two to five words.', 'Der große Auftakt mit dem Zeichen. Die Überschrift ist immer das Gegenteil von dem, was hinter ihr liegt. Zwei bis fünf Wörter genügen.', `<div gem="cover" style="--tall:460px"><h2>Two tones, one rhythm.</h2></div>`],
     ['hero', '', 'The centred opening of a page.', 'Der zentrierte Anfang einer Seite.', `<div gem="hero" style="min-height:300px">
   <h2>One clear sentence</h2>
   <p>And one that explains it.</p>
@@ -85,14 +86,17 @@ export const groups = [
 </div>`],
   ] },
   { id: 'navigation', en: 'Navigation', de: 'Navigation', items: [
-    ['world', 'nav', 'A map to walk through. Each link becomes a place, the stone hops along the path, then the page closes and opens like a gate. Click a place, use the arrow keys, or the buttons below. Three to twelve links; <code>aria-current</code> sets where the walk begins.', 'Eine Karte zum Durchlaufen. Jeder Link wird ein Ort, der Stein hüpft den Weg entlang, dann schließt und öffnet sich die Seite wie ein Tor. Klick einen Ort an, nimm die Pfeiltasten oder die Knöpfe darunter. Drei bis zwölf Links; <code>aria-current</code> setzt den Startpunkt.', `<nav gem="world" aria-label="Map">
-  <a href="#buttons" icon="play">Buttons</a>
-  <a href="#forms" icon="edit">Forms</a>
-  <a href="#navigation" icon="map">Navigation</a>
-  <a href="#content" icon="book">Content</a>
-  <a href="#motion" icon="wind">Motion</a>
-  <a href="#icons" icon="star">Icons</a>
-</nav>`],
+    ['world', '', 'A small world as navigation, and a complete head for a page. Every link in the <code>nav</code> becomes an island, the stone hops across, then the page closes and opens like a gate. Click an island or use the arrow keys. A heading and a paragraph on top are optional. Three to ten links; <code>aria-current</code> sets where the walk begins, <code>--tall</code> the height.', 'Eine kleine Welt als Navigation und ein fertiger Seitenkopf. Jeder Link im <code>nav</code> wird eine Insel, der Stein hüpft hinüber, dann schließt und öffnet sich die Seite wie ein Tor. Klick eine Insel an oder nimm die Pfeiltasten. Überschrift und Absatz darüber sind freiwillig. Drei bis zehn Links; <code>aria-current</code> setzt den Startpunkt, <code>--tall</code> die Höhe.', `<header gem="world" style="--tall:640px">
+  <h2>Where to?</h2>
+  <p>Pick an island.</p>
+  <nav aria-label="World">
+    <a href="#buttons" icon="play">Buttons</a>
+    <a href="#forms" icon="edit">Forms</a>
+    <a href="#content" icon="book">Content</a>
+    <a href="#motion" icon="wind">Motion</a>
+    <a href="#icons" icon="star">Icons</a>
+  </nav>
+</header>`],
     ['bar', '', 'The top bar. On phones the links fold into a menu.', 'Die obere Leiste. Am Handy klappen die Links in ein Menü.', `<header gem="bar">
   <a href="#navigation" icon="gem">Name</a>
   <nav><a href="#navigation" aria-current="page">Work</a><a href="#navigation">About</a></nav>
@@ -171,6 +175,7 @@ export const groups = [
   <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
   <li icon="mail">Messages <span gem="badge">5</span></li>
 </ul>`],
+    ['stone', '', 'A cut stone in real 3D. Drag to spin it, tap to break it, and it pulls itself together again. It also turns with the scroll. <code>--size</code> sets its width.', 'Ein geschliffener Stein in echtem 3D. Ziehen dreht ihn, Antippen lässt ihn zerspringen, dann fügt er sich wieder zusammen. Auch beim Scrollen dreht er sich. <code>--size</code> setzt die Breite.', `<div gem="stone" aria-label="A cut stone"></div>`],
     ['pile', '', 'Cards that stack up on each other while you scroll.', 'Karten, die sich beim Scrollen übereinanderlegen.', `<div gem="pile">
   <div gem="card"><h3>First</h3><p>Keep scrolling.</p></div>
   <div gem="card" tone="yin"><h3>Second</h3><p>It slides over the first.</p></div>
@@ -263,10 +268,9 @@ export const groups = [
 </dialog>`],
     ['', '', 'Tooltip with <code>tip</code>, short message with <code>GEM.toast()</code>.', 'Tooltip mit <code>tip</code>, kurze Meldung mit <code>GEM.toast()</code>.', `<button gem="ghost" tip="I am a tooltip">Point at me</button>
 <button onclick="GEM.toast('Saved', { icon: 'check' })">Show toast</button>`],
-    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.4 is here. <a href="#content">See what is new</a></p></div>`],
+    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.5 is here. <a href="#content">See what is new</a></p></div>`],
     ['loader', '', 'Waiting. For content that is still loading, put <code>aria-busy="true"</code> on it.', 'Warten. Inhalt, der noch lädt, bekommt <code>aria-busy="true"</code>.', `<span gem="loader">Loading</span>
 <p aria-busy="true">This text is still loading.</p>`],
-    ['breath', '', 'A pause for your visitors: four breaths, in 40 %, out 60 %.', 'Eine Pause für Besucher: vier Atemzüge, 40 % ein, 60 % aus.', `<div gem="breath"></div>`],
   ] },
 ]
 
