@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="gem.js"></script>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<title>GEM CSS: two tones, one rhythm</title>
+<meta name="description" content="A black and white web framework for people and AIs. One script, plain HTML, six attributes, icons that move.">
+</head>
+<body>
+<header gem="bar">
+  <a href="./" icon="gem">GEM CSS</a>
+  <nav><a href="docs.html" data-de="Doku">Docs</a><a href="docs.html#icons">Icons</a><a href="./#ai" data-de="Für KI">For AI</a><a href="https://github.com/DesignStraub/gem-css">GitHub</a></nav>
+  <button gem="quiet" class="lang" aria-label="Auf Deutsch umschalten">DE</button>
+  <button gem="theme"></button>
+</header>
+<main>
+  <section class="open"><span class="gem-coin disc" motion="turn"></span><h1 data-de="Zwei Töne, ein Rhythmus.">Two tones, one rhythm.</h1></section>
+  <section class="under" style="border:0">
+    <p data-de="GEM ist ein Web-Framework in Schwarz und Weiß. Ein Skript, normales HTML, und Icons, die sich von selbst bewegen.">GEM is a web framework in black and white. One script, plain HTML, and icons that move on their own.</p>
+    <div gem="row" style="justify-content:center"><a gem="yinyang" href="docs.html" data-de="Zur Doku">Read the docs</a><a gem="ghost" href="#ai" icon="robot"><span data-de="Für deine KI">For your AI</span></a></div>
+    <pre><code>{{TAG}}</code></pre>
+  </section>
+
+  <section>
+    <div gem="split">
+      <div>
+        <h2 data-de="So wenig schreibst du">This is all you write</h2>
+        <p data-de="Kein SVG im Code, keine Klassen, kein Build. Fahr über die Buttons.">No SVG in your code, no classes, no build step. Move over the buttons.</p>
+        <div gem="row">
+          <button gem="yinyang">Balance</button>
+          <button icon="heart" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">Like</button>
+          <button gem="ghost" icon="play" aria-pressed="false" aria-label="Play" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"></button>
+        </div>
+      </div>
+      <pre><code>&lt;button gem="yinyang"&gt;Balance&lt;/button&gt;
+&lt;button icon="heart"&gt;Like&lt;/button&gt;
+&lt;button icon="play" aria-label="Play"&gt;&lt;/button&gt;</code></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-de="Sechs Attribute, sonst nichts">Six attributes, nothing else</h2>
+    <dl class="six">
+      <div><dt>gem</dt><dd data-de="Was es ist: card, tabs, bar, yinyang …">What it is: card, tabs, bar, yinyang …</dd></div>
+      <div><dt>icon</dt><dd data-de="Eines von {{COUNT}} Icons, die sich bewegen">One of {{COUNT}} icons that move</dd></div>
+      <div><dt>motion</dt><dd data-de="Wie es ankommt oder atmet: rise, ink, breathe …">How it arrives or breathes: rise, ink, breathe …</dd></div>
+      <div><dt>tone</dt><dd data-de="yin ist dunkel, yang ist hell, überall auf der Seite">yin is dark, yang is light, anywhere on the page</dd></div>
+      <div><dt>tip</dt><dd data-de="Ein Tooltip">A tooltip</dd></div>
+      <div><dt>aria-*</dt><dd data-de="Zustände. aria-pressed füllt das Herz, aria-expanded macht aus dem Menü ein Kreuz.">States. aria-pressed fills the heart, aria-expanded turns the menu into a cross.</dd></div>
+    </dl>
+  </section>
+
+  <section tone="yin">
+    <div gem="split">
+      <div>
+        <h2 data-de="Alles folgt einem Atemzug">Everything follows one breath</h2>
+        <p data-de="Jede Dauer in GEM ist ein Bruchteil von <code>--breath</code>. Ein Wert ändert das Tempo der ganzen Seite.">Every duration in GEM is a fraction of <code>--breath</code>. One value changes the pace of the whole page.</p>
+        <p data-de="Dinge erscheinen nacheinander, nie alle auf einmal. Dauerbewegung hat immer nur ein Element, und nach wenigen Atemzügen wird es still.">Things arrive one after another, never all at once. Only one element keeps moving at a time, and after a few breaths it rests.</p>
+        <label><span><span data-de="Ein Atemzug">One breath</span>: <span id="rhythm-out">8 s</span></span><input id="rhythm" type="range" min="3" max="14" value="8"></label>
+      </div>
+      <div gem="breath"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-de="{{COUNT}} Icons, die sich bewegen">{{COUNT}} icons that move</h2>
+    <p data-de="Die Glocke schwingt, das Auge blinzelt, der Brief faltet sich. Ein Klick kopiert das Attribut.">The bell swings, the eye blinks, the letter folds. A click copies the attribute.</p>
+    <div class="wall bare">{{ICONS}}</div>
+  </section>
+
+  <section id="ai" tone="yin">
+    <div gem="split">
+      <div>
+        <h2 data-de="Gemacht für deine KI">Made for your AI</h2>
+        <p data-de="Die ganze Sprache steht in einer Datei, <a href=&quot;llms.txt&quot;>llms.txt</a>. Danach prüft <code>GEM.check()</code> die Seite und sagt in klaren Worten, was zu ändern ist.">The whole language fits in one file, <a href="llms.txt">llms.txt</a>. Then <code>GEM.check()</code> looks at the page and says in plain words what to change.</p>
+        <button id="prompt" icon="copy"><span data-de="Prompt kopieren">Copy the prompt</span></button>
+      </div>
+      <div gem="stack">
+        <pre><code id="prompt-text">Build the page with GEM CSS.
+Read https://designstraub.github.io/gem-css/llms.txt first
+and use only what is listed there.
+When done, run GEM.check() and fix until it returns [].</code></pre>
+        <pre><code>GEM.check()
+// problem: icon="hart" does not exist
+// fix:     Did you mean icon="heart"?</code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS {{VERSION}}, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
+<button gem="enso"></button>
+</body>
+</html>

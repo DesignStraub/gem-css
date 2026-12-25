@@ -1,0 +1,12 @@
+{
+  "name": "gem-css",
+  "version": "0.1.0",
+  "description": "A black and white web framework with one rhythm. One script, plain HTML, six attributes.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/gem.js",
+  "files": ["dist", "llms.txt"],
+  "homepage": "https://designstraub.github.io/gem-css/",
+  "repository": { "type": "git", "url": "git+https://github.com/DesignStraub/gem-css.git" },
+  "scripts": { "build": "node build.mjs" }
+}

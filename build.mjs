@@ -1,0 +1,114 @@
+// node build.mjs  → dist/gem.js, docs/ (GitHub Pages) and llms.txt. No dependencies.
+import { readFileSync as read, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
+import icons from './src/icons.mjs'
+import { groups, motions, tones } from './src/spec.mjs'
+
+const { version } = JSON.parse(read('package.json', 'utf8'))
+const CDN = `https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@${version}/dist/gem.js`
+const TAG = `<script src="${CDN}"></script>`
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+const items = groups.flatMap(g => g.items)
+
+// ---------- gem.js
+const css = read('src/gem.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim()
+const names = { gem: Object.fromEntries(items.filter(i => i[0]).map(i => [i[0], i[1]])), motion: [...motions.map(m => m[0]), 'none'], tone: tones.map(t => t[0]) }
+const fill = { __CSS__: JSON.stringify(css), __ICONS__: JSON.stringify(icons), __NAMES__: JSON.stringify(names), __VERSION__: version }
+const js = read('src/gem.js', 'utf8').replace(/__(CSS|ICONS|NAMES|VERSION)__/g, m => fill[m])
+mkdirSync('dist', { recursive: true }); mkdirSync('docs', { recursive: true })
+writeFileSync('dist/gem.js', js); writeFileSync('docs/gem.js', js)
+const size = Math.round(gzipSync(js).length / 1024)
+
+// ---------- llms.txt
+const plain = s => s.replace(/<\/?code>/g, '`').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+const llms = `# GEM CSS ${version}
+
+> A black and white web framework with one rhythm. One script, plain HTML, six attributes. No build step, no class names.
+
+## Rules
+1. Put this first in <head>, without defer or async: ${TAG}
+2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
+3. Use only these six attributes: gem, icon, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
+4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
+5. No colours. Use the variables --paper, --surface, --ink, --ink-2, --line. For contrast use tone="yin" (dark) or tone="yang" (light) on a section.
+6. Icons come only from the list below. Never paste SVG for them. An icon-only button needs aria-label.
+7. Use motion sparingly: at most one ambient motion per section. GEM queues arrivals and stops ambient motion after a few breaths.
+8. When done, run GEM.check() in the console. It returns [{ problem, fix, html }]. Fix until it returns [].
+
+## Good to know
+- Everything, tables and forms included, adapts to tone and to dark mode by itself.
+- <dialog> and popover menus may sit anywhere in <body>; next to the button that opens them is fine.
+- A form in a dialog: <form method="dialog"> closes the dialog on submit without sending anything. To send, use a normal action and method. A <button> inside a form submits; other buttons in it need type="button".
+- gem="yinyang" already shows the coin, so do not combine it with icon.
+- Footer: plain text and links. For columns use <div gem="grid"> inside it.
+- Headings go outside gem="tabs", which contains only <section aria-label="Tab title">. The aria-label is what visitors see on the tab.
+
+## Skeleton
+\`\`\`html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Title</title>
+  ${TAG}
+</head>
+<body>
+  <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
+  <main>
+    <section gem="hero"><h1 motion="words">One clear sentence</h1><p>One that explains it.</p><a gem="yinyang" href="#work">See the work</a></section>
+    <section id="work"><h2>Work</h2><div gem="grid"><a gem="card" href="/a" icon="leaf" motion="rise"><h3>Project</h3><p>Text</p></a></div></section>
+    <section tone="yin"><h2>A dark section</h2></section>
+  </main>
+  <footer>© Name</footer>
+</body>
+</html>
+\`\`\`
+
+## icon="…"
+On button, a, summary, headings, p, li, card, chip, note, or an empty <span icon="…">. Moves on hover and focus.
+${Object.keys(icons).join(', ')}
+States: aria-pressed="true" or aria-expanded="true" on the button turns menu into a cross, play into pause, sun into moon, opens lock, fills heart, star and bookmark.
+
+## motion="…"
+${motions.map(m => `- ${m[0]} (${m[1]}): ${m[2]}`).join('\n')}
+- none: on <html>, stops everything
+
+## tone="…"
+- yin: dark. yang: light. On <html> or any element. Without it the page follows the system.
+
+## tip="…"
+A tooltip with this text. It does not replace aria-label.
+
+## gem="…"
+${groups.map(g => `### ${g.en}\n${g.items.map(i => `${i[0] ? `gem="${i[0]}"${i[1] ? ` (only on ${i[1]})` : ''}: ` : ''}${plain(i[2])}\n\`\`\`html\n${i[4]}\n\`\`\``).join('\n\n')}`).join('\n\n')}
+
+## Adjust
+:root { --breath: 8s; --r: 14px; --width: 1120px; --font: …; --ink: …; --paper: … }
+All durations are fractions of --breath. GEM sits in @layer gem, so any normal CSS rule of yours wins.
+
+## JavaScript
+GEM.toast(text, { icon, time }), GEM.theme('yin' | 'yang' | 'auto'), GEM.still(true | false), GEM.check(), GEM.icons, GEM.svg(name)
+`
+writeFileSync('llms.txt', llms); writeFileSync('docs/llms.txt', llms)
+
+// ---------- docs
+const t = (en, de, tag = 'span', more = '') => `<${tag}${more} data-de="${attr(de)}">${en}</${tag}>`
+const example = i => `<article class="ex"${i[0] ? ` id="gem-${i[0]}"` : ''}>
+<div>${i[0] ? `<h3><code>gem="${i[0]}"</code></h3>` : ''}${t(i[2], i[3], 'p')}</div>
+<div class="demo">${i[0] === 'enso' ? '' : i[4]}</div>
+<pre><code>${esc(i[4])}</code></pre></article>`
+const parts = {
+  TAG: esc(TAG), VERSION: version, SIZE: size, COUNT: Object.keys(icons).length,
+  NAV: [...groups.map(g => [g.id, g.en, g.de]), ['motion', 'Motion', 'Bewegung'], ['icons', 'Icons', 'Icons'], ['adjust', 'Adjust', 'Anpassen']].map(g => `<a href="#${g[0]}" data-de="${g[2]}">${g[1]}</a>`).join(''),
+  GROUPS: groups.map(g => `<section id="${g.id}">${t(g.en, g.de, 'h2')}${g.items.map(example).join('\n')}</section>`).join('\n'),
+  MOTIONS: motions.map(m => `<button gem="card" class="mo" data-motion="${m[0]}"><span class="stage">${m[0] === 'draw' ? '<span icon="enso"></span>' : m[0] === 'words' ? '<span>one by one</span>' : '<span class="gem-coin"></span>'}</span><b>${m[0]}</b>${t(m[2], m[3], 'small')}</button>`).join(''),
+  ICONS: Object.keys(icons).map(n => `<button gem="quiet" class="ic" data-name="${n}" icon="${n}"><span>${n}</span></button>`).join(''),
+}
+for (const f of readdirSync('site')) {
+  if (!f.endsWith('.html')) { copyFileSync(`site/${f}`, `docs/${f}`); continue }
+  writeFileSync(`docs/${f}`, read(`site/${f}`, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in parts)) throw Error('unknown ' + k); return parts[k] }))
+}
+writeFileSync('docs/.nojekyll', '')
+console.log(`gem.js ${version}: ${Math.round(js.length / 1024)} KB, ${size} KB gzip, ${Object.keys(icons).length} icons, ${Object.keys(names.gem).length} gem values`)

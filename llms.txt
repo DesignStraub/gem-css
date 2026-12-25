@@ -1,0 +1,343 @@
+# GEM CSS 0.1.0
+
+> A black and white web framework with one rhythm. One script, plain HTML, six attributes. No build step, no class names.
+
+## Rules
+1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.1.0/dist/gem.js"></script>
+2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
+3. Use only these six attributes: gem, icon, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
+4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
+5. No colours. Use the variables --paper, --surface, --ink, --ink-2, --line. For contrast use tone="yin" (dark) or tone="yang" (light) on a section.
+6. Icons come only from the list below. Never paste SVG for them. An icon-only button needs aria-label.
+7. Use motion sparingly: at most one ambient motion per section. GEM queues arrivals and stops ambient motion after a few breaths.
+8. When done, run GEM.check() in the console. It returns [{ problem, fix, html }]. Fix until it returns [].
+
+## Good to know
+- Everything, tables and forms included, adapts to tone and to dark mode by itself.
+- <dialog> and popover menus may sit anywhere in <body>; next to the button that opens them is fine.
+- A form in a dialog: <form method="dialog"> closes the dialog on submit without sending anything. To send, use a normal action and method. A <button> inside a form submits; other buttons in it need type="button".
+- gem="yinyang" already shows the coin, so do not combine it with icon.
+- Footer: plain text and links. For columns use <div gem="grid"> inside it.
+- Headings go outside gem="tabs", which contains only <section aria-label="Tab title">. The aria-label is what visitors see on the tab.
+
+## Skeleton
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Title</title>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.1.0/dist/gem.js"></script>
+</head>
+<body>
+  <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
+  <main>
+    <section gem="hero"><h1 motion="words">One clear sentence</h1><p>One that explains it.</p><a gem="yinyang" href="#work">See the work</a></section>
+    <section id="work"><h2>Work</h2><div gem="grid"><a gem="card" href="/a" icon="leaf" motion="rise"><h3>Project</h3><p>Text</p></a></div></section>
+    <section tone="yin"><h2>A dark section</h2></section>
+  </main>
+  <footer>© Name</footer>
+</body>
+</html>
+```
+
+## icon="…"
+On button, a, summary, headings, p, li, card, chip, note, or an empty <span icon="…">. Moves on hover and focus.
+arrow-right, arrow-left, arrow-up, arrow-down, chevron-right, chevron-down, external, refresh, menu, plus, minus, close, check, search, edit, trash, copy, download, upload, share, link, logout, filter, play, image, camera, mic, sound, heart, star, bookmark, spark, info, warning, home, user, users, mail, bell, calendar, clock, settings, eye, lock, phone, pin, file, folder, code, terminal, globe, chat, cart, cube, robot, sun, moon, leaf, lotus, wind, drop, mountain, coffee, enso, yinyang, gem
+States: aria-pressed="true" or aria-expanded="true" on the button turns menu into a cross, play into pause, sun into moon, opens lock, fills heart, star and bookmark.
+
+## motion="…"
+- rise (arrival): Comes up from below
+- fade (arrival): Appears
+- unfold (arrival): Opens from top to bottom
+- ink (arrival): Spreads like ink on paper
+- words (arrival): Text arrives word by word (plain text only)
+- draw (arrival): Draws the lines of an SVG inside, or of an icon
+- breathe (ambient): Grows and settles with the breath
+- float (ambient): Lifts and sinks
+- turn (ambient): One slow turn
+- ripple (ambient): Sends out rings
+- none: on <html>, stops everything
+
+## tone="…"
+- yin: dark. yang: light. On <html> or any element. Without it the page follows the system.
+
+## tip="…"
+A tooltip with this text. It does not replace aria-label.
+
+## gem="…"
+### Buttons
+A plain button is already finished. Add `icon` for a moving icon.
+```html
+<button>Save</button>
+<button icon="heart">Like</button>
+<button icon="arrow-right">Continue</button>
+<button icon="bell" aria-label="Notifications"></button>
+<button disabled>Disabled</button>
+<button aria-busy="true">Saving</button>
+```
+
+gem="yinyang" (only on button, a): The signature button. The coin rolls across and everything behind it turns into its opposite.
+```html
+<button gem="yinyang">Find your balance</button>
+<button gem="yinyang" aria-pressed="true">Rolled</button>
+```
+
+gem="ghost" (only on button, a): Outline only, for the second choice.
+```html
+<button gem="ghost">Cancel</button>
+```
+
+gem="quiet" (only on button, a): No outline, for toolbars.
+```html
+<button gem="quiet" icon="edit">Edit</button>
+<button gem="quiet" icon="trash" aria-label="Delete" tip="Delete"></button>
+```
+
+gem="button" (only on a): Makes a link look like a button.
+```html
+<a gem="button" href="#buttons" icon="download">Download</a>
+```
+
+gem="theme" (only on button): Switches light and dark. The choice is remembered.
+```html
+<button gem="theme"></button>
+```
+
+### Forms
+Wrap each field in a label. Nothing else is needed.
+```html
+<form>
+  <label>Name <input name="name" placeholder="Ada"></label>
+  <label>Email <input type="email" name="email" required> <small>Only for the reply.</small></label>
+  <label>Topic <select name="topic"><option>Question</option><option>Idea</option></select></label>
+  <label>Message <textarea name="message"></textarea></label>
+  <label><input type="checkbox" checked> Send me a copy</label>
+  <button type="button" icon="mail">Send</button>
+</form>
+```
+
+gem="switch" (only on input[type=checkbox]): A checkbox as a rolling switch.
+```html
+<label><input type="checkbox" gem="switch" checked> Quiet mode</label>
+```
+
+gem="choice" (only on fieldset): A few options side by side.
+```html
+<fieldset gem="choice">
+  <legend>View</legend>
+  <label><input type="radio" name="view" checked> Day</label>
+  <label><input type="radio" name="view"> Week</label>
+  <label><input type="radio" name="view"> Month</label>
+</fieldset>
+```
+
+Range, progress and file.
+```html
+<label>Volume <input type="range" value="40"></label>
+<label>Upload <progress value="65" max="100"></progress></label>
+<label>File <input type="file"></label>
+```
+
+### Layout
+gem="grid": Equal columns that wrap on their own. `--min` sets the smallest width.
+```html
+<div gem="grid" style="--min:180px">
+  <div gem="card">One</div>
+  <div gem="card">Two</div>
+  <div gem="card">Three</div>
+</div>
+```
+
+gem="row": Things in a line.
+```html
+<div gem="row">
+  <button>Yes</button>
+  <button gem="ghost">No</button>
+</div>
+```
+
+gem="stack": Things below each other, evenly spaced.
+```html
+<div gem="stack">
+  <div gem="card">First</div>
+  <div gem="card">Second</div>
+</div>
+```
+
+gem="split": Two halves, stacked on phones.
+```html
+<div gem="split">
+  <div><h3>Left</h3><p>Text on one side.</p></div>
+  <div gem="card">Picture on the other.</div>
+</div>
+```
+
+gem="hero": The centred opening of a page.
+```html
+<div gem="hero" style="min-height:300px">
+  <h2>One clear sentence</h2>
+  <p>And one that explains it.</p>
+  <button gem="yinyang">Begin</button>
+</div>
+```
+
+### Navigation
+gem="bar": The top bar. On phones the links fold into a menu.
+```html
+<header gem="bar">
+  <a href="#navigation" icon="gem">Name</a>
+  <nav><a href="#navigation" aria-current="page">Work</a><a href="#navigation">About</a></nav>
+  <button gem="theme"></button>
+</header>
+```
+
+gem="tabs": Each section becomes a tab, titled by its `aria-label`.
+```html
+<div gem="tabs">
+  <section aria-label="Morning">Tea and light.</section>
+  <section aria-label="Noon">A short walk.</section>
+  <section aria-label="Evening">Quiet.</section>
+</div>
+```
+
+gem="menu" (only on [popover]): A dropdown. Built on the native popover.
+```html
+<button popovertarget="more" gem="ghost" icon="chevron-down">More</button>
+<div popover gem="menu" id="more">
+  <button icon="edit">Edit</button>
+  <button icon="copy">Duplicate</button>
+  <hr>
+  <button icon="trash">Delete</button>
+</div>
+```
+
+gem="path" (only on nav): Where am I? Breadcrumbs.
+```html
+<nav gem="path" aria-label="Breadcrumb"><ol>
+  <li><a href="#navigation">Home</a></li>
+  <li><a href="#navigation">Projects</a></li>
+  <li aria-current="page">GEM</li>
+</ol></nav>
+```
+
+gem="pages" (only on nav): Page numbers.
+```html
+<nav gem="pages" aria-label="Pages">
+  <a href="#navigation">1</a>
+  <a href="#navigation" aria-current="page">2</a>
+  <a href="#navigation">3</a>
+</nav>
+```
+
+gem="enso" (only on button): A circle that closes while you read. A click leads back up. It sits in the bottom right corner of this page.
+```html
+<button gem="enso"></button>
+```
+
+### Content
+gem="card": A surface. On a link the whole card is clickable.
+```html
+<div gem="grid">
+  <a gem="card" href="#content" icon="leaf"><h3>Grow</h3><p>The whole card is a link.</p></a>
+  <div gem="card" icon="mountain"><h3>Rest</h3><p>This one just sits there.</p></div>
+</div>
+```
+
+gem="chip": A small label.
+```html
+<span gem="chip">New</span>
+<span gem="chip" icon="check">Tested</span>
+```
+
+gem="note": Something worth noticing.
+```html
+<div gem="note" icon="info"><b>Good to know</b><p>Notes keep their icon on the left.</p></div>
+```
+
+gem="stat": One number, large.
+```html
+<div gem="grid" style="--min:120px">
+  <div gem="stat"><b>6</b> attributes</div>
+  <div gem="stat"><b>1</b> file</div>
+</div>
+```
+
+gem="steps" (only on ol): A path in order, alternating between the two tones.
+```html
+<ol gem="steps">
+  <li><h4>Load</h4><p>One script tag.</p></li>
+  <li><h4>Write</h4><p>Plain HTML.</p></li>
+  <li><h4>Check</h4><p>GEM.check() tells you what is off.</p></li>
+</ol>
+```
+
+gem="avatar": A round picture, or initials.
+```html
+<span gem="avatar">AL</span>
+```
+
+gem="carousel": Slides that snap. The arrows are added for you.
+```html
+<div gem="carousel" style="--min:220px">
+  <div gem="card">Spring</div>
+  <div gem="card">Summer</div>
+  <div gem="card">Autumn</div>
+  <div gem="card">Winter</div>
+</div>
+```
+
+Accordion, table, quote and code are plain HTML.
+```html
+<details><summary>What is GEM?</summary><p>A framework in two tones.</p></details>
+<table>
+  <thead><tr><th>Phase</th><th>Share of a breath</th></tr></thead>
+  <tbody><tr><td>In</td><td>40 %</td></tr><tr><td>Out</td><td>60 %</td></tr></tbody>
+</table>
+<blockquote>Less, but on purpose.</blockquote>
+```
+
+### Layers and feedback
+A dialog is a native `<dialog>`, opened by a button without any script.
+```html
+<button commandfor="hello" command="show-modal">Open dialog</button>
+<dialog id="hello" aria-labelledby="hello-title">
+  <h3 id="hello-title">Hello</h3>
+  <p>Esc, the button or a click outside closes me.</p>
+  <button commandfor="hello" command="close">Close</button>
+</dialog>
+```
+
+gem="drawer" (only on dialog): The same dialog, sliding in from the side.
+```html
+<button commandfor="side" command="show-modal" gem="ghost">Open drawer</button>
+<dialog gem="drawer" id="side" aria-label="Side panel">
+  <h3>Side panel</h3>
+  <button commandfor="side" command="close" gem="ghost">Close</button>
+</dialog>
+```
+
+Tooltip with `tip`, short message with `GEM.toast()`.
+```html
+<button gem="ghost" tip="I am a tooltip">Point at me</button>
+<button onclick="GEM.toast('Saved', { icon: 'check' })">Show toast</button>
+```
+
+gem="loader": Waiting. For content that is still loading, put `aria-busy="true"` on it.
+```html
+<span gem="loader">Loading</span>
+<p aria-busy="true">This text is still loading.</p>
+```
+
+gem="breath": A pause for your visitors: four breaths, in 40 %, out 60 %.
+```html
+<div gem="breath"></div>
+```
+
+## Adjust
+:root { --breath: 8s; --r: 14px; --width: 1120px; --font: …; --ink: …; --paper: … }
+All durations are fractions of --breath. GEM sits in @layer gem, so any normal CSS rule of yours wins.
+
+## JavaScript
+GEM.toast(text, { icon, time }), GEM.theme('yin' | 'yang' | 'auto'), GEM.still(true | false), GEM.check(), GEM.icons, GEM.svg(name)

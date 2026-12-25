@@ -1,0 +1,45 @@
+// language switch: English lives in the HTML, German in data-de
+const set = lang => {
+  document.documentElement.lang = lang
+  for (const el of document.querySelectorAll('[data-de]')) {
+    el.dataset.en ??= el.innerHTML
+    el.innerHTML = lang === 'de' ? el.dataset.de : el.dataset.en
+  }
+  const b = document.querySelector('.lang')
+  b.textContent = lang === 'de' ? 'EN' : 'DE'
+  b.setAttribute('aria-label', lang === 'de' ? 'Switch to English' : 'Auf Deutsch umschalten')
+  document.dispatchEvent(new Event('gem:lang'))
+}
+document.querySelector('.lang').addEventListener('click', () => {
+  const lang = document.documentElement.lang === 'de' ? 'en' : 'de'
+  try { localStorage.setItem('gem-lang', lang) } catch {}
+  set(lang)
+})
+let lang = new URLSearchParams(location.search).get('lang')
+try { lang ||= localStorage.getItem('gem-lang') } catch {}
+if (lang === 'de') set('de')
+
+const copy = async (text, note) => {
+  try { await navigator.clipboard.writeText(text); GEM.toast(note, { icon: 'check' }) }
+  catch { GEM.toast(text, { time: 8000 }) }
+}
+const de = () => document.documentElement.lang === 'de'
+document.addEventListener('click', e => {
+  const icon = e.target.closest('.ic')
+  if (icon) copy(`icon="${icon.dataset.name}"`, `icon="${icon.dataset.name}" ${de() ? 'kopiert' : 'copied'}`)
+  if (e.target.closest('#prompt')) copy(document.querySelector('#prompt-text').textContent, de() ? 'Kopiert. Ab in den Chat damit.' : 'Copied. Paste it into your chat.')
+  if (e.target.closest('#calm')) { const on = document.documentElement.getAttribute('motion') !== 'none'; GEM.still(on); e.target.closest('#calm').setAttribute('aria-pressed', on) }
+  const mo = e.target.closest('.mo')
+  if (mo) { // play a motion again: a fresh element starts from the beginning
+    const old = mo.querySelector('.stage > *'), el = old.cloneNode(true)
+    el.removeAttribute('data-here'); el.setAttribute('motion', mo.dataset.motion)
+    if (mo.dataset.motion === 'words') el.textContent = 'one by one'
+    old.replaceWith(el)
+    if (/breathe|float|turn|ripple/.test(mo.dataset.motion)) requestAnimationFrame(() => el.setAttribute('data-now', ''))
+  }
+})
+document.querySelector('#calm')?.setAttribute('aria-pressed', document.documentElement.getAttribute('motion') === 'none')
+document.querySelector('#rhythm')?.addEventListener('input', e => {
+  document.documentElement.style.setProperty('--breath', e.target.value + 's')
+  document.querySelector('#rhythm-out').textContent = e.target.value + ' s'
+})

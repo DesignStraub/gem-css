@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="gem.js"></script>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<title>Docs: GEM CSS</title>
+<meta name="description" content="Every element, icon and motion of GEM CSS with a live example and the code to copy.">
+</head>
+<body>
+<header gem="bar">
+  <a href="./" icon="gem">GEM CSS</a>
+  <nav><a href="docs.html" data-de="Doku">Docs</a><a href="docs.html#icons">Icons</a><a href="./#ai" data-de="Für KI">For AI</a><a href="https://github.com/DesignStraub/gem-css">GitHub</a></nav>
+  <button gem="quiet" class="lang" aria-label="Auf Deutsch umschalten">DE</button>
+  <button gem="theme"></button>
+</header>
+<main>
+<div class="doc">
+<nav aria-label="Contents"><a href="#start">Start</a>{{NAV}}</nav>
+<div>
+  <section id="start"><h1 data-de="Doku">Docs</h1>
+    <p data-de="Setze das Skript als Erstes in den <code>&amp;lt;head&amp;gt;</code>, ohne <code>defer</code>. So ist die Seite schon beim ersten Bild gestaltet. Es wiegt etwa {{SIZE}} KB (gzip) und lädt nichts nach.">Put the script first in <code>&lt;head&gt;</code>, without <code>defer</code>, so the page is styled from its first frame. It weighs about {{SIZE}} KB gzipped and loads nothing else.</p>
+    <pre><code>{{TAG}}</code></pre>
+    <div gem="note" icon="info"><b data-de="GEM braucht JavaScript">GEM needs JavaScript</b><p data-de="Styles, Icons und Verhalten stecken in einer Datei. Ohne JavaScript bleibt schlichtes, lesbares HTML.">Styles, icons and behaviour live in one file. Without JavaScript, plain readable HTML remains.</p></div>
+  </section>
+  {{GROUPS}}
+  <section id="motion"><h2 data-de="Bewegung">Motion</h2>
+    <p data-de="<code>motion=&quot;rise&quot;</code> und andere Ankünfte spielen einmal, wenn das Element sichtbar wird. Die letzten vier bewegen sich länger, aber immer nur eine zur Zeit. Klick eine Karte an.">Arrivals like <code>motion="rise"</code> play once when the element comes into view. The last four keep moving for longer, but only one at a time. Click a card.</p>
+    <div class="mos">{{MOTIONS}}</div>
+    <br><p data-de="Wer im System weniger Bewegung einstellt, bekommt keine. <code>&amp;lt;html motion=&quot;none&quot;&amp;gt;</code> schaltet sie für alle ab.">Visitors who ask their system for less motion get none. <code>&lt;html motion="none"&gt;</code> turns it off for everyone.</p>
+  </section>
+  <section id="icons"><h2>Icons</h2><p data-de="Ein Klick kopiert das Attribut.">A click copies the attribute.</p><div class="wall">{{ICONS}}</div></section>
+  <section id="adjust"><h2 data-de="Anpassen">Adjust</h2>
+    <p data-de="GEM liegt in <code>@layer gem</code>. Deine eigenen Regeln gewinnen also immer, ohne <code>!important</code>.">GEM sits in <code>@layer gem</code>, so your own rules always win, without <code>!important</code>.</p>
+    <pre><code>:root {
+  --breath: 6s;    /* faster everywhere */
+  --r: 4px;        /* sharper corners */
+  --width: 960px;  /* narrower page */
+}</code></pre>
+    <pre><code>GEM.toast('Saved', { icon: 'check' })
+GEM.theme('yin')    // 'yang', 'auto'
+GEM.still(true)     // stop all motion
+GEM.check()         // what should be fixed?
+GEM.svg('heart')    // the raw SVG</code></pre>
+  </section>
+</div></div>
+</main>
+<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS {{VERSION}}, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
+<button gem="enso"></button>
+</body>
+</html>
