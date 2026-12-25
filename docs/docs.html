@@ -19,12 +19,20 @@
 </header>
 <main>
 <div class="doc">
-<nav aria-label="Contents"><a href="#start">Start</a><a href="#buttons" data-de="Buttons">Buttons</a><a href="#forms" data-de="Formulare">Forms</a><a href="#layout" data-de="Layout">Layout</a><a href="#navigation" data-de="Navigation">Navigation</a><a href="#content" data-de="Inhalt">Content</a><a href="#layers" data-de="Ebenen und Rückmeldung">Layers and feedback</a><a href="#motion" data-de="Bewegung">Motion</a><a href="#icons" data-de="Icons">Icons</a><a href="#adjust" data-de="Anpassen">Adjust</a></nav>
+<nav aria-label="Contents"><a href="#start">Start</a><a href="#modes" data-de="Hell und Dunkel">Light and dark</a><a href="#buttons" data-de="Buttons">Buttons</a><a href="#forms" data-de="Formulare">Forms</a><a href="#layout" data-de="Layout">Layout</a><a href="#navigation" data-de="Navigation">Navigation</a><a href="#content" data-de="Inhalt">Content</a><a href="#layers" data-de="Ebenen und Rückmeldung">Layers and feedback</a><a href="#motion" data-de="Bewegung">Motion</a><a href="#icons" data-de="Icons">Icons</a><a href="#adjust" data-de="Anpassen">Adjust</a></nav>
 <div>
   <section id="start"><h1 data-de="Doku">Docs</h1>
-    <p data-de="Setze das Skript als Erstes in den <code>&amp;lt;head&amp;gt;</code>, ohne <code>defer</code>. So ist die Seite schon beim ersten Bild gestaltet. Es wiegt etwa 17 KB (gzip) und lädt nichts nach.">Put the script first in <code>&lt;head&gt;</code>, without <code>defer</code>, so the page is styled from its first frame. It weighs about 17 KB gzipped and loads nothing else.</p>
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.1.1/dist/gem.js"&gt;&lt;/script&gt;</code></pre>
+    <p data-de="Setze das Skript als Erstes in den <code>&amp;lt;head&amp;gt;</code>, ohne <code>defer</code>. So ist die Seite schon beim ersten Bild gestaltet. Es wiegt etwa 20 KB (gzip) und lädt nichts nach.">Put the script first in <code>&lt;head&gt;</code>, without <code>defer</code>, so the page is styled from its first frame. It weighs about 20 KB gzipped and loads nothing else.</p>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.2.0/dist/gem.js"&gt;&lt;/script&gt;</code></pre>
     <div gem="note" icon="info"><b data-de="GEM braucht JavaScript">GEM needs JavaScript</b><p data-de="Styles, Icons und Verhalten stecken in einer Datei. Ohne JavaScript bleibt schlichtes, lesbares HTML.">Styles, icons and behaviour live in one file. Without JavaScript, plain readable HTML remains.</p></div>
+  </section>
+  <section id="modes"><h2 data-de="Hell und Dunkel">Light and dark</h2>
+    <p data-de="Die Seite übernimmt den Modus des Systems, ohne dass du etwas einstellst, und wechselt mit, wenn das System wechselt. Für einzelne Bereiche gibt es <code>tone</code>.">The page takes the mode of the system without any setting, and changes along when the system does. For single sections there is <code>tone</code>.</p>
+    <div gem="grid" style="--min:200px"><div gem="card" tone="yang" style="border:1px solid var(--line)"><b>tone="yang"</b><p data-de="Immer hell">Always light</p></div><div gem="card" tone="yin" style="border:1px solid var(--line)"><b>tone="yin"</b><p data-de="Immer dunkel">Always dark</p></div></div>
+    <br><pre><code>&lt;section tone="yin"&gt;…&lt;/section&gt;
+
+GEM.theme('yin')   // dark, remembered
+GEM.theme('auto')  // back to the system</code></pre>
   </section>
   <section id="buttons"><h2 data-de="Buttons">Buttons</h2><article class="ex">
 <div><p data-de="Ein normaler Button ist schon fertig. <code>icon</code> ergänzt ein bewegtes Icon.">A plain button is already finished. Add <code>icon</code> for a moving icon.</p></div>
@@ -41,7 +49,7 @@
 &lt;button disabled&gt;Disabled&lt;/button&gt;
 &lt;button aria-busy="true"&gt;Saving&lt;/button&gt;</code></pre></article>
 <article class="ex" id="gem-yinyang">
-<div><h3><code>gem="yinyang"</code></h3><p data-de="Der Signatur-Button. Die Münze rollt hinüber, und hinter ihr wird alles zu seinem Gegenteil.">The signature button. The coin rolls across and everything behind it turns into its opposite.</p></div>
+<div><h3><code>gem="yinyang"</code></h3><p data-de="Der Signatur-Button. Die Münze rollt hinüber, und hinter ihr wird alles zu seinem Gegenteil. Einmal pro Seite, für das Wichtigste.">The signature button. The coin rolls across and everything behind it turns into its opposite. Use it once per page, for the one thing that matters most.</p></div>
 <div class="demo"><button gem="yinyang">Find your balance</button>
 <button gem="yinyang" aria-pressed="true">Rolled</button></div>
 <pre><code>&lt;button gem="yinyang"&gt;Find your balance&lt;/button&gt;
@@ -56,12 +64,20 @@
 <button gem="quiet" icon="trash" aria-label="Delete" tip="Delete"></button></div>
 <pre><code>&lt;button gem="quiet" icon="edit"&gt;Edit&lt;/button&gt;
 &lt;button gem="quiet" icon="trash" aria-label="Delete" tip="Delete"&gt;&lt;/button&gt;</code></pre></article>
+<article class="ex">
+<div><p data-de="Ein Zähler am Button: <code>badge=&quot;3&quot;</code>. Leer ergibt nur einen Punkt. Ändert sich das Attribut, ändert er sich mit, <code>0</code> blendet ihn aus.">A counter on a button: <code>badge="3"</code>. Empty for a plain dot. Change the attribute and it updates, <code>0</code> hides it.</p></div>
+<div class="demo"><button icon="bell" badge="3" aria-label="Notifications"></button>
+<button gem="ghost" icon="mail" badge="128">Inbox</button>
+<button gem="quiet" icon="chat" badge="" aria-label="Chat"></button></div>
+<pre><code>&lt;button icon="bell" badge="3" aria-label="Notifications"&gt;&lt;/button&gt;
+&lt;button gem="ghost" icon="mail" badge="128"&gt;Inbox&lt;/button&gt;
+&lt;button gem="quiet" icon="chat" badge="" aria-label="Chat"&gt;&lt;/button&gt;</code></pre></article>
 <article class="ex" id="gem-button">
 <div><h3><code>gem="button"</code></h3><p data-de="Lässt einen Link wie einen Button aussehen.">Makes a link look like a button.</p></div>
 <div class="demo"><a gem="button" href="#buttons" icon="download">Download</a></div>
 <pre><code>&lt;a gem="button" href="#buttons" icon="download"&gt;Download&lt;/a&gt;</code></pre></article>
 <article class="ex" id="gem-theme">
-<div><h3><code>gem="theme"</code></h3><p data-de="Wechselt Hell und Dunkel. Die Wahl wird gemerkt.">Switches light and dark. The choice is remembered.</p></div>
+<div><h3><code>gem="theme"</code></h3><p data-de="Hell und Dunkel folgen von selbst dem System. Mit diesem Button schalten Besucher um; wer zurückschaltet, folgt wieder dem System.">Light and dark follow the system on their own. This button lets visitors switch; switching back follows the system again.</p></div>
 <div class="demo"><button gem="theme"></button></div>
 <pre><code>&lt;button gem="theme"&gt;&lt;/button&gt;</code></pre></article></section>
 <section id="forms"><h2 data-de="Formulare">Forms</h2><article class="ex">
@@ -83,9 +99,15 @@
   &lt;button type="button" icon="mail"&gt;Send&lt;/button&gt;
 &lt;/form&gt;</code></pre></article>
 <article class="ex" id="gem-switch">
-<div><h3><code>gem="switch"</code></h3><p data-de="Eine Checkbox als rollender Schalter.">A checkbox as a rolling switch.</p></div>
+<div><h3><code>gem="switch"</code></h3><p data-de="Eine Checkbox als Schalter.">A checkbox as a switch.</p></div>
 <div class="demo"><label><input type="checkbox" gem="switch" checked> Quiet mode</label></div>
 <pre><code>&lt;label&gt;&lt;input type="checkbox" gem="switch" checked&gt; Quiet mode&lt;/label&gt;</code></pre></article>
+<article class="ex" id="gem-field">
+<div><h3><code>gem="field"</code></h3><p data-de="Ein Icon im Feld, bei Bedarf mit Button.">An icon inside a field, and a button if you need one.</p></div>
+<div class="demo"><label>Search <span gem="field" icon="search"><input type="search" name="q"></span></label>
+<div gem="field" icon="mail"><input type="email" aria-label="Email" placeholder="you@example.com"><button type="button">Join</button></div></div>
+<pre><code>&lt;label&gt;Search &lt;span gem="field" icon="search"&gt;&lt;input type="search" name="q"&gt;&lt;/span&gt;&lt;/label&gt;
+&lt;div gem="field" icon="mail"&gt;&lt;input type="email" aria-label="Email" placeholder="you@example.com"&gt;&lt;button type="button"&gt;Join&lt;/button&gt;&lt;/div&gt;</code></pre></article>
 <article class="ex" id="gem-choice">
 <div><h3><code>gem="choice"</code></h3><p data-de="Wenige Optionen nebeneinander.">A few options side by side.</p></div>
 <div class="demo"><fieldset gem="choice">
@@ -175,16 +197,16 @@
   &lt;button gem="theme"&gt;&lt;/button&gt;
 &lt;/header&gt;</code></pre></article>
 <article class="ex" id="gem-tabs">
-<div><h3><code>gem="tabs"</code></h3><p data-de="Jede Section wird ein Tab, der Titel kommt aus <code>aria-label</code>.">Each section becomes a tab, titled by its <code>aria-label</code>.</p></div>
+<div><h3><code>gem="tabs"</code></h3><p data-de="Jede Section wird ein Tab, der Titel kommt aus <code>aria-label</code>. <code>icon</code> und <code>badge</code> an der Section erscheinen auf dem Tab.">Each section becomes a tab, titled by its <code>aria-label</code>. <code>icon</code> and <code>badge</code> on the section show up on the tab.</p></div>
 <div class="demo"><div gem="tabs">
-  <section aria-label="Morning">Tea and light.</section>
-  <section aria-label="Noon">A short walk.</section>
-  <section aria-label="Evening">Quiet.</section>
+  <section aria-label="Inbox" icon="mail" badge="4">Four new messages.</section>
+  <section aria-label="Calendar" icon="calendar" badge="">Something is due today.</section>
+  <section aria-label="Notes">Nothing new here.</section>
 </div></div>
 <pre><code>&lt;div gem="tabs"&gt;
-  &lt;section aria-label="Morning"&gt;Tea and light.&lt;/section&gt;
-  &lt;section aria-label="Noon"&gt;A short walk.&lt;/section&gt;
-  &lt;section aria-label="Evening"&gt;Quiet.&lt;/section&gt;
+  &lt;section aria-label="Inbox" icon="mail" badge="4"&gt;Four new messages.&lt;/section&gt;
+  &lt;section aria-label="Calendar" icon="calendar" badge=""&gt;Something is due today.&lt;/section&gt;
+  &lt;section aria-label="Notes"&gt;Nothing new here.&lt;/section&gt;
 &lt;/div&gt;</code></pre></article>
 <article class="ex" id="gem-menu">
 <div><h3><code>gem="menu"</code></h3><p data-de="Ein Aufklappmenü auf Basis des nativen Popovers.">A dropdown. Built on the native popover.</p></div>
@@ -202,6 +224,32 @@
   &lt;hr&gt;
   &lt;button icon="trash"&gt;Delete&lt;/button&gt;
 &lt;/div&gt;</code></pre></article>
+<article class="ex">
+<div><p data-de="Ein Sprachmenü mit Flaggen. Es gibt 21, alle heißen <code>flag-</code> plus Länderkürzel.">A language menu with flags. There are 21, all named <code>flag-</code> plus country code.</p></div>
+<div class="demo"><button popovertarget="language" gem="ghost" icon="flag-gb">English</button>
+<div popover gem="menu" id="language">
+  <button icon="flag-gb">English</button>
+  <button icon="flag-de">Deutsch</button>
+  <button icon="flag-fr">Français</button>
+</div></div>
+<pre><code>&lt;button popovertarget="language" gem="ghost" icon="flag-gb"&gt;English&lt;/button&gt;
+&lt;div popover gem="menu" id="language"&gt;
+  &lt;button icon="flag-gb"&gt;English&lt;/button&gt;
+  &lt;button icon="flag-de"&gt;Deutsch&lt;/button&gt;
+  &lt;button icon="flag-fr"&gt;Français&lt;/button&gt;
+&lt;/div&gt;</code></pre></article>
+<article class="ex" id="gem-dock">
+<div><h3><code>gem="dock"</code></h3><p data-de="Eine Leiste am unteren Rand, wie in einer App. Drei bis fünf Links.">A bar at the bottom edge, like in an app. Three to five links.</p></div>
+<div class="demo"><nav gem="dock" aria-label="Main">
+  <a href="#gem-dock" icon="home" aria-current="page">Home</a>
+  <a href="#gem-dock" icon="chat" badge="2">Chat</a>
+  <a href="#gem-dock" icon="user">Me</a>
+</nav></div>
+<pre><code>&lt;nav gem="dock" aria-label="Main"&gt;
+  &lt;a href="#gem-dock" icon="home" aria-current="page"&gt;Home&lt;/a&gt;
+  &lt;a href="#gem-dock" icon="chat" badge="2"&gt;Chat&lt;/a&gt;
+  &lt;a href="#gem-dock" icon="user"&gt;Me&lt;/a&gt;
+&lt;/nav&gt;</code></pre></article>
 <article class="ex" id="gem-path">
 <div><h3><code>gem="path"</code></h3><p data-de="Wo bin ich? Brotkrumen.">Where am I? Breadcrumbs.</p></div>
 <div class="demo"><nav gem="path" aria-label="Breadcrumb"><ol>
@@ -240,8 +288,14 @@
   &lt;a gem="card" href="#content" icon="leaf"&gt;&lt;h3&gt;Grow&lt;/h3&gt;&lt;p&gt;The whole card is a link.&lt;/p&gt;&lt;/a&gt;
   &lt;div gem="card" icon="mountain"&gt;&lt;h3&gt;Rest&lt;/h3&gt;&lt;p&gt;This one just sits there.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
+<article class="ex" id="gem-badge">
+<div><h3><code>gem="badge"</code></h3><p data-de="Eine gefüllte Marke, zum Beispiel neben einer Überschrift. Für Zahlen an Buttons gibt es das Attribut <code>badge</code>.">A solid label, for example next to a heading. For numbers on buttons use the <code>badge</code> attribute.</p></div>
+<div class="demo"><h3>Pro plan <span gem="badge">New</span></h3>
+<span gem="badge" icon="star">Top</span></div>
+<pre><code>&lt;h3&gt;Pro plan &lt;span gem="badge"&gt;New&lt;/span&gt;&lt;/h3&gt;
+&lt;span gem="badge" icon="star"&gt;Top&lt;/span&gt;</code></pre></article>
 <article class="ex" id="gem-chip">
-<div><h3><code>gem="chip"</code></h3><p data-de="Eine kleine Marke.">A small label.</p></div>
+<div><h3><code>gem="chip"</code></h3><p data-de="Eine kleine Marke mit Umriss.">A small outlined label.</p></div>
 <div class="demo"><span gem="chip">New</span>
 <span gem="chip" icon="check">Tested</span></div>
 <pre><code>&lt;span gem="chip"&gt;New&lt;/span&gt;
@@ -253,11 +307,11 @@
 <article class="ex" id="gem-stat">
 <div><h3><code>gem="stat"</code></h3><p data-de="Eine große Zahl.">One number, large.</p></div>
 <div class="demo"><div gem="grid" style="--min:120px">
-  <div gem="stat"><b>6</b> attributes</div>
+  <div gem="stat"><b>7</b> attributes</div>
   <div gem="stat"><b>1</b> file</div>
 </div></div>
 <pre><code>&lt;div gem="grid" style="--min:120px"&gt;
-  &lt;div gem="stat"&gt;&lt;b&gt;6&lt;/b&gt; attributes&lt;/div&gt;
+  &lt;div gem="stat"&gt;&lt;b&gt;7&lt;/b&gt; attributes&lt;/div&gt;
   &lt;div gem="stat"&gt;&lt;b&gt;1&lt;/b&gt; file&lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
 <article class="ex" id="gem-steps">
@@ -276,6 +330,36 @@
 <div><h3><code>gem="avatar"</code></h3><p data-de="Ein rundes Bild oder Initialen.">A round picture, or initials.</p></div>
 <div class="demo"><span gem="avatar">AL</span></div>
 <pre><code>&lt;span gem="avatar"&gt;AL&lt;/span&gt;</code></pre></article>
+<article class="ex" id="gem-avatars">
+<div><h3><code>gem="avatars"</code></h3><p data-de="Mehrere Personen, überlappend.">Several people, overlapping.</p></div>
+<div class="demo"><div gem="avatars"><span gem="avatar">AL</span><span gem="avatar">BK</span><span gem="avatar">CM</span></div>
+<span gem="avatar" badge="">DS</span></div>
+<pre><code>&lt;div gem="avatars"&gt;&lt;span gem="avatar"&gt;AL&lt;/span&gt;&lt;span gem="avatar"&gt;BK&lt;/span&gt;&lt;span gem="avatar"&gt;CM&lt;/span&gt;&lt;/div&gt;
+&lt;span gem="avatar" badge=""&gt;DS&lt;/span&gt;</code></pre></article>
+<article class="ex" id="gem-list">
+<div><h3><code>gem="list"</code></h3><p data-de="Zeilen mit Icon vorn und etwas am Ende.">Rows with an icon in front and something at the end.</p></div>
+<div class="demo"><ul gem="list">
+  <li icon="bell">Notifications <input type="checkbox" gem="switch" aria-label="Notifications" checked></li>
+  <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
+  <li icon="mail">Messages <span gem="badge">5</span></li>
+</ul></div>
+<pre><code>&lt;ul gem="list"&gt;
+  &lt;li icon="bell"&gt;Notifications &lt;input type="checkbox" gem="switch" aria-label="Notifications" checked&gt;&lt;/li&gt;
+  &lt;li icon="lock"&gt;Privacy &lt;button gem="quiet" icon="chevron-right" aria-label="Open privacy"&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;li icon="mail"&gt;Messages &lt;span gem="badge"&gt;5&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre></article>
+<article class="ex" id="gem-empty">
+<div><h3><code>gem="empty"</code></h3><p data-de="Wenn es noch nichts zu zeigen gibt.">When there is nothing to show yet.</p></div>
+<div class="demo"><div gem="empty" icon="folder">
+  <h3>No files yet</h3>
+  <p>Add the first one to get started.</p>
+  <button icon="plus">Add file</button>
+</div></div>
+<pre><code>&lt;div gem="empty" icon="folder"&gt;
+  &lt;h3&gt;No files yet&lt;/h3&gt;
+  &lt;p&gt;Add the first one to get started.&lt;/p&gt;
+  &lt;button icon="plus"&gt;Add file&lt;/button&gt;
+&lt;/div&gt;</code></pre></article>
 <article class="ex" id="gem-carousel">
 <div><h3><code>gem="carousel"</code></h3><p data-de="Karten, die einrasten. Die Pfeile kommen von selbst.">Slides that snap. The arrows are added for you.</p></div>
 <div class="demo"><div gem="carousel" style="--min:220px">
@@ -348,10 +432,10 @@
 <pre><code>&lt;div gem="breath"&gt;&lt;/div&gt;</code></pre></article></section>
   <section id="motion"><h2 data-de="Bewegung">Motion</h2>
     <p data-de="<code>motion=&quot;rise&quot;</code> und andere Ankünfte spielen einmal, wenn das Element sichtbar wird. Die letzten vier bewegen sich länger, aber immer nur eine zur Zeit. Klick eine Karte an.">Arrivals like <code>motion="rise"</code> play once when the element comes into view. The last four keep moving for longer, but only one at a time. Click a card.</p>
-    <div class="mos"><button gem="card" class="mo" data-motion="rise"><span class="stage"><span class="gem-coin"></span></span><b>rise</b><small data-de="Steigt von unten auf">Comes up from below</small></button><button gem="card" class="mo" data-motion="fade"><span class="stage"><span class="gem-coin"></span></span><b>fade</b><small data-de="Erscheint">Appears</small></button><button gem="card" class="mo" data-motion="unfold"><span class="stage"><span class="gem-coin"></span></span><b>unfold</b><small data-de="Öffnet sich von oben nach unten">Opens from top to bottom</small></button><button gem="card" class="mo" data-motion="ink"><span class="stage"><span class="gem-coin"></span></span><b>ink</b><small data-de="Breitet sich aus wie Tinte auf Papier">Spreads like ink on paper</small></button><button gem="card" class="mo" data-motion="words"><span class="stage"><span>one by one</span></span><b>words</b><small data-de="Text kommt Wort für Wort (nur reiner Text)">Text arrives word by word (plain text only)</small></button><button gem="card" class="mo" data-motion="draw"><span class="stage"><span icon="enso"></span></span><b>draw</b><small data-de="Zeichnet die Linien eines SVG darin oder eines Icons">Draws the lines of an SVG inside, or of an icon</small></button><button gem="card" class="mo" data-motion="breathe"><span class="stage"><span class="gem-coin"></span></span><b>breathe</b><small data-de="Wird im Atemrhythmus größer und kleiner">Grows and settles with the breath</small></button><button gem="card" class="mo" data-motion="float"><span class="stage"><span class="gem-coin"></span></span><b>float</b><small data-de="Hebt und senkt sich">Lifts and sinks</small></button><button gem="card" class="mo" data-motion="turn"><span class="stage"><span class="gem-coin"></span></span><b>turn</b><small data-de="Eine langsame Drehung">One slow turn</small></button><button gem="card" class="mo" data-motion="ripple"><span class="stage"><span class="gem-coin"></span></span><b>ripple</b><small data-de="Sendet Ringe aus">Sends out rings</small></button></div>
+    <div class="mos"><button gem="card" class="mo" data-motion="rise"><span class="stage"><span class="blob"></span></span><b>rise</b><small data-de="Steigt von unten auf">Comes up from below</small></button><button gem="card" class="mo" data-motion="fade"><span class="stage"><span class="blob"></span></span><b>fade</b><small data-de="Erscheint">Appears</small></button><button gem="card" class="mo" data-motion="unfold"><span class="stage"><span class="blob"></span></span><b>unfold</b><small data-de="Öffnet sich von oben nach unten">Opens from top to bottom</small></button><button gem="card" class="mo" data-motion="ink"><span class="stage"><span class="blob"></span></span><b>ink</b><small data-de="Breitet sich aus wie Tinte auf Papier">Spreads like ink on paper</small></button><button gem="card" class="mo" data-motion="words"><span class="stage"><span>one by one</span></span><b>words</b><small data-de="Text kommt Wort für Wort (nur reiner Text)">Text arrives word by word (plain text only)</small></button><button gem="card" class="mo" data-motion="draw"><span class="stage"><span icon="enso"></span></span><b>draw</b><small data-de="Zeichnet die Linien eines SVG darin oder eines Icons">Draws the lines of an SVG inside, or of an icon</small></button><button gem="card" class="mo" data-motion="breathe"><span class="stage"><span class="blob"></span></span><b>breathe</b><small data-de="Wird im Atemrhythmus größer und kleiner">Grows and settles with the breath</small></button><button gem="card" class="mo" data-motion="float"><span class="stage"><span class="blob"></span></span><b>float</b><small data-de="Hebt und senkt sich">Lifts and sinks</small></button><button gem="card" class="mo" data-motion="turn"><span class="stage"><span class="blob"></span></span><b>turn</b><small data-de="Eine langsame Drehung">One slow turn</small></button><button gem="card" class="mo" data-motion="ripple"><span class="stage"><span class="blob"></span></span><b>ripple</b><small data-de="Sendet Ringe aus">Sends out rings</small></button></div>
     <br><p data-de="Wer im System weniger Bewegung einstellt, bekommt keine. <code>&amp;lt;html motion=&quot;none&quot;&amp;gt;</code> schaltet sie für alle ab.">Visitors who ask their system for less motion get none. <code>&lt;html motion="none"&gt;</code> turns it off for everyone.</p>
   </section>
-  <section id="icons"><h2>Icons</h2><p data-de="Ein Klick kopiert das Attribut.">A click copies the attribute.</p><div class="wall"><button gem="quiet" class="ic" data-name="arrow-right" icon="arrow-right"><span>arrow-right</span></button><button gem="quiet" class="ic" data-name="arrow-left" icon="arrow-left"><span>arrow-left</span></button><button gem="quiet" class="ic" data-name="arrow-up" icon="arrow-up"><span>arrow-up</span></button><button gem="quiet" class="ic" data-name="arrow-down" icon="arrow-down"><span>arrow-down</span></button><button gem="quiet" class="ic" data-name="chevron-right" icon="chevron-right"><span>chevron-right</span></button><button gem="quiet" class="ic" data-name="chevron-down" icon="chevron-down"><span>chevron-down</span></button><button gem="quiet" class="ic" data-name="external" icon="external"><span>external</span></button><button gem="quiet" class="ic" data-name="refresh" icon="refresh"><span>refresh</span></button><button gem="quiet" class="ic" data-name="menu" icon="menu"><span>menu</span></button><button gem="quiet" class="ic" data-name="plus" icon="plus"><span>plus</span></button><button gem="quiet" class="ic" data-name="minus" icon="minus"><span>minus</span></button><button gem="quiet" class="ic" data-name="close" icon="close"><span>close</span></button><button gem="quiet" class="ic" data-name="check" icon="check"><span>check</span></button><button gem="quiet" class="ic" data-name="search" icon="search"><span>search</span></button><button gem="quiet" class="ic" data-name="edit" icon="edit"><span>edit</span></button><button gem="quiet" class="ic" data-name="trash" icon="trash"><span>trash</span></button><button gem="quiet" class="ic" data-name="copy" icon="copy"><span>copy</span></button><button gem="quiet" class="ic" data-name="download" icon="download"><span>download</span></button><button gem="quiet" class="ic" data-name="upload" icon="upload"><span>upload</span></button><button gem="quiet" class="ic" data-name="share" icon="share"><span>share</span></button><button gem="quiet" class="ic" data-name="link" icon="link"><span>link</span></button><button gem="quiet" class="ic" data-name="logout" icon="logout"><span>logout</span></button><button gem="quiet" class="ic" data-name="filter" icon="filter"><span>filter</span></button><button gem="quiet" class="ic" data-name="play" icon="play"><span>play</span></button><button gem="quiet" class="ic" data-name="image" icon="image"><span>image</span></button><button gem="quiet" class="ic" data-name="camera" icon="camera"><span>camera</span></button><button gem="quiet" class="ic" data-name="mic" icon="mic"><span>mic</span></button><button gem="quiet" class="ic" data-name="sound" icon="sound"><span>sound</span></button><button gem="quiet" class="ic" data-name="heart" icon="heart"><span>heart</span></button><button gem="quiet" class="ic" data-name="star" icon="star"><span>star</span></button><button gem="quiet" class="ic" data-name="bookmark" icon="bookmark"><span>bookmark</span></button><button gem="quiet" class="ic" data-name="spark" icon="spark"><span>spark</span></button><button gem="quiet" class="ic" data-name="info" icon="info"><span>info</span></button><button gem="quiet" class="ic" data-name="warning" icon="warning"><span>warning</span></button><button gem="quiet" class="ic" data-name="home" icon="home"><span>home</span></button><button gem="quiet" class="ic" data-name="user" icon="user"><span>user</span></button><button gem="quiet" class="ic" data-name="users" icon="users"><span>users</span></button><button gem="quiet" class="ic" data-name="mail" icon="mail"><span>mail</span></button><button gem="quiet" class="ic" data-name="bell" icon="bell"><span>bell</span></button><button gem="quiet" class="ic" data-name="calendar" icon="calendar"><span>calendar</span></button><button gem="quiet" class="ic" data-name="clock" icon="clock"><span>clock</span></button><button gem="quiet" class="ic" data-name="settings" icon="settings"><span>settings</span></button><button gem="quiet" class="ic" data-name="eye" icon="eye"><span>eye</span></button><button gem="quiet" class="ic" data-name="lock" icon="lock"><span>lock</span></button><button gem="quiet" class="ic" data-name="phone" icon="phone"><span>phone</span></button><button gem="quiet" class="ic" data-name="pin" icon="pin"><span>pin</span></button><button gem="quiet" class="ic" data-name="file" icon="file"><span>file</span></button><button gem="quiet" class="ic" data-name="folder" icon="folder"><span>folder</span></button><button gem="quiet" class="ic" data-name="code" icon="code"><span>code</span></button><button gem="quiet" class="ic" data-name="terminal" icon="terminal"><span>terminal</span></button><button gem="quiet" class="ic" data-name="globe" icon="globe"><span>globe</span></button><button gem="quiet" class="ic" data-name="chat" icon="chat"><span>chat</span></button><button gem="quiet" class="ic" data-name="cart" icon="cart"><span>cart</span></button><button gem="quiet" class="ic" data-name="cube" icon="cube"><span>cube</span></button><button gem="quiet" class="ic" data-name="robot" icon="robot"><span>robot</span></button><button gem="quiet" class="ic" data-name="sun" icon="sun"><span>sun</span></button><button gem="quiet" class="ic" data-name="moon" icon="moon"><span>moon</span></button><button gem="quiet" class="ic" data-name="leaf" icon="leaf"><span>leaf</span></button><button gem="quiet" class="ic" data-name="lotus" icon="lotus"><span>lotus</span></button><button gem="quiet" class="ic" data-name="wind" icon="wind"><span>wind</span></button><button gem="quiet" class="ic" data-name="drop" icon="drop"><span>drop</span></button><button gem="quiet" class="ic" data-name="mountain" icon="mountain"><span>mountain</span></button><button gem="quiet" class="ic" data-name="coffee" icon="coffee"><span>coffee</span></button><button gem="quiet" class="ic" data-name="enso" icon="enso"><span>enso</span></button><button gem="quiet" class="ic" data-name="yinyang" icon="yinyang"><span>yinyang</span></button><button gem="quiet" class="ic" data-name="gem" icon="gem"><span>gem</span></button></div></section>
+  <section id="icons"><h2>Icons</h2><p data-de="72 Icons und 21 Flaggen. Ein Klick kopiert das Attribut.">72 icons and 21 flags. A click copies the attribute.</p><div class="wall"><button gem="quiet" class="ic" data-name="arrow-right" icon="arrow-right"><span>arrow-right</span></button><button gem="quiet" class="ic" data-name="arrow-left" icon="arrow-left"><span>arrow-left</span></button><button gem="quiet" class="ic" data-name="arrow-up" icon="arrow-up"><span>arrow-up</span></button><button gem="quiet" class="ic" data-name="arrow-down" icon="arrow-down"><span>arrow-down</span></button><button gem="quiet" class="ic" data-name="chevron-right" icon="chevron-right"><span>chevron-right</span></button><button gem="quiet" class="ic" data-name="chevron-down" icon="chevron-down"><span>chevron-down</span></button><button gem="quiet" class="ic" data-name="external" icon="external"><span>external</span></button><button gem="quiet" class="ic" data-name="refresh" icon="refresh"><span>refresh</span></button><button gem="quiet" class="ic" data-name="menu" icon="menu"><span>menu</span></button><button gem="quiet" class="ic" data-name="plus" icon="plus"><span>plus</span></button><button gem="quiet" class="ic" data-name="minus" icon="minus"><span>minus</span></button><button gem="quiet" class="ic" data-name="close" icon="close"><span>close</span></button><button gem="quiet" class="ic" data-name="check" icon="check"><span>check</span></button><button gem="quiet" class="ic" data-name="search" icon="search"><span>search</span></button><button gem="quiet" class="ic" data-name="edit" icon="edit"><span>edit</span></button><button gem="quiet" class="ic" data-name="trash" icon="trash"><span>trash</span></button><button gem="quiet" class="ic" data-name="copy" icon="copy"><span>copy</span></button><button gem="quiet" class="ic" data-name="download" icon="download"><span>download</span></button><button gem="quiet" class="ic" data-name="upload" icon="upload"><span>upload</span></button><button gem="quiet" class="ic" data-name="share" icon="share"><span>share</span></button><button gem="quiet" class="ic" data-name="link" icon="link"><span>link</span></button><button gem="quiet" class="ic" data-name="logout" icon="logout"><span>logout</span></button><button gem="quiet" class="ic" data-name="filter" icon="filter"><span>filter</span></button><button gem="quiet" class="ic" data-name="play" icon="play"><span>play</span></button><button gem="quiet" class="ic" data-name="image" icon="image"><span>image</span></button><button gem="quiet" class="ic" data-name="camera" icon="camera"><span>camera</span></button><button gem="quiet" class="ic" data-name="mic" icon="mic"><span>mic</span></button><button gem="quiet" class="ic" data-name="sound" icon="sound"><span>sound</span></button><button gem="quiet" class="ic" data-name="heart" icon="heart"><span>heart</span></button><button gem="quiet" class="ic" data-name="star" icon="star"><span>star</span></button><button gem="quiet" class="ic" data-name="bookmark" icon="bookmark"><span>bookmark</span></button><button gem="quiet" class="ic" data-name="spark" icon="spark"><span>spark</span></button><button gem="quiet" class="ic" data-name="info" icon="info"><span>info</span></button><button gem="quiet" class="ic" data-name="warning" icon="warning"><span>warning</span></button><button gem="quiet" class="ic" data-name="home" icon="home"><span>home</span></button><button gem="quiet" class="ic" data-name="user" icon="user"><span>user</span></button><button gem="quiet" class="ic" data-name="users" icon="users"><span>users</span></button><button gem="quiet" class="ic" data-name="mail" icon="mail"><span>mail</span></button><button gem="quiet" class="ic" data-name="bell" icon="bell"><span>bell</span></button><button gem="quiet" class="ic" data-name="calendar" icon="calendar"><span>calendar</span></button><button gem="quiet" class="ic" data-name="clock" icon="clock"><span>clock</span></button><button gem="quiet" class="ic" data-name="settings" icon="settings"><span>settings</span></button><button gem="quiet" class="ic" data-name="eye" icon="eye"><span>eye</span></button><button gem="quiet" class="ic" data-name="lock" icon="lock"><span>lock</span></button><button gem="quiet" class="ic" data-name="phone" icon="phone"><span>phone</span></button><button gem="quiet" class="ic" data-name="pin" icon="pin"><span>pin</span></button><button gem="quiet" class="ic" data-name="file" icon="file"><span>file</span></button><button gem="quiet" class="ic" data-name="folder" icon="folder"><span>folder</span></button><button gem="quiet" class="ic" data-name="code" icon="code"><span>code</span></button><button gem="quiet" class="ic" data-name="terminal" icon="terminal"><span>terminal</span></button><button gem="quiet" class="ic" data-name="globe" icon="globe"><span>globe</span></button><button gem="quiet" class="ic" data-name="chat" icon="chat"><span>chat</span></button><button gem="quiet" class="ic" data-name="cart" icon="cart"><span>cart</span></button><button gem="quiet" class="ic" data-name="cube" icon="cube"><span>cube</span></button><button gem="quiet" class="ic" data-name="robot" icon="robot"><span>robot</span></button><button gem="quiet" class="ic" data-name="flag" icon="flag"><span>flag</span></button><button gem="quiet" class="ic" data-name="tag" icon="tag"><span>tag</span></button><button gem="quiet" class="ic" data-name="gift" icon="gift"><span>gift</span></button><button gem="quiet" class="ic" data-name="chart" icon="chart"><span>chart</span></button><button gem="quiet" class="ic" data-name="grid" icon="grid"><span>grid</span></button><button gem="quiet" class="ic" data-name="more" icon="more"><span>more</span></button><button gem="quiet" class="ic" data-name="sun" icon="sun"><span>sun</span></button><button gem="quiet" class="ic" data-name="moon" icon="moon"><span>moon</span></button><button gem="quiet" class="ic" data-name="leaf" icon="leaf"><span>leaf</span></button><button gem="quiet" class="ic" data-name="lotus" icon="lotus"><span>lotus</span></button><button gem="quiet" class="ic" data-name="wind" icon="wind"><span>wind</span></button><button gem="quiet" class="ic" data-name="drop" icon="drop"><span>drop</span></button><button gem="quiet" class="ic" data-name="mountain" icon="mountain"><span>mountain</span></button><button gem="quiet" class="ic" data-name="coffee" icon="coffee"><span>coffee</span></button><button gem="quiet" class="ic" data-name="enso" icon="enso"><span>enso</span></button><button gem="quiet" class="ic" data-name="yinyang" icon="yinyang"><span>yinyang</span></button><button gem="quiet" class="ic" data-name="gem" icon="gem"><span>gem</span></button><button gem="quiet" class="ic" data-name="flag-de" icon="flag-de"><span>flag-de</span></button><button gem="quiet" class="ic" data-name="flag-at" icon="flag-at"><span>flag-at</span></button><button gem="quiet" class="ic" data-name="flag-ch" icon="flag-ch"><span>flag-ch</span></button><button gem="quiet" class="ic" data-name="flag-gb" icon="flag-gb"><span>flag-gb</span></button><button gem="quiet" class="ic" data-name="flag-us" icon="flag-us"><span>flag-us</span></button><button gem="quiet" class="ic" data-name="flag-fr" icon="flag-fr"><span>flag-fr</span></button><button gem="quiet" class="ic" data-name="flag-it" icon="flag-it"><span>flag-it</span></button><button gem="quiet" class="ic" data-name="flag-es" icon="flag-es"><span>flag-es</span></button><button gem="quiet" class="ic" data-name="flag-pt" icon="flag-pt"><span>flag-pt</span></button><button gem="quiet" class="ic" data-name="flag-nl" icon="flag-nl"><span>flag-nl</span></button><button gem="quiet" class="ic" data-name="flag-be" icon="flag-be"><span>flag-be</span></button><button gem="quiet" class="ic" data-name="flag-pl" icon="flag-pl"><span>flag-pl</span></button><button gem="quiet" class="ic" data-name="flag-ua" icon="flag-ua"><span>flag-ua</span></button><button gem="quiet" class="ic" data-name="flag-ie" icon="flag-ie"><span>flag-ie</span></button><button gem="quiet" class="ic" data-name="flag-dk" icon="flag-dk"><span>flag-dk</span></button><button gem="quiet" class="ic" data-name="flag-se" icon="flag-se"><span>flag-se</span></button><button gem="quiet" class="ic" data-name="flag-no" icon="flag-no"><span>flag-no</span></button><button gem="quiet" class="ic" data-name="flag-fi" icon="flag-fi"><span>flag-fi</span></button><button gem="quiet" class="ic" data-name="flag-tr" icon="flag-tr"><span>flag-tr</span></button><button gem="quiet" class="ic" data-name="flag-jp" icon="flag-jp"><span>flag-jp</span></button><button gem="quiet" class="ic" data-name="flag-eu" icon="flag-eu"><span>flag-eu</span></button></div></section>
   <section id="adjust"><h2 data-de="Anpassen">Adjust</h2>
     <p data-de="GEM liegt in <code>@layer gem</code>. Deine eigenen Regeln gewinnen also immer, ohne <code>!important</code>.">GEM sits in <code>@layer gem</code>, so your own rules always win, without <code>!important</code>.</p>
     <pre><code>:root {
@@ -367,7 +451,7 @@ GEM.svg('heart')    // the raw SVG</code></pre>
   </section>
 </div></div>
 </main>
-<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS 0.1.1, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
+<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS 0.2.0, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
 <button gem="enso"></button>
 </body>
 </html>

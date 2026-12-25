@@ -2,8 +2,11 @@
 import { readFileSync as read, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import icons from './src/icons.mjs'
-import { groups, motions, tones } from './src/spec.mjs'
+import * as spec from './src/spec.mjs'
 
+const { motions, tones } = spec
+const flags = Object.keys(icons).filter(n => n.startsWith('flag-')), signs = Object.keys(icons).filter(n => !n.startsWith('flag-'))
+const groups = spec.groups.map(g => ({ ...g, items: g.items.map(i => i.map(s => s.replace('{{FLAGS}}', flags.length))) }))
 const { version } = JSON.parse(read('package.json', 'utf8'))
 const CDN = `https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@${version}/dist/gem.js`
 const TAG = `<script src="${CDN}"></script>`
@@ -24,14 +27,14 @@ const size = Math.round(gzipSync(js).length / 1024)
 const plain = s => s.replace(/<\/?code>/g, '`').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 const llms = `# GEM CSS ${version}
 
-> A black and white web framework with one rhythm. One script, plain HTML, six attributes. No build step, no class names.
+> A black and white web framework with one rhythm. One script, plain HTML, seven attributes. No build step, no class names.
 
 ## Rules
 1. Put this first in <head>, without defer or async: ${TAG}
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
-3. Use only these six attributes: gem, icon, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
+3. Use only these seven attributes: gem, icon, badge, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
-5. No colours. Use the variables --paper, --surface, --ink, --ink-2, --line. For contrast use tone="yin" (dark) or tone="yang" (light) on a section.
+5. No colours of your own. Use the variables --paper, --surface, --ink, --ink-2, --line. For contrast use tone="yin" (dark) or tone="yang" (light) on a section.
 6. Icons come only from the list below. Never paste SVG for them. An icon-only button needs aria-label.
 7. Use motion sparingly: at most one ambient motion per section. GEM queues arrivals and stops ambient motion after a few breaths.
 8. When done, run GEM.check() in the console. It returns [{ problem, fix, html }]. Fix until it returns [].
@@ -40,7 +43,7 @@ const llms = `# GEM CSS ${version}
 - Everything, tables and forms included, adapts to tone and to dark mode by itself.
 - <dialog> and popover menus may sit anywhere in <body>; next to the button that opens them is fine.
 - A form in a dialog: <form method="dialog"> closes the dialog on submit without sending anything. To send, use a normal action and method. A <button> inside a form submits; other buttons in it need type="button".
-- gem="yinyang" already shows the coin, so do not combine it with icon.
+- gem="yinyang" is the signature: at most one per page, on the most important action. All other buttons are plain, ghost or quiet. It already shows the coin, so do not combine it with icon or badge.
 - Footer: plain text and links. For columns use <div gem="grid"> inside it.
 - Headings go outside gem="tabs", which contains only <section aria-label="Tab title">. The aria-label is what visitors see on the tab.
 
@@ -68,15 +71,19 @@ const llms = `# GEM CSS ${version}
 
 ## icon="…"
 On button, a, summary, headings, p, li, card, chip, note, or an empty <span icon="…">. Moves on hover and focus.
-${Object.keys(icons).join(', ')}
+${signs.join(', ')}
+Flags in real colours: ${flags.join(', ')}
 States: aria-pressed="true" or aria-expanded="true" on the button turns menu into a cross, play into pause, sun into moon, opens lock, fills heart, star and bookmark.
+
+## badge="…"
+A counter or dot on button, a, avatar, card, li, heading or a tab <section>. badge="3" shows 3, badge="" shows a dot, badge="0" hides it, above 99 it shows 99+. Set the attribute again to update it. For a word such as New use <span gem="badge">.
 
 ## motion="…"
 ${motions.map(m => `- ${m[0]} (${m[1]}): ${m[2]}`).join('\n')}
 - none: on <html>, stops everything
 
 ## tone="…"
-- yin: dark. yang: light. On <html> or any element. Without it the page follows the system.
+- yin: dark. yang: light. On <html> or any element. Without it the page follows the system, so do not set tone on <html>.
 
 ## tip="…"
 A tooltip with this text. It does not replace aria-label.
@@ -100,10 +107,10 @@ const example = i => `<article class="ex"${i[0] ? ` id="gem-${i[0]}"` : ''}>
 <div class="demo">${i[0] === 'enso' ? '' : i[4]}</div>
 <pre><code>${esc(i[4])}</code></pre></article>`
 const parts = {
-  TAG: esc(TAG), VERSION: version, SIZE: size, COUNT: Object.keys(icons).length,
+  TAG: esc(TAG), VERSION: version, SIZE: size, COUNT: signs.length, FLAGS: flags.length,
   NAV: [...groups.map(g => [g.id, g.en, g.de]), ['motion', 'Motion', 'Bewegung'], ['icons', 'Icons', 'Icons'], ['adjust', 'Adjust', 'Anpassen']].map(g => `<a href="#${g[0]}" data-de="${g[2]}">${g[1]}</a>`).join(''),
   GROUPS: groups.map(g => `<section id="${g.id}">${t(g.en, g.de, 'h2')}${g.items.map(example).join('\n')}</section>`).join('\n'),
-  MOTIONS: motions.map(m => `<button gem="card" class="mo" data-motion="${m[0]}"><span class="stage">${m[0] === 'draw' ? '<span icon="enso"></span>' : m[0] === 'words' ? '<span>one by one</span>' : '<span class="gem-coin"></span>'}</span><b>${m[0]}</b>${t(m[2], m[3], 'small')}</button>`).join(''),
+  MOTIONS: motions.map(m => `<button gem="card" class="mo" data-motion="${m[0]}"><span class="stage">${m[0] === 'draw' ? '<span icon="enso"></span>' : m[0] === 'words' ? '<span>one by one</span>' : '<span class="blob"></span>'}</span><b>${m[0]}</b>${t(m[2], m[3], 'small')}</button>`).join(''),
   ICONS: Object.keys(icons).map(n => `<button gem="quiet" class="ic" data-name="${n}" icon="${n}"><span>${n}</span></button>`).join(''),
 }
 for (const f of readdirSync('site')) {

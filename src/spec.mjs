@@ -8,13 +8,16 @@ export const groups = [
 <button icon="bell" aria-label="Notifications"></button>
 <button disabled>Disabled</button>
 <button aria-busy="true">Saving</button>`],
-    ['yinyang', 'button, a', 'The signature button. The coin rolls across and everything behind it turns into its opposite.', 'Der Signatur-Button. Die Münze rollt hinüber, und hinter ihr wird alles zu seinem Gegenteil.', `<button gem="yinyang">Find your balance</button>
+    ['yinyang', 'button, a', 'The signature button. The coin rolls across and everything behind it turns into its opposite. Use it once per page, for the one thing that matters most.', 'Der Signatur-Button. Die Münze rollt hinüber, und hinter ihr wird alles zu seinem Gegenteil. Einmal pro Seite, für das Wichtigste.', `<button gem="yinyang">Find your balance</button>
 <button gem="yinyang" aria-pressed="true">Rolled</button>`],
     ['ghost', 'button, a', 'Outline only, for the second choice.', 'Nur Umriss, für die zweite Wahl.', `<button gem="ghost">Cancel</button>`],
     ['quiet', 'button, a', 'No outline, for toolbars.', 'Ohne Umriss, für Werkzeugleisten.', `<button gem="quiet" icon="edit">Edit</button>
 <button gem="quiet" icon="trash" aria-label="Delete" tip="Delete"></button>`],
+    ['', '', 'A counter on a button: <code>badge="3"</code>. Empty for a plain dot. Change the attribute and it updates, <code>0</code> hides it.', 'Ein Zähler am Button: <code>badge="3"</code>. Leer ergibt nur einen Punkt. Ändert sich das Attribut, ändert er sich mit, <code>0</code> blendet ihn aus.', `<button icon="bell" badge="3" aria-label="Notifications"></button>
+<button gem="ghost" icon="mail" badge="128">Inbox</button>
+<button gem="quiet" icon="chat" badge="" aria-label="Chat"></button>`],
     ['button', 'a', 'Makes a link look like a button.', 'Lässt einen Link wie einen Button aussehen.', `<a gem="button" href="#buttons" icon="download">Download</a>`],
-    ['theme', 'button', 'Switches light and dark. The choice is remembered.', 'Wechselt Hell und Dunkel. Die Wahl wird gemerkt.', `<button gem="theme"></button>`],
+    ['theme', 'button', 'Light and dark follow the system on their own. This button lets visitors switch; switching back follows the system again.', 'Hell und Dunkel folgen von selbst dem System. Mit diesem Button schalten Besucher um; wer zurückschaltet, folgt wieder dem System.', `<button gem="theme"></button>`],
   ] },
   { id: 'forms', en: 'Forms', de: 'Formulare', items: [
     ['', '', 'Wrap each field in a label. Nothing else is needed.', 'Jedes Feld kommt in ein Label. Mehr braucht es nicht.', `<form>
@@ -25,7 +28,9 @@ export const groups = [
   <label><input type="checkbox" checked> Send me a copy</label>
   <button type="button" icon="mail">Send</button>
 </form>`],
-    ['switch', 'input[type=checkbox]', 'A checkbox as a rolling switch.', 'Eine Checkbox als rollender Schalter.', `<label><input type="checkbox" gem="switch" checked> Quiet mode</label>`],
+    ['switch', 'input[type=checkbox]', 'A checkbox as a switch.', 'Eine Checkbox als Schalter.', `<label><input type="checkbox" gem="switch" checked> Quiet mode</label>`],
+    ['field', '', 'An icon inside a field, and a button if you need one.', 'Ein Icon im Feld, bei Bedarf mit Button.', `<label>Search <span gem="field" icon="search"><input type="search" name="q"></span></label>
+<div gem="field" icon="mail"><input type="email" aria-label="Email" placeholder="you@example.com"><button type="button">Join</button></div>`],
     ['choice', 'fieldset', 'A few options side by side.', 'Wenige Optionen nebeneinander.', `<fieldset gem="choice">
   <legend>View</legend>
   <label><input type="radio" name="view" checked> Day</label>
@@ -66,10 +71,10 @@ export const groups = [
   <nav><a href="#navigation" aria-current="page">Work</a><a href="#navigation">About</a></nav>
   <button gem="theme"></button>
 </header>`],
-    ['tabs', '', 'Each section becomes a tab, titled by its <code>aria-label</code>.', 'Jede Section wird ein Tab, der Titel kommt aus <code>aria-label</code>.', `<div gem="tabs">
-  <section aria-label="Morning">Tea and light.</section>
-  <section aria-label="Noon">A short walk.</section>
-  <section aria-label="Evening">Quiet.</section>
+    ['tabs', '', 'Each section becomes a tab, titled by its <code>aria-label</code>. <code>icon</code> and <code>badge</code> on the section show up on the tab.', 'Jede Section wird ein Tab, der Titel kommt aus <code>aria-label</code>. <code>icon</code> und <code>badge</code> an der Section erscheinen auf dem Tab.', `<div gem="tabs">
+  <section aria-label="Inbox" icon="mail" badge="4">Four new messages.</section>
+  <section aria-label="Calendar" icon="calendar" badge="">Something is due today.</section>
+  <section aria-label="Notes">Nothing new here.</section>
 </div>`],
     ['menu', '[popover]', 'A dropdown. Built on the native popover.', 'Ein Aufklappmenü auf Basis des nativen Popovers.', `<button popovertarget="more" gem="ghost" icon="chevron-down">More</button>
 <div popover gem="menu" id="more">
@@ -78,6 +83,17 @@ export const groups = [
   <hr>
   <button icon="trash">Delete</button>
 </div>`],
+    ['', '', 'A language menu with flags. There are {{FLAGS}}, all named <code>flag-</code> plus country code.', 'Ein Sprachmenü mit Flaggen. Es gibt {{FLAGS}}, alle heißen <code>flag-</code> plus Länderkürzel.', `<button popovertarget="language" gem="ghost" icon="flag-gb">English</button>
+<div popover gem="menu" id="language">
+  <button icon="flag-gb">English</button>
+  <button icon="flag-de">Deutsch</button>
+  <button icon="flag-fr">Français</button>
+</div>`],
+    ['dock', 'nav', 'A bar at the bottom edge, like in an app. Three to five links.', 'Eine Leiste am unteren Rand, wie in einer App. Drei bis fünf Links.', `<nav gem="dock" aria-label="Main">
+  <a href="#gem-dock" icon="home" aria-current="page">Home</a>
+  <a href="#gem-dock" icon="chat" badge="2">Chat</a>
+  <a href="#gem-dock" icon="user">Me</a>
+</nav>`],
     ['path', 'nav', 'Where am I? Breadcrumbs.', 'Wo bin ich? Brotkrumen.', `<nav gem="path" aria-label="Breadcrumb"><ol>
   <li><a href="#navigation">Home</a></li>
   <li><a href="#navigation">Projects</a></li>
@@ -95,11 +111,13 @@ export const groups = [
   <a gem="card" href="#content" icon="leaf"><h3>Grow</h3><p>The whole card is a link.</p></a>
   <div gem="card" icon="mountain"><h3>Rest</h3><p>This one just sits there.</p></div>
 </div>`],
-    ['chip', '', 'A small label.', 'Eine kleine Marke.', `<span gem="chip">New</span>
+    ['badge', '', 'A solid label, for example next to a heading. For numbers on buttons use the <code>badge</code> attribute.', 'Eine gefüllte Marke, zum Beispiel neben einer Überschrift. Für Zahlen an Buttons gibt es das Attribut <code>badge</code>.', `<h3>Pro plan <span gem="badge">New</span></h3>
+<span gem="badge" icon="star">Top</span>`],
+    ['chip', '', 'A small outlined label.', 'Eine kleine Marke mit Umriss.', `<span gem="chip">New</span>
 <span gem="chip" icon="check">Tested</span>`],
     ['note', '', 'Something worth noticing.', 'Etwas, das auffallen soll.', `<div gem="note" icon="info"><b>Good to know</b><p>Notes keep their icon on the left.</p></div>`],
     ['stat', '', 'One number, large.', 'Eine große Zahl.', `<div gem="grid" style="--min:120px">
-  <div gem="stat"><b>6</b> attributes</div>
+  <div gem="stat"><b>7</b> attributes</div>
   <div gem="stat"><b>1</b> file</div>
 </div>`],
     ['steps', 'ol', 'A path in order, alternating between the two tones.', 'Ein Weg der Reihe nach, im Wechsel der zwei Töne.', `<ol gem="steps">
@@ -108,6 +126,18 @@ export const groups = [
   <li><h4>Check</h4><p>GEM.check() tells you what is off.</p></li>
 </ol>`],
     ['avatar', '', 'A round picture, or initials.', 'Ein rundes Bild oder Initialen.', `<span gem="avatar">AL</span>`],
+    ['avatars', '', 'Several people, overlapping.', 'Mehrere Personen, überlappend.', `<div gem="avatars"><span gem="avatar">AL</span><span gem="avatar">BK</span><span gem="avatar">CM</span></div>
+<span gem="avatar" badge="">DS</span>`],
+    ['list', 'ul, ol', 'Rows with an icon in front and something at the end.', 'Zeilen mit Icon vorn und etwas am Ende.', `<ul gem="list">
+  <li icon="bell">Notifications <input type="checkbox" gem="switch" aria-label="Notifications" checked></li>
+  <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
+  <li icon="mail">Messages <span gem="badge">5</span></li>
+</ul>`],
+    ['empty', '', 'When there is nothing to show yet.', 'Wenn es noch nichts zu zeigen gibt.', `<div gem="empty" icon="folder">
+  <h3>No files yet</h3>
+  <p>Add the first one to get started.</p>
+  <button icon="plus">Add file</button>
+</div>`],
     ['carousel', '', 'Slides that snap. The arrows are added for you.', 'Karten, die einrasten. Die Pfeile kommen von selbst.', `<div gem="carousel" style="--min:220px">
   <div gem="card">Spring</div>
   <div gem="card">Summer</div>

@@ -18,13 +18,14 @@ const store = {
   get: k => { try { return localStorage.getItem(k) } catch { return null } },
   set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch {} },
 }
+const darkSystem = matchMedia('(prefers-color-scheme: dark)')
 const saved = store.get('gem-tone')
 if (saved === 'yin' || saved === 'yang') root.setAttribute('tone', saved)
 if (store.get('gem-still')) root.setAttribute('motion', 'none')
 
 const words = {
-  en: { menu: 'Menu', theme: 'Switch light and dark', copy: 'Copy', copied: 'Copied', back: 'Back', next: 'Next', top: 'Back to top', begin: 'Begin', stop: 'Stop', in: 'Breathe in', out: 'Breathe out', done: 'Well done.', ready: 'Four breaths, whenever you like.' },
-  de: { menu: 'Menü', theme: 'Hell und dunkel wechseln', copy: 'Kopieren', copied: 'Kopiert', back: 'Zurück', next: 'Weiter', top: 'Nach oben', begin: 'Beginnen', stop: 'Beenden', in: 'Einatmen', out: 'Ausatmen', done: 'Schön.', ready: 'Vier Atemzüge, wann du magst.' },
+  en: { menu: 'Menu', theme: 'Switch light and dark', copy: 'Copy', copied: 'Copied', back: 'Back', next: 'Next', top: 'Back to top', begin: 'Begin', stop: 'Stop', in: 'Breathe in', out: 'Breathe out', done: 'Well done.', ready: 'Four breaths, whenever you like.', news: 'new' },
+  de: { menu: 'Menü', theme: 'Hell und dunkel wechseln', copy: 'Kopieren', copied: 'Kopiert', back: 'Zurück', next: 'Weiter', top: 'Nach oben', begin: 'Beginnen', stop: 'Beenden', in: 'Einatmen', out: 'Ausatmen', done: 'Schön.', ready: 'Vier Atemzüge, wann du magst.', news: 'neu' },
 }
 const say = k => (words[(root.lang || 'en').slice(0, 2)] || words.en)[k] || words.en[k]
 const still = () => root.getAttribute('motion') === 'none' || matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -37,6 +38,7 @@ const ms = name => { // resolves the calc() durations of the rhythm
 const TRAILING = /^(arrow-(right|down)|chevron-|external)/
 const svg = name => `<svg class="gem-i" data-i="${name}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`
 function icon(el) {
+  if (el.matches('[gem=tabs] > section')) return // the tab shows it, not the panel
   const name = el.getAttribute('icon')
   const old = $$(':scope > .gem-i', el)[0]
   if (!old || old.dataset.i !== name) {
@@ -46,7 +48,20 @@ function icon(el) {
     el[end ? 'append' : 'prepend'](make(svg(name)))
   }
   // CSS cannot see text nodes, so icon-only controls are marked here
-  if (el.matches('button, a[gem]')) el.toggleAttribute('data-solo', el.children.length === 1 && !el.textContent.trim())
+  if (el.matches('button, a[gem]')) el.toggleAttribute('data-solo', !ownText(el) && [...el.children].every(c => c.matches('.gem-i, .gem-b')))
+}
+const ownText = el => { const b = $$(':scope > .gem-b', el)[0]; return (b ? el.textContent.slice(0, el.textContent.lastIndexOf(b.textContent)) : el.textContent).trim() }
+
+/* ---------- counters ---------- */
+function badge(el) {
+  if (el.matches('[gem=tabs] > section')) return
+  const v = el.getAttribute('badge'), old = $$(':scope > .gem-b', el)[0]
+  const text = v == null || v === '0' ? null : v > 99 ? '99+' : v
+  if (old && old.textContent === text && !old.nextSibling) return
+  old && old.remove()
+  if (text == null) { if (el.dataset.b) { el.removeAttribute('aria-description'); delete el.dataset.b }; return }
+  const b = make('<span class="gem-b" aria-hidden="true"></span>'); b.textContent = text; el.append(b)
+  el.dataset.b = 1; el.setAttribute('aria-description', (text + ' ' + say('news')).trim()) // read out after the name
 }
 
 /* ---------- components ---------- */
@@ -61,8 +76,10 @@ const sized = new ResizeObserver(list => list.forEach(({ target: el }) => {
 const build = {
   yinyang: el => sized.observe(el),
   theme(el) {
-    el.append(make('<span class="gem-coin"></span>'))
-    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', say('theme'))
+    const own = el.hasAttribute('aria-label')
+    const show = () => { el.setAttribute('icon', isDark() ? 'sun' : 'moon'); icon(el); own || el.setAttribute('aria-label', say('theme')) }
+    show(); darkSystem.addEventListener('change', show); doc.addEventListener('gem:lang', show)
+    new MutationObserver(show).observe(root, { attributes: true, attributeFilter: ['tone'] })
     el.addEventListener('click', () => theme(isDark() ? 'yang' : 'yin', el))
   },
   bar(el) {
@@ -81,6 +98,8 @@ const build = {
     const tabs = panels.map((p, i) => {
       const t = make(`<button type="button" role="tab" id="${id(p)}-tab" aria-controls="${id(p)}"></button>`)
       t.textContent = p.getAttribute('aria-label') || i + 1
+      const sync = () => { for (const a of ['icon', 'badge']) p.hasAttribute(a) ? t.setAttribute(a, p.getAttribute(a)) : t.removeAttribute(a); if (p.hasAttribute('icon')) icon(t); badge(t) }
+      sync(); new MutationObserver(sync).observe(p, { attributes: true, attributeFilter: ['icon', 'badge'] })
       p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id); p.tabIndex = 0
       t.addEventListener('click', () => pick(i)); list.append(t); return t
     })
@@ -217,6 +236,7 @@ let ready = false
 function upgrade(scope) {
   const all = s => (scope.matches && scope.matches(s) ? [scope] : []).concat($$(s, scope))
   all('[icon]').forEach(icon)
+  all('[badge]').forEach(badge)
   if (!ready) return
   all('[gem]').forEach(el => { const k = el.getAttribute('gem'); build[k] && once(el, k, build[k]) })
   for (const s in base) all(s).forEach(el => once(el, s, base[s]))
@@ -225,14 +245,14 @@ function upgrade(scope) {
 new MutationObserver(list => {
   const todo = new Set()
   for (const m of list) {
-    if (m.type === 'attributes') todo.add(m.target)
+    if (m.type === 'attributes') { todo.add(m.target); if (m.attributeName === 'badge' && !m.target.hasAttribute('badge')) badge(m.target) }
     else {
-      m.addedNodes.forEach(n => n.nodeType === 1 && !n.classList.contains('gem-i') && todo.add(n))
-      if (m.target.nodeType === 1 && m.target.hasAttribute('icon')) todo.add(m.target) // a framework replaced the text
+      m.addedNodes.forEach(n => n.nodeType === 1 && !n.matches('.gem-i, .gem-b') && todo.add(n))
+      if (m.target.nodeType === 1 && m.target.matches('[icon], [badge]')) todo.add(m.target) // a framework replaced the text
     }
   }
   todo.forEach(el => el.isConnected && upgrade(el))
-}).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['icon', 'gem'] })
+}).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['icon', 'gem', 'badge'] })
 
 /* ---------- layers: native popover and dialog, plus placement and a fallback ---------- */
 let opener
@@ -257,13 +277,15 @@ function place(el, by, gap = 8, center) {
   const y = center ? (above > 8 ? above : below) : (below + h > innerHeight - 8 && above > 8 ? above : below)
   el.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px'; el.style.top = y + 'px'
 }
+let menuFor
+addEventListener('scroll', () => { const m = menuFor && doc.querySelector('[gem=menu]:popover-open'); m && place(m, menuFor) }, { passive: true, capture: true })
 doc.addEventListener('toggle', e => {
   const m = e.target
   if (!m.matches || !m.matches('[gem=menu][popover]')) return
   const b = doc.querySelector(`[popovertarget="${CSS.escape(m.id)}"]`)
   const open = e.newState === 'open'
   if (b) b.setAttribute('aria-expanded', open)
-  if (open) { place(m, opener || b); const first = m.querySelector('a, button'); first && first.focus({ focusVisible: false }) }
+  if (open) { menuFor = opener || b; place(m, menuFor); const first = m.querySelector('a, button'); first && first.focus({ focusVisible: false }) }
 }, true)
 doc.addEventListener('keydown', e => {
   const m = e.target.closest && e.target.closest('[gem=menu]')
@@ -301,8 +323,9 @@ function toast(text, { icon: name, time = 3500 } = {}) {
   toasts.append(t)
   setTimeout(() => { t.style.opacity = 0; setTimeout(() => t.remove(), still() ? 0 : 600) }, time)
 }
-const isDark = () => { const t = root.getAttribute('tone'); return t ? t === 'yin' : matchMedia('(prefers-color-scheme: dark)').matches }
+const isDark = () => { const t = root.getAttribute('tone'); return t ? t === 'yin' : darkSystem.matches }
 function theme(tone, from) {
+  if (tone === (darkSystem.matches ? 'yin' : 'yang')) tone = 'auto' // same as the system: follow it again
   store.set('gem-tone', tone === 'auto' ? null : tone)
   const set = () => tone === 'auto' ? root.removeAttribute('tone') : root.setAttribute('tone', tone)
   if (!doc.startViewTransition || still()) return set()
@@ -330,10 +353,11 @@ function check(scope = doc) {
       const v = el.getAttribute(attr)
       if (!list.includes(v)) add(el, `${attr}="${v}" does not exist`, `Did you mean ${attr}="${closest(v, list)}"? All values: ${list.join(', ')}`)
       else if (attr === 'gem' && NAMES.gem[v] && !el.matches(NAMES.gem[v])) add(el, `gem="${v}" is on <${el.localName}>`, `Use it on: ${NAMES.gem[v]}`)
-      if (attr === 'icon' && el.matches('input, img, textarea, select')) add(el, `<${el.localName}> cannot hold an icon`, 'Put icon on the label or on a <span icon> next to it')
+      if (attr === 'icon' && el.matches('input, img, textarea, select')) add(el, `<${el.localName}> cannot hold an icon`, 'Wrap it: <span gem="field" icon="search"><input></span>')
     }
   }
-  const named = el => el.textContent.trim() || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.title || el.querySelector('img[alt]:not([alt=""])')
+  $$('[gem=yinyang][badge], input[badge], img[badge]', scope).forEach(el => add(el, 'badge does not work here', 'Use it on a button, link, tab section, avatar, card, list item or heading'))
+  const named = el => ownText(el) || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.title || el.querySelector('img[alt]:not([alt=""])')
   $$('button, a[href]', scope).forEach(el => named(el) || add(el, 'This control has no name', 'Add text or aria-label="…"'))
   $$('img:not([alt])', scope).forEach(el => add(el, 'Image without alt', 'Add alt="…", or alt="" if it is decoration'))
   $$('input:not([type=hidden], [type=submit], [type=button], [type=reset]), select, textarea', scope).forEach(el => (el.labels && el.labels.length) || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || add(el, 'Field without label', 'Wrap it: <label>Name <input></label>'))

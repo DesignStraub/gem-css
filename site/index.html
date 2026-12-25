@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 <title>GEM CSS: two tones, one rhythm</title>
-<meta name="description" content="A black and white web framework for people and AIs. One script, plain HTML, six attributes, icons that move.">
+<meta name="description" content="A black and white web framework for people and AIs. One script, plain HTML, seven attributes, icons that move.">
 </head>
 <body>
 <header gem="bar">
@@ -20,7 +20,7 @@
 <main>
   <section class="open"><span class="gem-coin disc" motion="turn"></span><h1 data-de="Zwei Töne, ein Rhythmus.">Two tones, one rhythm.</h1></section>
   <section class="under" style="border:0">
-    <p data-de="GEM ist ein Web-Framework in Schwarz und Weiß. Ein Skript, normales HTML, und Icons, die sich von selbst bewegen.">GEM is a web framework in black and white. One script, plain HTML, and icons that move on their own.</p>
+    <p data-de="GEM ist ein Web-Framework in Schwarz und Weiß. Ein Skript, normales HTML, und Icons, die auf Berührung reagieren.">GEM is a web framework in black and white. One script, plain HTML, and icons that respond when you touch them.</p>
     <div gem="row" style="justify-content:center"><a gem="yinyang" href="docs.html" data-de="Zur Doku">Read the docs</a><a gem="ghost" href="#ai" icon="robot"><span data-de="Für deine KI">For your AI</span></a></div>
     <pre><code>{{TAG}}</code></pre>
   </section>
@@ -31,24 +31,25 @@
         <h2 data-de="So wenig schreibst du">This is all you write</h2>
         <p data-de="Kein SVG im Code, keine Klassen, kein Build. Fahr über die Buttons.">No SVG in your code, no classes, no build step. Move over the buttons.</p>
         <div gem="row">
-          <button gem="yinyang">Balance</button>
+          <button icon="bell" badge="3" aria-label="Notifications"></button>
           <button icon="heart" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">Like</button>
           <button gem="ghost" icon="play" aria-pressed="false" aria-label="Play" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')"></button>
         </div>
       </div>
-      <pre><code>&lt;button gem="yinyang"&gt;Balance&lt;/button&gt;
+      <pre><code>&lt;button icon="bell" badge="3" aria-label="Notifications"&gt;&lt;/button&gt;
 &lt;button icon="heart"&gt;Like&lt;/button&gt;
 &lt;button icon="play" aria-label="Play"&gt;&lt;/button&gt;</code></pre>
     </div>
   </section>
 
   <section>
-    <h2 data-de="Sechs Attribute, sonst nichts">Six attributes, nothing else</h2>
+    <h2 data-de="Sieben Attribute, sonst nichts">Seven attributes, nothing else</h2>
     <dl class="six">
       <div><dt>gem</dt><dd data-de="Was es ist: card, tabs, bar, yinyang …">What it is: card, tabs, bar, yinyang …</dd></div>
       <div><dt>icon</dt><dd data-de="Eines von {{COUNT}} Icons, die sich bewegen">One of {{COUNT}} icons that move</dd></div>
+      <div><dt>badge</dt><dd data-de="Ein Zähler oder Punkt, an Buttons, Tabs und Links">A counter or a dot, on buttons, tabs and links</dd></div>
       <div><dt>motion</dt><dd data-de="Wie es ankommt oder atmet: rise, ink, breathe …">How it arrives or breathes: rise, ink, breathe …</dd></div>
-      <div><dt>tone</dt><dd data-de="yin ist dunkel, yang ist hell, überall auf der Seite">yin is dark, yang is light, anywhere on the page</dd></div>
+      <div><dt>tone</dt><dd data-de="yin ist dunkel, yang ist hell, für einzelne Bereiche. Die Seite selbst folgt dem System.">yin is dark, yang is light, for single sections. The page itself follows the system.</dd></div>
       <div><dt>tip</dt><dd data-de="Ein Tooltip">A tooltip</dd></div>
       <div><dt>aria-*</dt><dd data-de="Zustände. aria-pressed füllt das Herz, aria-expanded macht aus dem Menü ein Kreuz.">States. aria-pressed fills the heart, aria-expanded turns the menu into a cross.</dd></div>
     </dl>
@@ -67,7 +68,7 @@
   </section>
 
   <section>
-    <h2 data-de="{{COUNT}} Icons, die sich bewegen">{{COUNT}} icons that move</h2>
+    <h2 data-de="{{COUNT}} Icons, die sich bewegen, und {{FLAGS}} Flaggen">{{COUNT}} icons that move, and {{FLAGS}} flags</h2>
     <p data-de="Die Glocke schwingt, das Auge blinzelt, der Brief faltet sich. Ein Klick kopiert das Attribut.">The bell swings, the eye blinks, the letter folds. A click copies the attribute.</p>
     <div class="wall bare">{{ICONS}}</div>
   </section>

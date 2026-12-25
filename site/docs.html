@@ -19,12 +19,20 @@
 </header>
 <main>
 <div class="doc">
-<nav aria-label="Contents"><a href="#start">Start</a>{{NAV}}</nav>
+<nav aria-label="Contents"><a href="#start">Start</a><a href="#modes" data-de="Hell und Dunkel">Light and dark</a>{{NAV}}</nav>
 <div>
   <section id="start"><h1 data-de="Doku">Docs</h1>
     <p data-de="Setze das Skript als Erstes in den <code>&amp;lt;head&amp;gt;</code>, ohne <code>defer</code>. So ist die Seite schon beim ersten Bild gestaltet. Es wiegt etwa {{SIZE}} KB (gzip) und lädt nichts nach.">Put the script first in <code>&lt;head&gt;</code>, without <code>defer</code>, so the page is styled from its first frame. It weighs about {{SIZE}} KB gzipped and loads nothing else.</p>
     <pre><code>{{TAG}}</code></pre>
     <div gem="note" icon="info"><b data-de="GEM braucht JavaScript">GEM needs JavaScript</b><p data-de="Styles, Icons und Verhalten stecken in einer Datei. Ohne JavaScript bleibt schlichtes, lesbares HTML.">Styles, icons and behaviour live in one file. Without JavaScript, plain readable HTML remains.</p></div>
+  </section>
+  <section id="modes"><h2 data-de="Hell und Dunkel">Light and dark</h2>
+    <p data-de="Die Seite übernimmt den Modus des Systems, ohne dass du etwas einstellst, und wechselt mit, wenn das System wechselt. Für einzelne Bereiche gibt es <code>tone</code>.">The page takes the mode of the system without any setting, and changes along when the system does. For single sections there is <code>tone</code>.</p>
+    <div gem="grid" style="--min:200px"><div gem="card" tone="yang" style="border:1px solid var(--line)"><b>tone="yang"</b><p data-de="Immer hell">Always light</p></div><div gem="card" tone="yin" style="border:1px solid var(--line)"><b>tone="yin"</b><p data-de="Immer dunkel">Always dark</p></div></div>
+    <br><pre><code>&lt;section tone="yin"&gt;…&lt;/section&gt;
+
+GEM.theme('yin')   // dark, remembered
+GEM.theme('auto')  // back to the system</code></pre>
   </section>
   {{GROUPS}}
   <section id="motion"><h2 data-de="Bewegung">Motion</h2>
@@ -32,7 +40,7 @@
     <div class="mos">{{MOTIONS}}</div>
     <br><p data-de="Wer im System weniger Bewegung einstellt, bekommt keine. <code>&amp;lt;html motion=&quot;none&quot;&amp;gt;</code> schaltet sie für alle ab.">Visitors who ask their system for less motion get none. <code>&lt;html motion="none"&gt;</code> turns it off for everyone.</p>
   </section>
-  <section id="icons"><h2>Icons</h2><p data-de="Ein Klick kopiert das Attribut.">A click copies the attribute.</p><div class="wall">{{ICONS}}</div></section>
+  <section id="icons"><h2>Icons</h2><p data-de="{{COUNT}} Icons und {{FLAGS}} Flaggen. Ein Klick kopiert das Attribut.">{{COUNT}} icons and {{FLAGS}} flags. A click copies the attribute.</p><div class="wall">{{ICONS}}</div></section>
   <section id="adjust"><h2 data-de="Anpassen">Adjust</h2>
     <p data-de="GEM liegt in <code>@layer gem</code>. Deine eigenen Regeln gewinnen also immer, ohne <code>!important</code>.">GEM sits in <code>@layer gem</code>, so your own rules always win, without <code>!important</code>.</p>
     <pre><code>:root {

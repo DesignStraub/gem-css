@@ -13,6 +13,14 @@ const l = d => `<path pathLength="1" d="${d}"/>`
 const c = (x, y, r, a = '') => `<circle cx="${x}" cy="${y}" r="${r}"${a ? ' ' + a : ''}/>`
 const dot = (x, y, r = 1) => c(x, y, r, 'class="f"')
 
+// Flags keep their real colours. 20×14, thin outline, sways like cloth.
+const rect = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`
+const flag = d => `<g class="k swing" style="--o:2px 19px"><g stroke="none">${d}</g><rect class="edge" x="2" y="5" width="20" height="14" rx=".6"/></g>`
+const rows = (...f) => flag(f.map((c, n) => rect(2, +(5 + n * 14 / f.length).toFixed(2), 20, +(14 / f.length).toFixed(2), c)).join(''))
+const cols = (...f) => flag(f.map((c, n) => rect(+(2 + n * 20 / f.length).toFixed(2), 5, +(20 / f.length).toFixed(2), 14, c)).join(''))
+const nordic = (base, cross, inner) => flag(rect(2, 5, 20, 14, base) + rect(7.5, 5, 3.6, 14, cross) + rect(2, 10.2, 20, 3.6, cross) + (inner ? rect(8.4, 5, 1.8, 14, inner) + rect(2, 11.1, 20, 1.8, inner) : ''))
+const stars = [...Array(12)].map((_, n) => `<circle cx="${(12 + 4.4 * Math.sin(n * Math.PI / 6)).toFixed(2)}" cy="${(12 - 4.4 * Math.cos(n * Math.PI / 6)).toFixed(2)}" r=".62" fill="#fc0"/>`).join('')
+
 export default {
   // direction
   'arrow-right': go(3, 0, p('M5 12h14M13 6l6 6-6 6')),
@@ -79,6 +87,13 @@ export default {
   cube: go(0, -1.5, p('M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z')) + g('draw', l('M4.5 7.7L12 12l7.5-4.3') + l('M12 12v8.5')),
   robot: '<rect x="4.5" y="8" width="15" height="11" rx="3"/>' + p('M9.5 16h5') + g('blink', dot(9, 12.3, 1.2) + dot(15, 12.3, 1.2), '12px 12.3px') + g('swing', p('M12 8V5') + dot(12, 4, 1.2), '12px 8px'),
 
+  flag: p('M5 21V4') + g('swing', p('M5 4.5h13l-3 4.2 3 4.3H5'), '5px 9px'),
+  tag: g('swing', p('M4 4h7.5l8.5 8.5-7.5 7.5L4 11.5z') + dot(8, 8, 1.3), '4px 4px'),
+  gift: '<rect x="4" y="11" width="16" height="9" rx="1"/>' + p('M12 8v12') + go(0, -2, p('M3 8h18v3H3zM12 8C8 8 7 3.5 9.5 3.5S12 8 12 8zM12 8c4 0 5-4.5 2.5-4.5S12 8 12 8z')),
+  chart: p('M4 4v16h16') + g('draw', l('M8 16v-4') + l('M12.5 16V8') + l('M17 16v-6')),
+  grid: g('beat', '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
+  more: go(0, -2, dot(5, 12, 1.5)) + g('beat', dot(12, 12, 1.5)) + go(0, 2, dot(19, 12, 1.5)),
+
   // stillness
   sun: `<g class="off">${c(12, 12, 4) + g('spin', p('M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7')).replace('class="k spin"', 'class="k spin" style="--a:90deg"')}</g><g class="on">${p('M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z')}</g>`,
   moon: g('swing', p('M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z')),
@@ -91,4 +106,27 @@ export default {
   enso: g('draw', l('M16.5 4.7a8.5 8.5 0 1 0 3.7 5')),
   yinyang: g('spin', c(12, 12, 8.5) + p('M12 3.5a4.25 4.25 0 0 1 0 8.5 4.25 4.25 0 0 0 0 8.5 8.5 8.5 0 0 0 0-17z', 'class="f"') + dot(12, 16.25, 1.2) + '<circle class="p0" cx="12" cy="7.75" r="1.2"/>'),
   gem: g('spin', p('M12 2.5l9.5 9.5-9.5 9.5L2.5 12z') + p('M12 2.5a4.75 4.75 0 0 1 0 9.5 4.75 4.75 0 0 0 0 9.5l9.5-9.5z', 'class="f"') + dot(9.6, 16.25, 1.1) + '<circle class="p0" cx="13.2" cy="7.3" r="1.1"/>').replace('class="k spin"', 'class="k spin" style="--a:180deg"'),
+
+  // flags
+  'flag-de': rows('#000', '#d00', '#ffce00'),
+  'flag-at': rows('#c8102e', '#fff', '#c8102e'),
+  'flag-ch': flag(rect(2, 5, 20, 14, '#d52b1e') + rect(10.6, 7.5, 2.8, 9, '#fff') + rect(7.5, 10.6, 9, 2.8, '#fff')),
+  'flag-gb': flag(rect(2, 5, 20, 14, '#012169') + '<path d="M2 5l20 14M22 5L2 19" stroke="#fff" stroke-width="2.8" stroke-linecap="butt"/><path d="M2 5l20 14M22 5L2 19" stroke="#c8102e" stroke-width="1" stroke-linecap="butt"/>' + rect(9.7, 5, 4.6, 14, '#fff') + rect(2, 9.7, 20, 4.6, '#fff') + rect(10.6, 5, 2.8, 14, '#c8102e') + rect(2, 10.6, 20, 2.8, '#c8102e')),
+  'flag-us': flag(rect(2, 5, 20, 14, '#fff') + [0, 1, 2, 3].map(n => rect(2, 5 + n * 4, 20, 2, '#b22234')).join('') + rect(2, 5, 9, 8, '#3c3b6e') + [0, 1, 2].flatMap(y => [0, 1, 2].map(x => `<circle cx="${3.9 + x * 2.6}" cy="${6.6 + y * 2.4}" r=".55" fill="#fff"/>`)).join('')),
+  'flag-fr': cols('#002654', '#fff', '#ce1126'),
+  'flag-it': cols('#009246', '#fff', '#ce2b37'),
+  'flag-es': flag(rect(2, 5, 20, 14, '#aa151b') + rect(2, 8.5, 20, 7, '#f1bf00')),
+  'flag-pt': flag(rect(2, 5, 20, 14, '#d00') + rect(2, 5, 8, 14, '#060') + '<circle cx="10" cy="12" r="3" fill="#ff0"/><circle cx="10" cy="12" r="1.7" fill="#d00"/>'),
+  'flag-nl': rows('#ae1c28', '#fff', '#21468b'),
+  'flag-be': cols('#000', '#fdda24', '#ef3340'),
+  'flag-pl': rows('#fff', '#dc143c'),
+  'flag-ua': rows('#0057b7', '#ffd700'),
+  'flag-ie': cols('#169b62', '#fff', '#ff883e'),
+  'flag-dk': nordic('#c8102e', '#fff'),
+  'flag-se': nordic('#006aa7', '#fecc02'),
+  'flag-no': nordic('#ba0c2f', '#fff', '#00205b'),
+  'flag-fi': nordic('#fff', '#002f6c'),
+  'flag-tr': flag(rect(2, 5, 20, 14, '#e30a17') + '<circle cx="9.5" cy="12" r="3.5" fill="#fff"/><circle cx="10.4" cy="12" r="2.8" fill="#e30a17"/><path d="M15.7 12l-2.9.95.02-3.05 1.8 2.47-2.9.95 2.9.95-1.8 2.47-.02-3.05z" fill="#fff" transform="translate(0 -.75)"/>'),
+  'flag-jp': flag(rect(2, 5, 20, 14, '#fff') + '<circle cx="12" cy="12" r="4" fill="#bc002d"/>'),
+  'flag-eu': flag(rect(2, 5, 20, 14, '#039') + stars),
 }

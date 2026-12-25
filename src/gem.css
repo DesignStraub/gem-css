@@ -63,8 +63,7 @@ figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
 [hidden] { display: none !important; }
 a { color: inherit; text-decoration: underline 1px var(--line-2); text-underline-offset: .22em; transition: text-decoration-color var(--blink); }
 a:hover { text-decoration-color: var(--ink); }
-hr { height: 9px; margin: 48px 0; border: 0; background: linear-gradient(var(--line), var(--line)) center/100% 1px no-repeat; position: relative; }
-hr::after { content: ""; position: absolute; inset: 0; margin: auto; width: 9px; border-radius: 50%; background: linear-gradient(90deg, var(--paper) 50%, var(--ink) 50%); border: 1px solid var(--ink); }
+hr { height: 1px; margin: 48px 0; border: 0; background: var(--line); }
 blockquote { padding: 0; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.4; letter-spacing: -.015em; }
 blockquote cite { display: block; margin-top: 12px; font: 14px var(--font); color: var(--ink-2); letter-spacing: 0; }
 mark { background: var(--ink); color: var(--paper); padding: .05em .35em; border-radius: 5px; }
@@ -72,7 +71,7 @@ kbd { padding: .15em .5em; border: 1px solid var(--line-2); border-bottom-width:
 code { font: .9em var(--mono); background: var(--surface); padding: .12em .4em; border-radius: 6px; }
 pre { position: relative; background: var(--surface); border-radius: var(--r); }
 pre code { display: block; padding: 18px 60px 18px 20px; background: none; overflow-x: auto; font-size: 14px; line-height: 1.65; tab-size: 2; }
-pre > button.gem-copy { position: absolute; top: 8px; right: 8px; min-height: 36px; padding: 0 9px; background: var(--surface); color: var(--ink-2); border-color: transparent; }
+pre > button.gem-copy { position: absolute; top: 6px; right: 0; min-height: 40px; width: auto; padding: 0 16px 0 10px; border-radius: 0 var(--r) var(--r) 0; background: var(--surface); color: var(--ink-2); border-color: transparent; }
 dt { font-weight: 640; } dd { margin: 0 0 .8em; color: var(--ink-2); }
 
 table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
@@ -94,6 +93,7 @@ body > footer { padding-block: 36px; border-top: 1px solid var(--line); font-siz
 .gem-i .f { fill: currentColor; stroke: none; }
 .gem-i .p { fill: var(--paper); }
 .gem-i .p0 { fill: var(--paper); stroke: none; }
+.gem-i .edge { stroke: var(--line-2); stroke-width: .7; }
 .gem-i .fill { transition: fill var(--moment); }
 .gem-i .k { transform-origin: var(--o, 12px 12px); }
 .gem-i .on { display: none; }
@@ -129,8 +129,8 @@ a:not([gem])[icon] > .gem-i:last-child:not(:only-child) { margin-inline: .25em 0
   .draw { animation: none; } .draw > * { animation: k-draw calc(var(--moment) * 1.4) var(--calm); }
 }
 
-/* ---------- the coin: yin and yang, drawn with gradients ---------- */
-[gem=yinyang]::before, input[gem=switch]::before, .gem-coin, [gem=loader]::before, button[aria-busy=true]::before {
+/* ---------- the coin: yin and yang, only on the signature button and the breath ---------- */
+[gem=yinyang]::before, .gem-coin {
   content: ""; border-radius: 50%; flex: none;
   background:
     radial-gradient(ellipse 25% 25% at 50% 25%, var(--pure) calc(28% - .75px), var(--pure-2) calc(28% + .75px) calc(100% - .75px), transparent calc(100% + .75px)),
@@ -206,19 +206,25 @@ input[type=radio]:checked::before { transform: none; }
 input:is([type=checkbox], [type=radio]):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: none; }
 
 input[gem=switch] { width: 58px; height: 32px; border-radius: 99px; display: block; place-items: normal; background: var(--surface-2); }
-input[gem=switch]::before { display: block; width: 23px; height: 23px; margin: 3px; transition: transform var(--moment) var(--calm); }
+input[gem=switch]::before { content: ""; display: block; width: 22px; height: 22px; margin: 3.5px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1px var(--line-2); transition: transform var(--moment) var(--calm); }
 input[gem=switch]:checked { background: var(--ink); }
-input[gem=switch]:checked::before { transform: translateX(26px) rotate(180deg); }
+input[gem=switch]:checked::before { transform: translateX(26px); }
 
 input[type=range] { appearance: none; width: 100%; height: 28px; margin: 0; background: linear-gradient(90deg, var(--ink) var(--fill, 50%), var(--line-2) 0) center/100% 2px no-repeat; cursor: pointer; }
-input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--pure); background: linear-gradient(90deg, var(--pure-2) 50%, var(--pure) 50%); }
-input[type=range]::-moz-range-thumb { width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--pure); background: linear-gradient(90deg, var(--pure-2) 50%, var(--pure) 50%); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--pure); background: var(--paper); }
+input[type=range]::-moz-range-thumb { width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--pure); background: var(--paper); }
 input[type=range]:focus-visible { box-shadow: none; outline: 2px solid var(--ink); border-radius: 99px; }
 progress, meter { appearance: none; display: block; width: 100%; height: 8px; border: 0; border-radius: 99px; overflow: hidden; background: var(--surface-2); }
 progress::-webkit-progress-bar, meter::-webkit-meter-bar { background: var(--surface-2); border: 0; border-radius: 99px; height: 8px; }
 progress::-webkit-progress-value { background: var(--ink); border-radius: 99px; transition: width var(--moment) var(--ease); }
 progress::-moz-progress-bar { background: var(--ink); border-radius: 99px; }
 meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value { background: var(--ink); }
+
+[gem=field] { position: relative; display: flex; align-items: center; width: 100%; font-weight: 400; }
+[gem=field] > .gem-i { position: absolute; left: 15px; width: 21px; height: 21px; color: var(--ink-2); pointer-events: none; }
+[gem=field][icon] > :is(input, select):not([type=checkbox], [type=radio]) { padding-left: 46px; }
+[gem=field] > button { position: absolute; right: 5px; min-height: 38px; padding: 0 14px; border-radius: calc(var(--r) - 4px); font-size: 14px; }
+[gem=field] > button[data-solo] { width: 38px; }
 
 /* floats, not flex: browsers disagree on a legend inside a flex fieldset */
 [gem=choice] { display: flow-root; width: fit-content; padding: 2px; border-radius: 26px; background: var(--surface-2); }
@@ -228,6 +234,18 @@ meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter
 [gem=choice] input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 [gem=choice] > label:has(:checked) { background: var(--ink); color: var(--paper); }
 [gem=choice] > label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- counters: badge="3", or badge="" for a plain dot ---------- */
+@keyframes g-pop { from { scale: 0; } 60% { scale: 1.2; } }
+.gem-b { flex: none; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--ink); color: var(--paper); font: 650 12px/1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: 0; animation: g-pop var(--moment) var(--ease) backwards; }
+.gem-b:empty { min-width: 9px; width: 9px; height: 9px; padding: 0; }
+:is(a, h1, h2, h3, h4, li) > .gem-b { margin-left: .45em; vertical-align: .12em; }
+:is(button:not([role=tab]), [gem=button], [gem=ghost], [gem=quiet], [gem=avatar], [gem=card], [gem=dock] > a)[badge] { position: relative; }
+:is(button:not([role=tab]), [gem=button], [gem=ghost], [gem=quiet], [gem=card]) > .gem-b { position: absolute; top: -10px; right: -7px; margin: 0; box-shadow: 0 0 0 2px var(--paper); }
+[gem=menu] > :is(a, button) > .gem-b { position: static; margin-left: auto; box-shadow: none; }
+[gem=quiet] > .gem-b { top: 2px; right: 1px; } [gem=quiet] > .gem-b:empty { top: 10px; right: 10px; }
+[gem=avatar] > .gem-b { position: absolute; top: -4px; right: -4px; box-shadow: 0 0 0 2px var(--paper); } [gem=avatar] > .gem-b:empty { inset: auto 1px 1px auto; width: 12px; height: 12px; min-width: 0; }
+[gem=dock] > a > .gem-b { position: absolute; top: 3px; left: calc(50% + 5px); margin: 0; box-shadow: 0 0 0 2px var(--paper); }
 
 /* ---------- layout ---------- */
 [gem=stack] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space); }
@@ -252,6 +270,11 @@ meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter
   [gem=bar] nav[data-open] { visibility: visible; opacity: 1; transform: none; }
   [gem=bar] nav a { padding: 13px 16px; font-size: 17px; }
 }
+[gem=dock] { position: fixed; z-index: 45; inset: auto 0 max(14px, env(safe-area-inset-bottom)); margin: auto; width: fit-content; max-width: calc(100% - 24px); display: flex; gap: 2px; padding: 6px; border: 1px solid var(--line); border-radius: 26px; background: var(--paper); box-shadow: var(--shade); }
+[gem=dock] > a { display: grid; justify-items: center; gap: 3px; min-width: 68px; padding: 8px 10px; border-radius: 20px; color: var(--ink-2); font-size: 12px; font-weight: 600; text-decoration: none; }
+[gem=dock] > a > .gem-i { margin: 0 !important; width: 24px; height: 24px; }
+[gem=dock] > a:hover { color: var(--ink); } [gem=dock] > a[aria-current] { background: var(--ink); color: var(--paper); }
+body:has(> [gem=dock]) { padding-bottom: 96px; } body:has(> [gem=dock]) > [gem=enso] { bottom: 100px; }
 [gem=path] :is(ol, ul) { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
 [gem=path] li { margin: 0; } [gem=path] li + li::before { content: "/"; margin: 0 9px; color: var(--ink-3); }
 [gem=pages] { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -267,9 +290,21 @@ meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter
 button[gem=card] { border: 0; width: 100%; text-align: left; font-weight: 400; }
 :is(a, button)[gem=card]:hover { background: var(--surface-2); transform: translateY(-3px); }
 [gem=chip] { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 99px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+[gem=badge] { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 7px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 650; line-height: 1.5; vertical-align: .15em; letter-spacing: 0; }
+:is(h1, h2, h3, h4) > [gem=badge] { margin-left: .4em; vertical-align: middle; }
 [gem=note] { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 18px 20px; border-radius: var(--r); background: var(--surface); }
 [gem=note] > * { grid-column: 2; margin: 0; } [gem=note] > .gem-i { grid-column: 1; grid-row: 1; width: 24px; height: 24px; }
 [gem=avatar] { width: var(--size, 52px); height: var(--size, 52px); border-radius: 50%; object-fit: cover; display: inline-grid; place-items: center; background: var(--ink); color: var(--paper); font-weight: 640; }
+[gem=avatars] { display: flex; }
+[gem=avatars] > * { flex: none; border: 2px solid var(--paper); box-sizing: content-box; }
+[gem=avatars] > * + * { margin-left: -14px; }
+[gem=avatars] > :nth-child(even) { background: var(--surface-2); color: var(--ink); }
+[gem=list] { list-style: none; padding: 0; }
+[gem=list] > li { display: flex; align-items: center; gap: 14px; max-width: none; min-height: 60px; margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
+[gem=list] > li > .gem-i { margin: 0; width: 24px; height: 24px; }
+[gem=list] > li > :last-child:not(.gem-i, :only-child) { margin-left: auto; }
+[gem=empty] { display: grid; justify-items: center; gap: 10px; padding: 48px 24px; border: 1.5px dashed var(--line-2); border-radius: var(--r-lg); text-align: center; color: var(--ink-2); }
+[gem=empty] > * { margin: 0; } [gem=empty] > :is(h2, h3, h4) { color: var(--ink); } [gem=empty] > .gem-i { width: 40px; height: 40px; stroke-width: 1.2; }
 [gem=stat] { font-size: 15px; color: var(--ink-2); }
 [gem=stat] > b { display: block; font-size: clamp(38px, 5vw, 60px); line-height: 1.1; letter-spacing: -.03em; font-weight: 640; color: var(--ink); font-variant-numeric: tabular-nums; }
 [gem=steps] { list-style: none; padding: 0; counter-reset: s; }
@@ -288,6 +323,7 @@ details > :last-child { padding-bottom: 20px; color: var(--ink-2); }
 
 [gem=tabs] > [role=tablist] { display: flex; gap: 4px; margin-bottom: 20px; overflow-x: auto; border-bottom: 1px solid var(--line); }
 [gem=tabs] [role=tab] { flex: none; padding: 0 16px; border: 0; border-radius: 0; background: linear-gradient(var(--ink), var(--ink)) bottom/0 2px no-repeat; color: var(--ink-2); transition: background-size var(--moment) var(--ease), color var(--blink); }
+[gem=tabs] [role=tab][aria-selected=false] > .gem-i { color: inherit; }
 [gem=tabs] [role=tab]:hover { color: var(--ink); }
 [gem=tabs] [role=tab][aria-selected=true] { color: var(--ink); background-size: 100% 2px; }
 [gem=tabs] [role=tab]:focus-visible { outline-offset: -3px; }
@@ -313,7 +349,7 @@ dialog[gem=drawer][open] { transform: none; }
 [gem=menu] > :is(a, button) { display: flex; justify-content: flex-start; gap: 10px; width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: none; color: inherit; font: 500 15px var(--font); text-decoration: none; align-items: center; }
 [gem=menu] > a > .gem-i { margin: 0; }
 [gem=menu] > :is(a, button):is(:hover, :focus-visible) { background: var(--surface-2); outline: 0; }
-[gem=menu] > hr { margin: 6px 0; height: 1px; } [gem=menu] > hr::after { content: none; }
+[gem=menu] > hr { margin: 6px 0; }
 
 .gem-tip { position: fixed; inset: auto; margin: 0; max-width: 260px; padding: 7px 12px; border: 0; border-radius: 10px; background: var(--ink); color: var(--paper); font: 500 14px/1.4 var(--font); pointer-events: none; animation: g-fade var(--blink); }
 .gem-toasts { position: fixed; inset: auto 0 20px; margin: auto; width: fit-content; max-width: calc(100% - 32px); padding: 0; border: 0; background: none; display: grid; justify-items: center; gap: 8px; overflow: visible; pointer-events: none; }
@@ -323,9 +359,10 @@ dialog[gem=drawer][open] { transform: none; }
 @keyframes g-turn { to { rotate: 360deg; } }
 @keyframes g-breathe { 40% { scale: 1.05; } }
 [gem=loader] { display: inline-flex; align-items: center; gap: 12px; color: var(--ink-2); }
-[gem=loader]::before { width: 28px; height: 28px; animation: g-turn calc(var(--breath) / 4) linear infinite; }
+[gem=loader]::before, button[aria-busy=true]:not([gem=yinyang])::before { content: ""; flex: none; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; }
+[gem=loader]::before { width: 24px; height: 24px; animation: g-turn calc(var(--breath) / 4) linear infinite; }
 button[aria-busy=true] { pointer-events: none; }
-button[aria-busy=true]:not([gem=yinyang])::before { width: 18px; height: 18px; box-shadow: 0 0 0 1.5px var(--pure-2); animation: g-turn calc(var(--breath) / 4) linear infinite; }
+button[aria-busy=true]:not([gem=yinyang])::before { width: 17px; height: 17px; animation: g-turn calc(var(--breath) / 4) linear infinite; }
 @keyframes g-wait { 50% { opacity: .45; } }
 [aria-busy=true]:not(button) { color: transparent !important; border-radius: var(--r); background: var(--surface-2); animation: g-wait calc(var(--breath) / 3) var(--calm) infinite; user-select: none; }
 [aria-busy=true]:not(button) > * { visibility: hidden; }
@@ -339,9 +376,6 @@ button[aria-busy=true]:not([gem=yinyang])::before { width: 18px; height: 18px; b
 button[gem=enso]:hover { background: var(--surface-2); }
 [gem=enso][data-on] { opacity: 1; visibility: visible; }
 [gem=enso] > .gem-ring { position: absolute; inset: 2px; width: auto; height: auto; max-width: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; rotate: -80deg; stroke-dasharray: 1; stroke-dashoffset: calc((1 - var(--p, 0) * .94) * 1px); }
-[gem=theme] { padding: 0; width: 46px; }
-[gem=theme] > .gem-coin { width: 22px; height: 22px; transition: rotate var(--moment) var(--calm); }
-[gem=theme]:hover > .gem-coin { rotate: 90deg; }
 
 /* ---------- motion ---------- */
 @keyframes g-fade { from { opacity: 0; } }
