@@ -1,9 +1,9 @@
-# GEM CSS 0.1.0
+# GEM CSS 0.1.1
 
 > A black and white web framework with one rhythm. One script, plain HTML, six attributes. No build step, no class names.
 
 ## Rules
-1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.1.0/dist/gem.js"></script>
+1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.1.1/dist/gem.js"></script>
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
 3. Use only these six attributes: gem, icon, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
@@ -28,7 +28,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Title</title>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.1.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.1.1/dist/gem.js"></script>
 </head>
 <body>
   <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
@@ -330,7 +330,7 @@ gem="loader": Waiting. For content that is still loading, put `aria-busy="true"`
 <p aria-busy="true">This text is still loading.</p>
 ```
 
-gem="breath": A pause for your visitors: four breaths, in 40 %, out 60 %.
+gem="breath": A pause for your visitors: four breaths, in 40 %, out 60 %.
 ```html
 <div gem="breath"></div>
 ```

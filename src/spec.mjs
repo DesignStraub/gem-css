@@ -137,7 +137,7 @@ export const groups = [
 <button onclick="GEM.toast('Saved', { icon: 'check' })">Show toast</button>`],
     ['loader', '', 'Waiting. For content that is still loading, put <code>aria-busy="true"</code> on it.', 'Warten. Inhalt, der noch lädt, bekommt <code>aria-busy="true"</code>.', `<span gem="loader">Loading</span>
 <p aria-busy="true">This text is still loading.</p>`],
-    ['breath', '', 'A pause for your visitors: four breaths, in 40 %, out 60 %.', 'Eine Pause für Besucher: vier Atemzüge, 40 % ein, 60 % aus.', `<div gem="breath"></div>`],
+    ['breath', '', 'A pause for your visitors: four breaths, in 40 %, out 60 %.', 'Eine Pause für Besucher: vier Atemzüge, 40 % ein, 60 % aus.', `<div gem="breath"></div>`],
   ] },
 ]
 
