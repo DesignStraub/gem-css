@@ -33,6 +33,7 @@ document.addEventListener('click', e => {
   if (mo) { // play a motion again: a fresh element starts from the beginning
     const old = mo.querySelector('.stage > *'), el = old.cloneNode(true)
     el.removeAttribute('data-here'); el.setAttribute('motion', mo.dataset.motion)
+    if (mo.dataset.motion === 'count') el.textContent = '1,280'
     if (mo.dataset.motion === 'words') el.textContent = 'one by one'
     old.replaceWith(el)
     if (/breathe|float|turn|ripple/.test(mo.dataset.motion)) requestAnimationFrame(() => el.setAttribute('data-now', ''))

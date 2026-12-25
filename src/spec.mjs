@@ -2,14 +2,14 @@
 // [name, allowed elements (selector, '' = any), English, German, example]
 export const groups = [
   { id: 'buttons', en: 'Buttons', de: 'Buttons', items: [
-    ['', '', 'A plain button is already finished. Add <code>icon</code> for a moving icon.', 'Ein normaler Button ist schon fertig. <code>icon</code> ergänzt ein bewegtes Icon.', `<button>Save</button>
+    ['', '', 'A plain button is already finished: on hover or tap the opposite tone flows in behind the text. Add <code>icon</code> for a moving icon.', 'Ein normaler Button ist schon fertig: Bei Berührung fließt der Gegenton im Hintergrund herein. <code>icon</code> ergänzt ein bewegtes Icon.', `<button>Save</button>
 <button icon="heart">Like</button>
 <button icon="arrow-right">Continue</button>
 <button icon="bell" aria-label="Notifications"></button>
 <button disabled>Disabled</button>
 <button aria-busy="true">Saving</button>`],
-    ['yinyang', 'button, a', 'The signature button. The coin rolls across and everything behind it turns into its opposite. Use it once per page, for the one thing that matters most.', 'Der Signatur-Button. Die Münze rollt hinüber, und hinter ihr wird alles zu seinem Gegenteil. Einmal pro Seite, für das Wichtigste.', `<button gem="yinyang">Find your balance</button>
-<button gem="yinyang" aria-pressed="true">Rolled</button>`],
+    ['flow', 'button, a', 'The signature button. Both tones at once, divided by the wave of the sign, and the text is always the opposite of what lies behind it. Use it once per page, for the one thing that matters most.', 'Der Signatur-Button. Beide Töne zugleich, geteilt durch die Welle des Zeichens, und der Text ist immer das Gegenteil von dem, was hinter ihm liegt. Einmal pro Seite, für das Wichtigste.', `<button gem="flow">Find your balance</button>
+<button gem="flow" aria-pressed="true">Filled</button>`],
     ['ghost', 'button, a', 'Outline only, for the second choice.', 'Nur Umriss, für die zweite Wahl.', `<button gem="ghost">Cancel</button>`],
     ['quiet', 'button, a', 'No outline, for toolbars.', 'Ohne Umriss, für Werkzeugleisten.', `<button gem="quiet" icon="edit">Edit</button>
 <button gem="quiet" icon="trash" aria-label="Delete" tip="Delete"></button>`],
@@ -43,6 +43,13 @@ export const groups = [
     ['tags', '', 'Several words in one field. Enter or a comma adds one. The form sends them as <code>Tea, Light</code>.', 'Mehrere Wörter in einem Feld. Enter oder Komma fügt eins hinzu. Das Formular sendet sie als <code>Tea, Light</code>.', `<label>Topics <span gem="tags"><input name="topics" value="Tea, Light" placeholder="Add a topic"></span></label>`],
     ['code', 'input', 'A one-time code. <code>maxlength</code> sets the number of cells, pasting works.', 'Ein Einmalcode. <code>maxlength</code> legt die Anzahl der Zellen fest, Einfügen klappt.', `<label>Code from the email <input gem="code" name="code" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></label>`],
     ['drop', 'label', 'Drop files here, or click. The names appear below.', 'Dateien hierher ziehen oder klicken. Die Namen erscheinen darunter.', `<label gem="drop" icon="upload">Drop your pictures here <input type="file" name="files" accept="image/*" multiple></label>`],
+    ['calendar', '', 'A month to pick a day from, below a date field. Respects <code>min</code> and <code>max</code>, arrow keys work.', 'Ein Monat zum Auswählen unter einem Datumsfeld. Beachtet <code>min</code> und <code>max</code>, Pfeiltasten funktionieren.', `<div gem="calendar"><label>Arrival <input type="date" name="arrival" value="2027-03-20"></label></div>`],
+    ['wizard', 'form', 'A long form in steps. Each <code>fieldset</code> is one step, its <code>legend</code> the title. Back and Next are added, and a step has to be valid before the next one opens.', 'Ein langes Formular in Schritten. Jedes <code>fieldset</code> ist ein Schritt, die <code>legend</code> sein Titel. Zurück und Weiter kommen von selbst, und es geht erst weiter, wenn der Schritt stimmt.', `<form gem="wizard" onsubmit="event.preventDefault(); GEM.toast('Sent', { icon: 'check' })">
+  <fieldset><legend>You</legend><label>Name <input name="name" required></label></fieldset>
+  <fieldset><legend>Trip</legend><label>Where to? <input name="place" required></label></fieldset>
+  <fieldset><legend>Finish</legend><label><input type="checkbox" name="news"> Keep me posted</label></fieldset>
+  <button>Send</button>
+</form>`],
     ['choice', 'fieldset', 'A few options side by side.', 'Wenige Optionen nebeneinander.', `<fieldset gem="choice">
   <legend>View</legend>
   <label><input type="radio" name="view" checked> Day</label>
@@ -74,10 +81,18 @@ export const groups = [
     ['hero', '', 'The centred opening of a page.', 'Der zentrierte Anfang einer Seite.', `<div gem="hero" style="min-height:300px">
   <h2>One clear sentence</h2>
   <p>And one that explains it.</p>
-  <button gem="yinyang">Begin</button>
+  <button gem="flow">Begin</button>
 </div>`],
   ] },
   { id: 'navigation', en: 'Navigation', de: 'Navigation', items: [
+    ['world', 'nav', 'A map to walk through. Each link becomes a place, the stone hops along the path, then the page closes and opens like a gate. Click a place, use the arrow keys, or the buttons below. Three to twelve links; <code>aria-current</code> sets where the walk begins.', 'Eine Karte zum Durchlaufen. Jeder Link wird ein Ort, der Stein hüpft den Weg entlang, dann schließt und öffnet sich die Seite wie ein Tor. Klick einen Ort an, nimm die Pfeiltasten oder die Knöpfe darunter. Drei bis zwölf Links; <code>aria-current</code> setzt den Startpunkt.', `<nav gem="world" aria-label="Map">
+  <a href="#buttons" icon="play">Buttons</a>
+  <a href="#forms" icon="edit">Forms</a>
+  <a href="#navigation" icon="map">Navigation</a>
+  <a href="#content" icon="book">Content</a>
+  <a href="#motion" icon="wind">Motion</a>
+  <a href="#icons" icon="star">Icons</a>
+</nav>`],
     ['bar', '', 'The top bar. On phones the links fold into a menu.', 'Die obere Leiste. Am Handy klappen die Links in ein Menü.', `<header gem="bar">
   <a href="#navigation" icon="gem">Name</a>
   <nav><a href="#navigation" aria-current="page">Work</a><a href="#navigation">About</a></nav>
@@ -156,6 +171,31 @@ export const groups = [
   <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
   <li icon="mail">Messages <span gem="badge">5</span></li>
 </ul>`],
+    ['pile', '', 'Cards that stack up on each other while you scroll.', 'Karten, die sich beim Scrollen übereinanderlegen.', `<div gem="pile">
+  <div gem="card"><h3>First</h3><p>Keep scrolling.</p></div>
+  <div gem="card" tone="yin"><h3>Second</h3><p>It slides over the first.</p></div>
+  <div gem="card"><h3>Third</h3><p>And this one on top.</p></div>
+</div>`],
+    ['journey', '', 'Scrolling down moves sideways, from card to card. <code>--tall</code> sets the height.', 'Nach unten scrollen bewegt zur Seite, von Karte zu Karte. <code>--tall</code> setzt die Höhe.', `<div gem="journey" style="--tall:320px">
+  <div gem="card" icon="sun"><h3>Morning</h3><p>Tea and light.</p></div>
+  <div gem="card" icon="mountain"><h3>Noon</h3><p>Up the hill.</p></div>
+  <div gem="card" icon="leaf"><h3>Afternoon</h3><p>Shade and rest.</p></div>
+  <div gem="card" icon="moon"><h3>Night</h3><p>Everything is quiet.</p></div>
+</div>`],
+    ['marquee', '', 'A band that passes by. It pauses when you point at it and rests after three rounds.', 'Ein Band, das vorbeizieht. Es hält an, wenn man darauf zeigt, und ruht nach drei Runden.', `<div gem="marquee"><span>Plain HTML</span><span>One script</span><span>Two tones</span><span>One rhythm</span></div>`],
+    ['plans', '', 'Prices side by side. <code>aria-current="true"</code> lifts one out.', 'Preise nebeneinander. <code>aria-current="true"</code> hebt einen hervor.', `<div gem="plans">
+  <div><h3>Seed</h3><b>€ 0</b><ul><li>One project</li><li>Help from others</li></ul><button gem="ghost">Start</button></div>
+  <div aria-current="true"><h3>Tree <span gem="badge">Popular</span></h3><b>€ 9 <small>a month</small></b><ul><li>Ten projects</li><li>Answers in a day</li></ul><button>Choose Tree</button></div>
+</div>`],
+    ['tree', 'ul', 'Folders in folders, with plain <code>&lt;details&gt;</code>.', 'Ordner in Ordnern, mit normalem <code>&lt;details&gt;</code>.', `<ul gem="tree">
+  <li><details open><summary icon="folder">Garden</summary><ul>
+    <li><a href="#gem-tree" icon="file">Plan</a></li>
+    <li><details><summary icon="folder">Photos</summary><ul><li><a href="#gem-tree" icon="image">Spring</a></li></ul></details></li>
+  </ul></details></li>
+  <li><a href="#gem-tree" icon="file" aria-current="page">Notes</a></li>
+</ul>`],
+    ['countdown', 'time', 'Days, hours, minutes and seconds until <code>datetime</code>. Fires the event <code>done</code> at zero.', 'Tage, Stunden, Minuten und Sekunden bis <code>datetime</code>. Bei null kommt das Ereignis <code>done</code>.', `<time gem="countdown" datetime="2028-01-01T00:00">New Year 2028</time>`],
+    ['media', '', 'Video, embed or picture in a fixed shape. <code>--ratio</code> changes it.', 'Video, Einbettung oder Bild in festem Format. <code>--ratio</code> ändert es.', `<figure gem="media" style="--ratio:21/9"><img src="view-sea.svg" alt="The sea, very calm"></figure>`],
     ['timeline', 'ol, ul', 'What happened when. <code>aria-current="true"</code> fills the point for today.', 'Was wann geschah. <code>aria-current="true"</code> füllt den Punkt für heute.', `<ol gem="timeline">
   <li><time datetime="2025">2025</time><h4>The idea</h4><p>Two tones are enough.</p></li>
   <li aria-current="true"><time datetime="2026">2026</time><h4>The first version</h4><p>One file, plain HTML.</p></li>
@@ -201,7 +241,8 @@ export const groups = [
   <div gem="card">Autumn</div>
   <div gem="card">Winter</div>
 </div>`],
-    ['', '', 'Accordion, table, quote and code are plain HTML.', 'Akkordeon, Tabelle, Zitat und Code sind normales HTML.', `<details><summary>What is GEM?</summary><p>A framework in two tones.</p></details>
+    ['', '', 'Accordion, table, quote and code are plain HTML. Give several <code>details</code> the same <code>name</code> and only one stays open.', 'Akkordeon, Tabelle, Zitat und Code sind normales HTML. Bekommen mehrere <code>details</code> denselben <code>name</code>, bleibt nur eins offen.', `<details name="faq"><summary>What is GEM?</summary><p>A framework in two tones.</p></details>
+<details name="faq"><summary>Does it need a build step?</summary><p>No, one script tag.</p></details>
 <table>
   <thead><tr><th>Phase</th><th>Share of a breath</th></tr></thead>
   <tbody><tr><td>In</td><td>40 %</td></tr><tr><td>Out</td><td>60 %</td></tr></tbody>
@@ -222,7 +263,7 @@ export const groups = [
 </dialog>`],
     ['', '', 'Tooltip with <code>tip</code>, short message with <code>GEM.toast()</code>.', 'Tooltip mit <code>tip</code>, kurze Meldung mit <code>GEM.toast()</code>.', `<button gem="ghost" tip="I am a tooltip">Point at me</button>
 <button onclick="GEM.toast('Saved', { icon: 'check' })">Show toast</button>`],
-    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.3 is here. <a href="#content">See what is new</a></p></div>`],
+    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.4 is here. <a href="#content">See what is new</a></p></div>`],
     ['loader', '', 'Waiting. For content that is still loading, put <code>aria-busy="true"</code> on it.', 'Warten. Inhalt, der noch lädt, bekommt <code>aria-busy="true"</code>.', `<span gem="loader">Loading</span>
 <p aria-busy="true">This text is still loading.</p>`],
     ['breath', '', 'A pause for your visitors: four breaths, in 40 %, out 60 %.', 'Eine Pause für Besucher: vier Atemzüge, 40 % ein, 60 % aus.', `<div gem="breath"></div>`],
@@ -236,6 +277,19 @@ export const motions = [
   ['ink', 'arrival', 'Spreads like ink on paper', 'Breitet sich aus wie Tinte auf Papier'],
   ['words', 'arrival', 'Text arrives word by word (plain text only)', 'Text kommt Wort für Wort (nur reiner Text)'],
   ['draw', 'arrival', 'Draws the lines of an SVG inside, or of an icon', 'Zeichnet die Linien eines SVG darin oder eines Icons'],
+  ['left', 'arrival', 'Comes in from the left', 'Kommt von links herein'],
+  ['right', 'arrival', 'Comes in from the right', 'Kommt von rechts herein'],
+  ['pop', 'arrival', 'Grows out of nothing, a little too far, then settles', 'Wächst aus dem Nichts, etwas zu weit, und setzt sich'],
+  ['focus', 'arrival', 'From blurred to sharp', 'Von unscharf zu scharf'],
+  ['flip', 'arrival', 'Folds down in space, hung at its upper edge', 'Klappt räumlich herunter, an der Oberkante aufgehängt'],
+  ['count', 'arrival', 'The first number in the text counts up', 'Die erste Zahl im Text zählt hoch'],
+  ['cascade', 'arrival', 'On a grid, row or list: its children arrive one after another', 'Auf grid, row oder Liste: die Kinder kommen nacheinander an'],
+  ['parallax', 'scroll', 'Moves at a different speed than the page. <code>--far</code> sets the distance', 'Bewegt sich anders schnell als die Seite. <code>--far</code> setzt die Strecke'],
+  ['drift', 'scroll', 'Slides sideways while you scroll, for large words. <code>--far</code> sets the distance', 'Gleitet beim Scrollen zur Seite, für große Wörter. <code>--far</code> setzt die Strecke'],
+  ['zoom', 'scroll', 'Grows to full size as it comes up', 'Wächst beim Hochkommen auf volle Größe'],
+  ['tilt', 'scroll', 'Lies flat in space and stands up as you scroll', 'Liegt flach im Raum und richtet sich beim Scrollen auf'],
+  ['roll', 'scroll', 'Turns with the scroll', 'Dreht sich mit dem Scrollen'],
+  ['read', 'scroll', 'Text lights up word by word as you scroll (plain text only)', 'Text wird beim Scrollen Wort für Wort hell (nur reiner Text)'],
   ['breathe', 'ambient', 'Grows and settles with the breath', 'Wird im Atemrhythmus größer und kleiner'],
   ['float', 'ambient', 'Lifts and sinks', 'Hebt und senkt sich'],
   ['turn', 'ambient', 'One slow turn', 'Eine langsame Drehung'],

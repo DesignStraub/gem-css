@@ -18,7 +18,7 @@ const items = groups.flatMap(g => g.items)
 const css = read('src/gem.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim()
 const names = { gem: Object.fromEntries(items.filter(i => i[0]).map(i => [i[0], i[1]])), motion: [...motions.map(m => m[0]), 'none'], tone: tones.map(t => t[0]) }
 const fill = { __CSS__: JSON.stringify(css), __ICONS__: JSON.stringify(icons), __NAMES__: JSON.stringify(names), __VERSION__: version }
-const js = read('src/gem.js', 'utf8').replace(/__(CSS|ICONS|NAMES|VERSION)__/g, m => fill[m])
+const js = read('src/gem.js', 'utf8').replace('__WORLD__', () => read('src/world.js', 'utf8')).replace(/__(CSS|ICONS|NAMES|VERSION)__/g, m => fill[m])
 mkdirSync('dist', { recursive: true }); mkdirSync('docs', { recursive: true })
 writeFileSync('dist/gem.js', js); writeFileSync('docs/gem.js', js)
 const size = Math.round(gzipSync(js).length / 1024)
@@ -36,14 +36,14 @@ const llms = `# GEM CSS ${version}
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
 5. No colours of your own. Use the variables --paper, --surface, --ink, --ink-2, --line. For contrast use tone="yin" (dark) or tone="yang" (light) on a section.
 6. Icons come only from the list below. Never paste SVG for them. An icon-only button needs aria-label.
-7. Use motion sparingly: at most one ambient motion per section. GEM queues arrivals and stops ambient motion after a few breaths.
+7. Use motion sparingly: at most one ambient and one scroll motion per section. GEM queues arrivals and stops ambient motion after a few breaths. For a grid use motion="cascade" on the grid instead of motion on every card.
 8. When done, run GEM.check() in the console. It returns [{ problem, fix, html }]. Fix until it returns [].
 
 ## Good to know
 - Everything, tables and forms included, adapts to tone and to dark mode by itself.
 - <dialog> and popover menus may sit anywhere in <body>; next to the button that opens them is fine.
 - A form in a dialog: <form method="dialog"> closes the dialog on submit without sending anything. To send, use a normal action and method. A <button> inside a form submits; other buttons in it need type="button".
-- gem="yinyang" is the signature: at most one per page, on the most important action. All other buttons are plain, ghost or quiet. It already shows the coin, so do not combine it with icon or badge.
+- gem="flow" is the signature: at most one per page, on the most important action. All other buttons are plain, ghost or quiet. Do not combine it with badge.
 - One element carries one gem value. To combine two, nest them.
 - Everything inside gem="…" that GEM adds itself (plus and minus, stars, search field, arrows, close buttons) must not be written by you.
 - In your own scripts listen to the native events: number, rating, tags and drop fire input and change on the <input>.
@@ -64,8 +64,8 @@ const llms = `# GEM CSS ${version}
 <body>
   <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
   <main>
-    <section gem="hero"><h1 motion="words">One clear sentence</h1><p>One that explains it.</p><a gem="yinyang" href="#work">See the work</a></section>
-    <section id="work"><h2>Work</h2><div gem="grid"><a gem="card" href="/a" icon="leaf" motion="rise"><h3>Project</h3><p>Text</p></a></div></section>
+    <section gem="hero"><h1 motion="words">One clear sentence</h1><p>One that explains it.</p><a gem="flow" href="#work">See the work</a></section>
+    <section id="work"><h2>Work</h2><div gem="grid" motion="cascade"><a gem="card" href="/a" icon="leaf"><h3>Project</h3><p>Text</p></a></div></section>
     <section tone="yin"><h2>A dark section</h2></section>
   </main>
   <footer>© Name</footer>
@@ -83,7 +83,8 @@ States: aria-pressed="true" or aria-expanded="true" on the button turns menu int
 A counter or dot on button, a, avatar, card, li, heading or a tab <section>. badge="3" shows 3, badge="" shows a dot, badge="0" hides it, above 99 it shows 99+. Set the attribute again to update it. For a word such as New use <span gem="badge">.
 
 ## motion="…"
-${motions.map(m => `- ${m[0]} (${m[1]}): ${m[2]}`).join('\n')}
+arrival: once, when it comes into view. scroll: follows the scroll position. ambient: keeps moving for three breaths.
+${motions.map(m => `- ${m[0]} (${m[1]}): ${plain(m[2])}`).join('\n')}
 - none: on <html>, stops everything
 
 ## tone="…"
@@ -115,7 +116,8 @@ const parts = {
   NAV: [...groups.map(g => [g.id, g.en, g.de]), ['motion', 'Motion', 'Bewegung'], ['icons', 'Icons', 'Icons'], ['adjust', 'Adjust', 'Anpassen']].map(g => `<a href="#${g[0]}" data-de="${g[2]}">${g[1]}</a>`).join(''),
   GROUPS: groups.map(g => `<section id="${g.id}">${t(g.en, g.de, 'h2')}${g.items.map(example).join('\n')}</section>`).join('\n'),
   FIND: [...groups.flatMap(g => g.items.filter(i => i[0]).map(i => [`gem-${i[0]}`, i[0], g.en, g.de])), ['modes', 'Light and dark', 'Page', 'Seite', 'Hell und Dunkel'], ['motion', 'Motion', 'Page', 'Seite', 'Bewegung'], ['icons', 'Icons', 'Page', 'Seite'], ['adjust', 'Adjust', 'Page', 'Seite', 'Anpassen']].map(f => `<a href="#${f[0]}">${f[4] ? t(f[1], f[4]) : f[1]} ${t(f[2], f[3], 'small')}</a>`).join(''),
-  MOTIONS: motions.map(m => `<button gem="card" class="mo" data-motion="${m[0]}"><span class="stage">${m[0] === 'draw' ? '<span icon="enso"></span>' : m[0] === 'words' ? '<span>one by one</span>' : '<span class="blob"></span>'}</span><b>${m[0]}</b>${t(m[2], m[3], 'small')}</button>`).join(''),
+  LINKED: motions.filter(m => m[1] === 'scroll').map(m => `<article class="sc"><div><h3><code>motion="${m[0]}"</code></h3>${t(m[2], m[3], 'p')}</div><div class="stage big">${m[0] === 'read' ? '<p class="huge" motion="read">Slow down, look around, and every word finds its light.</p>' : m[0] === 'drift' ? '<p class="huge line" motion="drift">two tones one rhythm</p>' : m[0] === 'roll' ? '<span class="gemma" icon="gem" motion="roll"></span>' : `<img src="view-${m[0] === 'parallax' ? 'night' : m[0] === 'zoom' ? 'sea' : 'day'}.svg" alt="" motion="${m[0]}">`}</div></article>`).join(''),
+  MOTIONS: motions.filter(m => m[1] !== 'scroll').map(m => `<button gem="card" class="mo" data-motion="${m[0]}"><span class="stage">${m[0] === 'draw' ? '<span icon="enso"></span>' : m[0] === 'words' ? '<span>one by one</span>' : m[0] === 'count' ? '<span class="num">1,280</span>' : m[0] === 'cascade' ? '<span class="trio"><i></i><i></i><i></i></span>' : '<span class="blob"></span>'}</span><b>${m[0]}</b>${t(m[2], m[3], 'small')}</button>`).join(''),
   ICONS: Object.keys(icons).map(n => `<button gem="quiet" class="ic" data-name="${n}" icon="${n}"><span>${n}</span></button>`).join(''),
 }
 for (const f of readdirSync('site')) {

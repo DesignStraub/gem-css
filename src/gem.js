@@ -24,8 +24,8 @@ if (saved === 'yin' || saved === 'yang') root.setAttribute('tone', saved)
 if (store.get('gem-still')) root.setAttribute('motion', 'none')
 
 const words = {
-  en: { menu: 'Menu', theme: 'Switch light and dark', copy: 'Copy', copied: 'Copied', back: 'Back', next: 'Next', top: 'Back to top', begin: 'Begin', stop: 'Stop', in: 'Breathe in', out: 'Breathe out', done: 'Well done.', ready: 'Four breaths, whenever you like.', news: 'new', less: 'Less', more: 'More', show: 'Show password', remove: 'Remove', close: 'Close', search: 'Search', none: 'Nothing found', compare: 'Move the dividing line' },
-  de: { menu: 'Menü', theme: 'Hell und dunkel wechseln', copy: 'Kopieren', copied: 'Kopiert', back: 'Zurück', next: 'Weiter', top: 'Nach oben', begin: 'Beginnen', stop: 'Beenden', in: 'Einatmen', out: 'Ausatmen', done: 'Schön.', ready: 'Vier Atemzüge, wann du magst.', news: 'neu', less: 'Weniger', more: 'Mehr', show: 'Passwort zeigen', remove: 'Entfernen', close: 'Schließen', search: 'Suchen', none: 'Nichts gefunden', compare: 'Trennlinie verschieben' },
+  en: { menu: 'Menu', theme: 'Switch light and dark', copy: 'Copy', copied: 'Copied', back: 'Back', next: 'Next', top: 'Back to top', begin: 'Begin', stop: 'Stop', in: 'Breathe in', out: 'Breathe out', done: 'Well done.', ready: 'Four breaths, whenever you like.', news: 'new', less: 'Less', more: 'More', show: 'Show password', remove: 'Remove', close: 'Close', search: 'Search', none: 'Nothing found', compare: 'Move the dividing line', open: 'Open', days: 'days', hours: 'hours', minutes: 'min', seconds: 'sec', month: 'Next month', before: 'Previous month' },
+  de: { menu: 'Menü', theme: 'Hell und dunkel wechseln', copy: 'Kopieren', copied: 'Kopiert', back: 'Zurück', next: 'Weiter', top: 'Nach oben', begin: 'Beginnen', stop: 'Beenden', in: 'Einatmen', out: 'Ausatmen', done: 'Schön.', ready: 'Vier Atemzüge, wann du magst.', news: 'neu', less: 'Weniger', more: 'Mehr', show: 'Passwort zeigen', remove: 'Entfernen', close: 'Schließen', search: 'Suchen', none: 'Nichts gefunden', compare: 'Trennlinie verschieben', open: 'Öffnen', days: 'Tage', hours: 'Std.', minutes: 'Min.', seconds: 'Sek.', month: 'Nächster Monat', before: 'Voriger Monat' },
 }
 const say = k => (words[(root.lang || 'en').slice(0, 2)] || words.en)[k] || words.en[k]
 const still = () => root.getAttribute('motion') === 'none' || matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -75,14 +75,95 @@ const num = s => {
   return parseFloat(n)
 }
 const id = el => el.id || (el.id = 'gem-' + ++uid)
-const sized = new ResizeObserver(list => list.forEach(({ target: el }) => {
-  const w = el.offsetWidth, h = el.offsetHeight, d = h - 13
-  el.style.setProperty('--w', w); el.style.setProperty('--h', h)
-  el.style.setProperty('--roll', (w - h) / (Math.PI * d) * 360 + 'deg') // true rolling, no sliding
-}))
-
+__WORLD__
 const build = {
-  yinyang: el => sized.observe(el),
+  world,
+  pile: el => [...el.children].forEach((c, n) => c.style.setProperty('--n', n)),
+  journey(el) { // scrolling down moves sideways
+    const pin = make('<div class="gem-pin"><div class="gem-lane"></div></div>'), lane = pin.firstElementChild
+    lane.append(...el.children); el.append(pin)
+    const way = () => Math.max(0, lane.scrollWidth - pin.clientWidth)
+    const go = () => { if (still()) return lane.style.transform = ''; const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, (parseFloat(getComputedStyle(pin).top) - r.top) / (way() || 1))); lane.style.transform = `translateX(${-p * way()}px)` }
+    new ResizeObserver(() => { el.style.setProperty('--way', way() + 'px'); go() }).observe(pin)
+    whileNear(el, go)
+    lane.addEventListener('focusin', e => { // the tab key reaches cards that are still outside
+      const c = [...lane.children].find(x => x.contains(e.target)); if (!c || still()) return
+      const want = Math.min(way(), Math.max(0, c.offsetLeft - (pin.clientWidth - c.offsetWidth) / 2))
+      pin.scrollLeft = 0; scrollTo({ top: scrollY + el.getBoundingClientRect().top - parseFloat(getComputedStyle(pin).top) + want, behavior: 'smooth' })
+    })
+  },
+  marquee(el) {
+    const lane = make('<div class="gem-lane"><div></div></div>'), one = lane.firstElementChild
+    one.append(...el.childNodes); el.append(lane)
+    const twin = one.cloneNode(true); twin.inert = true; twin.setAttribute('aria-hidden', 'true')
+    $$('[id]', twin).forEach(x => x.removeAttribute('id'))
+    if (!still()) lane.append(twin)
+    new ResizeObserver(() => { one.style.minWidth = twin.style.minWidth = el.clientWidth + 'px'; el.style.setProperty('--time', one.offsetWidth / 45 + 's') }).observe(el)
+    new IntersectionObserver(l => el.toggleAttribute('data-live', l.at(-1).isIntersecting)).observe(el)
+  },
+  countdown(el) {
+    const parts = ['days', 'hours', 'minutes', 'seconds'], cells = parts.map(() => make('<span aria-hidden="true"><b></b><i style="font-style:normal"></i></span>'))
+    const end = () => new Date(el.dateTime).getTime(); if (isNaN(end())) return
+    el.replaceChildren(...cells); el.setAttribute('role', 'timer')
+    const tick = () => {
+      const s = Math.max(0, Math.ceil((end() - Date.now()) / 1000)), v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
+      cells.forEach((c, i) => { const t = i ? String(v[i]).padStart(2, '0') : String(v[i]); if (c.firstChild.textContent !== t) c.firstChild.textContent = t; if (c.lastChild.textContent !== say(parts[i])) c.lastChild.textContent = say(parts[i]) })
+      const name = parts.slice(0, 3).map((p, i) => `${v[i]} ${say(p)}`).join(' '); if (el.getAttribute('aria-label') !== name) el.setAttribute('aria-label', name)
+      if (!s) { clearInterval(timer); el.dispatchEvent(new Event('done', { bubbles: true })) } else if (!el.isConnected) clearInterval(timer)
+    }
+    const timer = setInterval(tick, 1000); tick()
+  },
+  calendar(el) {
+    const input = el.querySelector('input[type=date]'); if (!input) return
+    const box = make('<div class="gem-month"><div><span aria-live="polite"></span></div><div class="gem-days"></div></div>'), [head, days] = box.children, title = head.firstElementChild
+    const back = tool('chevron-left', 'before'), next = tool('chevron-right', 'month'); head.prepend(back); head.append(next); el.append(box)
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    const read = v => { const m = /^(\d+)-(\d+)-(\d+)$/.exec(v); return m && new Date(m[1], m[2] - 1, m[3]) }
+    let shown = read(input.value) || new Date()
+    const draw = () => {
+      const lang = root.lang || 'en', y = shown.getFullYear(), m = shown.getMonth(), first = lang === 'en' || /-US$/.test(lang) ? 0 : 1 // weeks start on Sunday or Monday
+      const lead = (new Date(y, m, 1).getDay() - first + 7) % 7, count = new Date(y, m + 1, 0).getDate(), fmt = o => new Intl.DateTimeFormat(lang, o)
+      title.textContent = fmt({ month: 'long', year: 'numeric' }).format(new Date(y, m, 1))
+      days.replaceChildren(...[...Array(7)].map((_, i) => { const s = doc.createElement('small'); s.textContent = fmt({ weekday: 'short' }).format(new Date(2023, 0, 1 + first + i)); s.setAttribute('aria-hidden', 'true'); return s }),
+        ...[...Array(count)].map((_, i) => {
+          const d = new Date(y, m, i + 1), v = iso(d), b = make('<button type="button" class="gem-day"></button>')
+          b.textContent = i + 1; b.setAttribute('aria-label', fmt({ dateStyle: 'full' }).format(d)); b.setAttribute('aria-pressed', v === input.value); b.dataset.v = v
+          if (!i) b.style.gridColumnStart = lead + 1
+          if (v === iso(new Date())) b.setAttribute('aria-current', 'date')
+          b.disabled = !!(input.min && v < input.min) || !!(input.max && v > input.max) || input.disabled; return b
+        }))
+    }
+    const move = n => { shown = new Date(shown.getFullYear(), shown.getMonth() + n, 1); draw() }
+    back.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1))
+    days.addEventListener('click', e => { const b = e.target.closest('.gem-day'); if (!b) return; input.value = b.dataset.v; tell(input); const n = $$('.gem-day', days).find(x => x.dataset.v === b.dataset.v); n && n.focus({ focusVisible: false }) })
+    days.addEventListener('keydown', e => {
+      const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], from = by && read(e.target.dataset.v || ''); if (!from) return
+      e.preventDefault(); from.setDate(from.getDate() + by)
+      if (from.getMonth() !== shown.getMonth() || from.getFullYear() !== shown.getFullYear()) { shown = from; draw() }
+      const b = $$('.gem-day', days).find(x => x.dataset.v === iso(from)); b && b.focus()
+    })
+    input.addEventListener('input', () => { shown = read(input.value) || shown; draw() }); doc.addEventListener('gem:lang', draw); draw()
+  },
+  wizard(el) { // each fieldset is one step
+    const steps = $$(':scope > fieldset', el); if (!steps.length) return
+    const send = $$(':scope > button:not([type=button]), :scope > input[type=submit]', el)[0], way = make('<ol class="gem-way"></ol>')
+    const back = make('<button type="button" gem="ghost"></button>'), next = make('<button type="button"></button>'), row = make('<div gem="row"></div>'); let at = 0
+    way.append(...steps.map(() => doc.createElement('li')))
+    row.append(back, next); if (send) row.append(send); el.prepend(way); el.append(row)
+    const show = focus => {
+      steps.forEach((s, i) => { s.hidden = i !== at; const li = way.children[i], l = s.querySelector('legend'); li.textContent = l ? l.textContent : i + 1; li.toggleAttribute('data-done', i < at); i === at ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current') })
+      back.hidden = !at; next.hidden = at === steps.length - 1; if (send) send.hidden = at !== steps.length - 1
+      back.textContent = say('back'); next.textContent = say('next')
+      if (focus) { const f = steps[at].querySelector('input, select, textarea, button'); f && f.focus() }
+    }
+    const go = n => {
+      if (n > at && ![...steps[at].elements].every(f => f.reportValidity())) return
+      el.toggleAttribute('data-back', n < at); at = Math.max(0, Math.min(n, steps.length - 1)); show(true)
+    }
+    back.addEventListener('click', () => go(at - 1)); next.addEventListener('click', () => go(at + 1))
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input') && !e.isComposing && at < steps.length - 1 && !e.defaultPrevented) { e.preventDefault(); go(at + 1) } })
+    el.addEventListener('reset', () => { at = 0; show() }); doc.addEventListener('gem:lang', () => setTimeout(show)); show()
+  },
   theme(el) {
     const own = el.hasAttribute('aria-label')
     const show = () => { el.setAttribute('icon', isDark() ? 'sun' : 'moon'); icon(el); own || el.setAttribute('aria-label', say('theme')) }
@@ -150,19 +231,19 @@ const build = {
     addEventListener('scroll', draw, { passive: true }); addEventListener('resize', draw); draw()
   },
   breath(el) {
-    const coin = make('<span class="gem-coin"></span>'), text = make('<p role="status"></p>'), b = make('<button type="button" gem="ghost"></button>')
+    const sign = make(`<span class="gem-stone">${svg('gem')}</span>`), text = make('<p role="status"></p>'), b = make('<button type="button" gem="ghost"></button>')
     let timer, on = false
-    const stop = msg => { on = false; clearTimeout(timer); coin.removeAttribute('data-in'); el.style.setProperty('--part', .1); coin.style.rotate = ''; text.textContent = msg; b.textContent = say('begin') }
+    const stop = msg => { on = false; clearTimeout(timer); sign.removeAttribute('data-in'); el.style.setProperty('--part', .1); sign.style.rotate = ''; text.textContent = msg; b.textContent = say('begin') }
     const step = (n) => {
       if (n >= 8) return stop(say('done'))
       const into = n % 2 === 0, part = into ? .4 : .6 // the way out is longer than the way in
       el.style.setProperty('--part', part)
-      coin.toggleAttribute('data-in', into); coin.style.rotate = (n + 1) * 180 + 'deg'
+      sign.toggleAttribute('data-in', into); sign.style.rotate = (n + 1) * 90 + 'deg'
       text.textContent = say(into ? 'in' : 'out')
       timer = setTimeout(() => step(n + 1), ms('--breath') * part)
     }
     b.addEventListener('click', () => on ? stop(say('ready')) : (on = true, b.textContent = say('stop'), step(0)))
-    el.append(coin, text, b); stop(say('ready'))
+    el.append(sign, text, b); stop(say('ready'))
     doc.addEventListener('gem:lang', () => on || stop(say('ready')))
   },
   number(el) {
@@ -334,10 +415,11 @@ const base = {
 }
 
 /* ---------- the conductor: arrivals one after another, ambient motion one at a time ---------- */
-const ARRIVE = '[motion=rise],[motion=fade],[motion=unfold],[motion=ink],[motion=draw],[motion=words]'
+const ARRIVE = '[motion=rise],[motion=fade],[motion=unfold],[motion=ink],[motion=draw],[motion=words],[motion=left],[motion=right],[motion=pop],[motion=focus],[motion=flip],[motion=count],[motion=cascade]'
+const LINKED = '[motion=parallax],[motion=drift],[motion=zoom],[motion=tilt],[motion=roll],[motion=read]'
 const AMBIENT = '[motion=breathe],[motion=float],[motion=turn],[motion=ripple]'
 const queue = [], near = new Set(); let conducting = 0
-const arrive = el => el.setAttribute('data-here', '')
+const arrive = el => { el.setAttribute('data-here', ''); if (el.matches('[motion=count]')) count(el) }
 function conduct() {
   const el = queue.shift()
   if (!el) return conducting = 0
@@ -364,33 +446,63 @@ function focus() {
   }
   for (const el of near) el.toggleAttribute('data-now', el === best)
 }
+/* counts up to the first number in the text and keeps its separators */
+function count(el) {
+  const node = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.data)); if (!node || still() || navigator.webdriver) return
+  const full = node.data, m = /\d[\d.,]*\d|\d/.exec(full), digits = m[0].replace(/\D/g, ''), goal = +digits, time = ms('--moment') * 2.4, start = performance.now()
+  const write = v => { let d = String(Math.round(v)).padStart(digits.length, '0'), i = 0; const s = m[0].replace(/\d/g, () => d[i++]); return full.slice(0, m.index) + s.replace(/^[0.,]+(?=\d{1,3}([.,]|$))/, '') + full.slice(m.index + m[0].length) }
+  let shown = node.data = write(0)
+  const step = now => { if (node.data !== shown) return; const t = Math.min(1, Math.max(0, now - start) / time); shown = node.data = t < 1 ? write(goal * (1 - (1 - t) ** 3)) : full; if (t < 1) requestAnimationFrame(step) }
+  requestAnimationFrame(step)
+}
+
+/* tied to the scroll: only what is near the window is measured, once per frame */
+const linked = new Map(); let drawing
+const redraw = () => { drawing ||= requestAnimationFrame(() => { drawing = 0; for (const [el, x] of linked) if (x.near) x.run(el) }) }
+const nearby = new IntersectionObserver(l => { for (const e of l) { const x = linked.get(e.target); if (x) { x.near = e.isIntersecting; x.run(e.target) } } }, { rootMargin: '40% 60%' })
+function whileNear(el, run) { linked.set(el, { run }); nearby.observe(el); run(el) }
+addEventListener('scroll', redraw, { passive: true }); addEventListener('resize', redraw)
+function travel(el) {
+  if (!el.isConnected) { nearby.unobserve(el); return linked.delete(el) }
+  let top = 0; for (let n = el; n; n = n.offsetParent) top += n.offsetTop // the layout place, untouched by the motion itself
+  const h = el.offsetHeight, view = innerHeight, y = top - scrollY, end = Math.max(0, root.scrollHeight - view)
+  const room = Math.max(1, Math.min(view * .6, view - (top - end))), clamp = v => Math.min(1, Math.max(0, v)).toFixed(4)
+  el.style.setProperty('--s', clamp((view - y) / (view + h))); el.style.setProperty('--in', clamp((view - y) / room))
+}
+
 let ticking
 addEventListener('scroll', () => { if (!ticking) ticking = setTimeout(() => { ticking = 0; focus() }, 150) }, { passive: true })
 
+function split(el) {
+  if (el.children.length) return
+  let n = 0
+  el.replaceChildren(...el.textContent.trim().split(/(\s+)/).map(w => {
+    if (!w.trim()) return ' '
+    const s = doc.createElement('span'); s.className = 'gem-w'; s.style.setProperty('--n', n++); s.textContent = w; return s
+  })); el.style.setProperty('--of', n)
+}
+doc.addEventListener('gem:lang', () => $$('[motion=words], [motion=read]').forEach(split))
 function motion(el) {
   const m = el.getAttribute('motion')
   if (el === root || m === 'none') return
-  if (m === 'words' && !el.children.length) {
-    let n = 0
-    el.replaceChildren(...el.textContent.trim().split(/(\s+)/).map(w => {
-      if (!w.trim()) return ' '
-      const s = doc.createElement('span'); s.className = 'gem-w'; s.style.setProperty('--n', n++); s.textContent = w; return s
-    }))
-  }
+  if (m === 'cascade') [...el.children].forEach((c, n) => c.style.setProperty('--n', n))
+  if (m === 'words' || m === 'read') split(el)
   if (m === 'draw') $$('path,circle,line,polyline,rect,ellipse', el).forEach(s => s.setAttribute('pathLength', 1))
-  if (el.matches(AMBIENT)) around.observe(el)
+  if (el.matches(LINKED)) whileNear(el, travel)
+  else if (el.matches(AMBIENT)) around.observe(el)
   else if (el.matches(ARRIVE)) navigator.webdriver ? arrive(el) : seen.observe(el) // automated screenshots see everything
 }
 /* fingers do not hover: there, things move when tapped, and once when they come into view */
 const touch = matchMedia('(hover: none)').matches
 root.toggleAttribute('data-touch', touch)
-const LIVELY = '[icon]:not(.gem-copy, [gem=enso]), [gem=yinyang]:not([aria-pressed=true])'
-function play(el) {
+const LIVELY = '[icon]:not(.gem-copy, [gem=enso]), [gem=flow]:not([aria-pressed=true])'
+const WAVES = 'button:not([gem]), a[gem=button], [gem=ghost]'
+function play(el, how = '') {
   if (el.hasAttribute('data-play') || still()) return
-  el.setAttribute('data-play', '')
-  setTimeout(() => el.removeAttribute('data-play'), ms('--moment') * (el.matches('[gem=yinyang]') ? 2.2 : 1.6)) // the coin rolls back
+  el.setAttribute('data-play', how)
+  setTimeout(() => el.removeAttribute('data-play'), ms('--moment') * (el.matches('[gem=flow]') ? 2.2 : 1.6)) // then the wave flows back
 }
-doc.addEventListener('pointerup', e => { const el = e.pointerType !== 'mouse' && e.target.closest && e.target.closest(LIVELY); el && play(el) }) // scrolling ends in pointercancel, not here
+doc.addEventListener('pointerup', e => { const el = e.pointerType !== 'mouse' && e.target.closest && e.target.closest(`${LIVELY}, ${WAVES}`); el && play(el, 'tap') }) // scrolling ends in pointercancel, not here
 const parade = []; let parading
 const march = () => { const el = parade.shift(); parading = el && setTimeout(march, parade.length > 8 ? 50 : 160); el && play(el) }
 const greet = touch && new IntersectionObserver(list => {
@@ -409,6 +521,7 @@ const once = (el, key, fn) => {
 let ready = false
 function upgrade(scope) {
   const all = s => (scope.matches && scope.matches(s) ? [scope] : []).concat($$(s, scope))
+  all('[gem=yinyang]').forEach(el => el.setAttribute('gem', 'flow')) // its name before 0.4
   all('[icon]').forEach(icon)
   all('[badge]').forEach(badge)
   if (!ready) return
@@ -531,11 +644,11 @@ function check(scope = doc) {
       if (attr === 'icon' && el.matches('input, img, textarea, select')) add(el, `<${el.localName}> cannot hold an icon`, 'Wrap it: <span gem="field" icon="search"><input></span>')
     }
   }
-  for (const [k, inner] of Object.entries({ field: 'input, select, textarea', number: 'input[type=number]', tags: 'input', drop: 'input[type=file]', ring: 'progress', gallery: 'img', palette: 'a, .gem-found button', bars: 'tbody td', sort: 'thead th' })) {
+  for (const [k, inner] of Object.entries({ field: 'input, select, textarea', number: 'input[type=number]', tags: 'input', drop: 'input[type=file]', ring: 'progress', gallery: 'img', palette: 'a, .gem-found button', world: 'a', calendar: 'input[type=date]', wizard: 'fieldset', journey: '.gem-lane > *', pile: ':scope > *', plans: ':scope > *', bars: 'tbody td', sort: 'thead th' })) {
     $$(`[gem=${k}]`, scope).forEach(el => el.querySelector(inner) || add(el, `gem="${k}" is missing its content`, `Put this inside: ${inner}`))
   }
   $$('[gem=compare]', scope).forEach(el => el.children.length === 3 || add(el, 'gem="compare" needs exactly two children', 'Put two images or two blocks inside'))
-  $$('[gem=yinyang][badge], input[badge], img[badge]', scope).forEach(el => add(el, 'badge does not work here', 'Use it on a button, link, tab section, avatar, card, list item or heading'))
+  $$('[gem=flow][badge], input[badge], img[badge]', scope).forEach(el => add(el, 'badge does not work here', 'Use it on a button, link, tab section, avatar, card, list item or heading'))
   const named = el => ownText(el) || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.title || el.querySelector('img[alt]:not([alt=""])')
   $$('button, a[href]', scope).forEach(el => named(el) || add(el, 'This control has no name', 'Add text or aria-label="…"'))
   $$('img:not([alt])', scope).forEach(el => add(el, 'Image without alt', 'Add alt="…", or alt="" if it is decoration'))
@@ -553,7 +666,7 @@ window.GEM = {
 }
 
 const start = () => {
-  ready = true; upgrade(doc)
+  ready = true; upgrade(doc); comeIn()
   if (/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) || /[?&]gem-check/.test(location.search)) setTimeout(() => {
     const found = check()
     found.forEach(f => console.warn(`GEM: ${f.problem}. ${f.fix}\n  ${f.html}`))

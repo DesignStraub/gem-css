@@ -1,22 +1,22 @@
-# GEM CSS 0.3.0
+# GEM CSS 0.4.0
 
 > A black and white web framework with one rhythm. One script, plain HTML, seven attributes. No build step, no class names.
 
 ## Rules
-1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.3.0/dist/gem.js"></script>
+1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.4.0/dist/gem.js"></script>
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
 3. Use only these seven attributes: gem, icon, badge, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
 5. No colours of your own. Use the variables --paper, --surface, --ink, --ink-2, --line. For contrast use tone="yin" (dark) or tone="yang" (light) on a section.
 6. Icons come only from the list below. Never paste SVG for them. An icon-only button needs aria-label.
-7. Use motion sparingly: at most one ambient motion per section. GEM queues arrivals and stops ambient motion after a few breaths.
+7. Use motion sparingly: at most one ambient and one scroll motion per section. GEM queues arrivals and stops ambient motion after a few breaths. For a grid use motion="cascade" on the grid instead of motion on every card.
 8. When done, run GEM.check() in the console. It returns [{ problem, fix, html }]. Fix until it returns [].
 
 ## Good to know
 - Everything, tables and forms included, adapts to tone and to dark mode by itself.
 - <dialog> and popover menus may sit anywhere in <body>; next to the button that opens them is fine.
 - A form in a dialog: <form method="dialog"> closes the dialog on submit without sending anything. To send, use a normal action and method. A <button> inside a form submits; other buttons in it need type="button".
-- gem="yinyang" is the signature: at most one per page, on the most important action. All other buttons are plain, ghost or quiet. It already shows the coin, so do not combine it with icon or badge.
+- gem="flow" is the signature: at most one per page, on the most important action. All other buttons are plain, ghost or quiet. Do not combine it with badge.
 - One element carries one gem value. To combine two, nest them.
 - Everything inside gem="…" that GEM adds itself (plus and minus, stars, search field, arrows, close buttons) must not be written by you.
 - In your own scripts listen to the native events: number, rating, tags and drop fire input and change on the <input>.
@@ -32,13 +32,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Title</title>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.3.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.4.0/dist/gem.js"></script>
 </head>
 <body>
   <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
   <main>
-    <section gem="hero"><h1 motion="words">One clear sentence</h1><p>One that explains it.</p><a gem="yinyang" href="#work">See the work</a></section>
-    <section id="work"><h2>Work</h2><div gem="grid"><a gem="card" href="/a" icon="leaf" motion="rise"><h3>Project</h3><p>Text</p></a></div></section>
+    <section gem="hero"><h1 motion="words">One clear sentence</h1><p>One that explains it.</p><a gem="flow" href="#work">See the work</a></section>
+    <section id="work"><h2>Work</h2><div gem="grid" motion="cascade"><a gem="card" href="/a" icon="leaf"><h3>Project</h3><p>Text</p></a></div></section>
     <section tone="yin"><h2>A dark section</h2></section>
   </main>
   <footer>© Name</footer>
@@ -48,7 +48,7 @@
 
 ## icon="…"
 On button, a, summary, headings, p, li, card, chip, note, field, drop, or an empty <span icon="…">. Moves on hover and focus; on phones when tapped, and once when it comes into view.
-arrow-right, arrow-left, arrow-up, arrow-down, chevron-right, chevron-down, external, refresh, menu, plus, minus, close, check, search, edit, trash, copy, download, upload, share, link, logout, filter, play, image, camera, mic, sound, heart, star, bookmark, spark, info, warning, home, user, users, mail, bell, calendar, clock, settings, eye, lock, phone, pin, file, folder, code, terminal, globe, chat, cart, cube, robot, flag, tag, gift, chart, grid, more, sun, moon, leaf, lotus, wind, drop, mountain, coffee, enso, yinyang, gem
+arrow-right, arrow-left, arrow-up, arrow-down, chevron-right, chevron-left, chevron-down, external, refresh, menu, plus, minus, close, check, search, edit, trash, copy, download, upload, share, link, logout, filter, play, image, camera, mic, sound, heart, star, bookmark, spark, info, warning, home, user, users, mail, bell, calendar, clock, settings, eye, lock, phone, pin, file, folder, code, terminal, globe, chat, cart, cube, robot, flag, tag, gift, chart, grid, more, sun, moon, leaf, lotus, wind, drop, mountain, coffee, enso, map, book, layers, gem
 Flags in real colours: flag-de, flag-at, flag-ch, flag-gb, flag-us, flag-fr, flag-it, flag-es, flag-pt, flag-nl, flag-be, flag-pl, flag-ua, flag-ie, flag-dk, flag-se, flag-no, flag-fi, flag-tr, flag-jp, flag-eu
 States: aria-pressed="true" or aria-expanded="true" on the button turns menu into a cross, play into pause, sun into moon, opens lock, fills heart, star and bookmark.
 
@@ -56,12 +56,26 @@ States: aria-pressed="true" or aria-expanded="true" on the button turns menu int
 A counter or dot on button, a, avatar, card, li, heading or a tab <section>. badge="3" shows 3, badge="" shows a dot, badge="0" hides it, above 99 it shows 99+. Set the attribute again to update it. For a word such as New use <span gem="badge">.
 
 ## motion="…"
+arrival: once, when it comes into view. scroll: follows the scroll position. ambient: keeps moving for three breaths.
 - rise (arrival): Comes up from below
 - fade (arrival): Appears
 - unfold (arrival): Opens from top to bottom
 - ink (arrival): Spreads like ink on paper
 - words (arrival): Text arrives word by word (plain text only)
 - draw (arrival): Draws the lines of an SVG inside, or of an icon
+- left (arrival): Comes in from the left
+- right (arrival): Comes in from the right
+- pop (arrival): Grows out of nothing, a little too far, then settles
+- focus (arrival): From blurred to sharp
+- flip (arrival): Folds down in space, hung at its upper edge
+- count (arrival): The first number in the text counts up
+- cascade (arrival): On a grid, row or list: its children arrive one after another
+- parallax (scroll): Moves at a different speed than the page. `--far` sets the distance
+- drift (scroll): Slides sideways while you scroll, for large words. `--far` sets the distance
+- zoom (scroll): Grows to full size as it comes up
+- tilt (scroll): Lies flat in space and stands up as you scroll
+- roll (scroll): Turns with the scroll
+- read (scroll): Text lights up word by word as you scroll (plain text only)
 - breathe (ambient): Grows and settles with the breath
 - float (ambient): Lifts and sinks
 - turn (ambient): One slow turn
@@ -76,7 +90,7 @@ A tooltip with this text. It does not replace aria-label.
 
 ## gem="…"
 ### Buttons
-A plain button is already finished. Add `icon` for a moving icon.
+A plain button is already finished: on hover or tap the opposite tone flows in behind the text. Add `icon` for a moving icon.
 ```html
 <button>Save</button>
 <button icon="heart">Like</button>
@@ -86,10 +100,10 @@ A plain button is already finished. Add `icon` for a moving icon.
 <button aria-busy="true">Saving</button>
 ```
 
-gem="yinyang" (only on button, a): The signature button. The coin rolls across and everything behind it turns into its opposite. Use it once per page, for the one thing that matters most.
+gem="flow" (only on button, a): The signature button. Both tones at once, divided by the wave of the sign, and the text is always the opposite of what lies behind it. Use it once per page, for the one thing that matters most.
 ```html
-<button gem="yinyang">Find your balance</button>
-<button gem="yinyang" aria-pressed="true">Rolled</button>
+<button gem="flow">Find your balance</button>
+<button gem="flow" aria-pressed="true">Filled</button>
 ```
 
 gem="ghost" (only on button, a): Outline only, for the second choice.
@@ -184,6 +198,21 @@ gem="drop" (only on label): Drop files here, or click. The names appear below.
 <label gem="drop" icon="upload">Drop your pictures here <input type="file" name="files" accept="image/*" multiple></label>
 ```
 
+gem="calendar": A month to pick a day from, below a date field. Respects `min` and `max`, arrow keys work.
+```html
+<div gem="calendar"><label>Arrival <input type="date" name="arrival" value="2027-03-20"></label></div>
+```
+
+gem="wizard" (only on form): A long form in steps. Each `fieldset` is one step, its `legend` the title. Back and Next are added, and a step has to be valid before the next one opens.
+```html
+<form gem="wizard" onsubmit="event.preventDefault(); GEM.toast('Sent', { icon: 'check' })">
+  <fieldset><legend>You</legend><label>Name <input name="name" required></label></fieldset>
+  <fieldset><legend>Trip</legend><label>Where to? <input name="place" required></label></fieldset>
+  <fieldset><legend>Finish</legend><label><input type="checkbox" name="news"> Keep me posted</label></fieldset>
+  <button>Send</button>
+</form>
+```
+
 gem="choice" (only on fieldset): A few options side by side.
 ```html
 <fieldset gem="choice">
@@ -240,11 +269,23 @@ gem="hero": The centred opening of a page.
 <div gem="hero" style="min-height:300px">
   <h2>One clear sentence</h2>
   <p>And one that explains it.</p>
-  <button gem="yinyang">Begin</button>
+  <button gem="flow">Begin</button>
 </div>
 ```
 
 ### Navigation
+gem="world" (only on nav): A map to walk through. Each link becomes a place, the stone hops along the path, then the page closes and opens like a gate. Click a place, use the arrow keys, or the buttons below. Three to twelve links; `aria-current` sets where the walk begins.
+```html
+<nav gem="world" aria-label="Map">
+  <a href="#buttons" icon="play">Buttons</a>
+  <a href="#forms" icon="edit">Forms</a>
+  <a href="#navigation" icon="map">Navigation</a>
+  <a href="#content" icon="book">Content</a>
+  <a href="#motion" icon="wind">Motion</a>
+  <a href="#icons" icon="star">Icons</a>
+</nav>
+```
+
 gem="bar": The top bar. On phones the links fold into a menu.
 ```html
 <header gem="bar">
@@ -398,6 +439,59 @@ gem="list" (only on ul, ol): Rows with an icon in front and something at the end
 </ul>
 ```
 
+gem="pile": Cards that stack up on each other while you scroll.
+```html
+<div gem="pile">
+  <div gem="card"><h3>First</h3><p>Keep scrolling.</p></div>
+  <div gem="card" tone="yin"><h3>Second</h3><p>It slides over the first.</p></div>
+  <div gem="card"><h3>Third</h3><p>And this one on top.</p></div>
+</div>
+```
+
+gem="journey": Scrolling down moves sideways, from card to card. `--tall` sets the height.
+```html
+<div gem="journey" style="--tall:320px">
+  <div gem="card" icon="sun"><h3>Morning</h3><p>Tea and light.</p></div>
+  <div gem="card" icon="mountain"><h3>Noon</h3><p>Up the hill.</p></div>
+  <div gem="card" icon="leaf"><h3>Afternoon</h3><p>Shade and rest.</p></div>
+  <div gem="card" icon="moon"><h3>Night</h3><p>Everything is quiet.</p></div>
+</div>
+```
+
+gem="marquee": A band that passes by. It pauses when you point at it and rests after three rounds.
+```html
+<div gem="marquee"><span>Plain HTML</span><span>One script</span><span>Two tones</span><span>One rhythm</span></div>
+```
+
+gem="plans": Prices side by side. `aria-current="true"` lifts one out.
+```html
+<div gem="plans">
+  <div><h3>Seed</h3><b>€ 0</b><ul><li>One project</li><li>Help from others</li></ul><button gem="ghost">Start</button></div>
+  <div aria-current="true"><h3>Tree <span gem="badge">Popular</span></h3><b>€ 9 <small>a month</small></b><ul><li>Ten projects</li><li>Answers in a day</li></ul><button>Choose Tree</button></div>
+</div>
+```
+
+gem="tree" (only on ul): Folders in folders, with plain `<details>`.
+```html
+<ul gem="tree">
+  <li><details open><summary icon="folder">Garden</summary><ul>
+    <li><a href="#gem-tree" icon="file">Plan</a></li>
+    <li><details><summary icon="folder">Photos</summary><ul><li><a href="#gem-tree" icon="image">Spring</a></li></ul></details></li>
+  </ul></details></li>
+  <li><a href="#gem-tree" icon="file" aria-current="page">Notes</a></li>
+</ul>
+```
+
+gem="countdown" (only on time): Days, hours, minutes and seconds until `datetime`. Fires the event `done` at zero.
+```html
+<time gem="countdown" datetime="2028-01-01T00:00">New Year 2028</time>
+```
+
+gem="media": Video, embed or picture in a fixed shape. `--ratio` changes it.
+```html
+<figure gem="media" style="--ratio:21/9"><img src="view-sea.svg" alt="The sea, very calm"></figure>
+```
+
 gem="timeline" (only on ol, ul): What happened when. `aria-current="true"` fills the point for today.
 ```html
 <ol gem="timeline">
@@ -483,9 +577,10 @@ gem="carousel": Slides that snap. The arrows are added for you.
 </div>
 ```
 
-Accordion, table, quote and code are plain HTML.
+Accordion, table, quote and code are plain HTML. Give several `details` the same `name` and only one stays open.
 ```html
-<details><summary>What is GEM?</summary><p>A framework in two tones.</p></details>
+<details name="faq"><summary>What is GEM?</summary><p>A framework in two tones.</p></details>
+<details name="faq"><summary>Does it need a build step?</summary><p>No, one script tag.</p></details>
 <table>
   <thead><tr><th>Phase</th><th>Share of a breath</th></tr></thead>
   <tbody><tr><td>In</td><td>40 %</td></tr><tr><td>Out</td><td>60 %</td></tr></tbody>
@@ -521,7 +616,7 @@ Tooltip with `tip`, short message with `GEM.toast()`.
 
 gem="banner": A line at the very top of the page, before the `bar`. Visitors can close it. With an `id` it stays closed.
 ```html
-<div gem="banner" icon="spark"><p>Version 0.3 is here. <a href="#content">See what is new</a></p></div>
+<div gem="banner" icon="spark"><p>Version 0.4 is here. <a href="#content">See what is new</a></p></div>
 ```
 
 gem="loader": Waiting. For content that is still loading, put `aria-busy="true"` on it.
