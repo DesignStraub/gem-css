@@ -44,6 +44,10 @@ const llms = `# GEM CSS ${version}
 - <dialog> and popover menus may sit anywhere in <body>; next to the button that opens them is fine.
 - A form in a dialog: <form method="dialog"> closes the dialog on submit without sending anything. To send, use a normal action and method. A <button> inside a form submits; other buttons in it need type="button".
 - gem="yinyang" is the signature: at most one per page, on the most important action. All other buttons are plain, ghost or quiet. It already shows the coin, so do not combine it with icon or badge.
+- One element carries one gem value. To combine two, nest them.
+- Everything inside gem="…" that GEM adds itself (plus and minus, stars, search field, arrows, close buttons) must not be written by you.
+- In your own scripts listen to the native events: number, rating, tags and drop fire input and change on the <input>.
+- Dates and suggestions need nothing special: <input type="date">, <input list="…"> with <datalist>.
 - Footer: plain text and links. For columns use <div gem="grid"> inside it.
 - Headings go outside gem="tabs", which contains only <section aria-label="Tab title">. The aria-label is what visitors see on the tab.
 
@@ -70,7 +74,7 @@ const llms = `# GEM CSS ${version}
 \`\`\`
 
 ## icon="…"
-On button, a, summary, headings, p, li, card, chip, note, or an empty <span icon="…">. Moves on hover and focus.
+On button, a, summary, headings, p, li, card, chip, note, field, drop, or an empty <span icon="…">. Moves on hover and focus; on phones when tapped, and once when it comes into view.
 ${signs.join(', ')}
 Flags in real colours: ${flags.join(', ')}
 States: aria-pressed="true" or aria-expanded="true" on the button turns menu into a cross, play into pause, sun into moon, opens lock, fills heart, star and bookmark.
@@ -110,6 +114,7 @@ const parts = {
   TAG: esc(TAG), VERSION: version, SIZE: size, COUNT: signs.length, FLAGS: flags.length,
   NAV: [...groups.map(g => [g.id, g.en, g.de]), ['motion', 'Motion', 'Bewegung'], ['icons', 'Icons', 'Icons'], ['adjust', 'Adjust', 'Anpassen']].map(g => `<a href="#${g[0]}" data-de="${g[2]}">${g[1]}</a>`).join(''),
   GROUPS: groups.map(g => `<section id="${g.id}">${t(g.en, g.de, 'h2')}${g.items.map(example).join('\n')}</section>`).join('\n'),
+  FIND: [...groups.flatMap(g => g.items.filter(i => i[0]).map(i => [`gem-${i[0]}`, i[0], g.en, g.de])), ['modes', 'Light and dark', 'Page', 'Seite', 'Hell und Dunkel'], ['motion', 'Motion', 'Page', 'Seite', 'Bewegung'], ['icons', 'Icons', 'Page', 'Seite'], ['adjust', 'Adjust', 'Page', 'Seite', 'Anpassen']].map(f => `<a href="#${f[0]}">${f[4] ? t(f[1], f[4]) : f[1]} ${t(f[2], f[3], 'small')}</a>`).join(''),
   MOTIONS: motions.map(m => `<button gem="card" class="mo" data-motion="${m[0]}"><span class="stage">${m[0] === 'draw' ? '<span icon="enso"></span>' : m[0] === 'words' ? '<span>one by one</span>' : '<span class="blob"></span>'}</span><b>${m[0]}</b>${t(m[2], m[3], 'small')}</button>`).join(''),
   ICONS: Object.keys(icons).map(n => `<button gem="quiet" class="ic" data-name="${n}" icon="${n}"><span>${n}</span></button>`).join(''),
 }

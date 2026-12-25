@@ -16,6 +16,11 @@ export const groups = [
     ['', '', 'A counter on a button: <code>badge="3"</code>. Empty for a plain dot. Change the attribute and it updates, <code>0</code> hides it.', 'Ein Zähler am Button: <code>badge="3"</code>. Leer ergibt nur einen Punkt. Ändert sich das Attribut, ändert er sich mit, <code>0</code> blendet ihn aus.', `<button icon="bell" badge="3" aria-label="Notifications"></button>
 <button gem="ghost" icon="mail" badge="128">Inbox</button>
 <button gem="quiet" icon="chat" badge="" aria-label="Chat"></button>`],
+    ['group', '', 'Buttons that belong together.', 'Buttons, die zusammengehören.', `<div gem="group" role="group" aria-label="Zoom">
+  <button gem="ghost" icon="minus" aria-label="Smaller"></button>
+  <button gem="ghost">100 %</button>
+  <button gem="ghost" icon="plus" aria-label="Larger"></button>
+</div>`],
     ['button', 'a', 'Makes a link look like a button.', 'Lässt einen Link wie einen Button aussehen.', `<a gem="button" href="#buttons" icon="download">Download</a>`],
     ['theme', 'button', 'Light and dark follow the system on their own. This button lets visitors switch; switching back follows the system again.', 'Hell und Dunkel folgen von selbst dem System. Mit diesem Button schalten Besucher um; wer zurückschaltet, folgt wieder dem System.', `<button gem="theme"></button>`],
   ] },
@@ -31,6 +36,13 @@ export const groups = [
     ['switch', 'input[type=checkbox]', 'A checkbox as a switch.', 'Eine Checkbox als Schalter.', `<label><input type="checkbox" gem="switch" checked> Quiet mode</label>`],
     ['field', '', 'An icon inside a field, and a button if you need one.', 'Ein Icon im Feld, bei Bedarf mit Button.', `<label>Search <span gem="field" icon="search"><input type="search" name="q"></span></label>
 <div gem="field" icon="mail"><input type="email" aria-label="Email" placeholder="you@example.com"><button type="button">Join</button></div>`],
+    ['', '', 'A password in a <code>field</code> gets an eye to show it.', 'Ein Passwort in einem <code>field</code> bekommt ein Auge zum Anzeigen.', `<label>Password <span gem="field" icon="lock"><input type="password" name="password" autocomplete="current-password"></span></label>`],
+    ['number', '', 'An amount with minus and plus. Respects <code>min</code>, <code>max</code> and <code>step</code>.', 'Eine Menge mit Minus und Plus. Beachtet <code>min</code>, <code>max</code> und <code>step</code>.', `<label>Guests <span gem="number"><input type="number" name="guests" value="2" min="1" max="8"></span></label>`],
+    ['rating', 'input[type=range]', 'Stars. <code>max</code> sets how many. With <code>disabled</code> they only show a value, halves included.', 'Sterne. <code>max</code> legt die Anzahl fest. Mit <code>disabled</code> zeigen sie nur einen Wert, auch halbe.', `<label>Your rating <input type="range" gem="rating" name="rating" max="5" value="4"></label>
+<label>Average <input type="range" gem="rating" max="5" step="0.1" value="3.5" disabled></label>`],
+    ['tags', '', 'Several words in one field. Enter or a comma adds one. The form sends them as <code>Tea, Light</code>.', 'Mehrere Wörter in einem Feld. Enter oder Komma fügt eins hinzu. Das Formular sendet sie als <code>Tea, Light</code>.', `<label>Topics <span gem="tags"><input name="topics" value="Tea, Light" placeholder="Add a topic"></span></label>`],
+    ['code', 'input', 'A one-time code. <code>maxlength</code> sets the number of cells, pasting works.', 'Ein Einmalcode. <code>maxlength</code> legt die Anzahl der Zellen fest, Einfügen klappt.', `<label>Code from the email <input gem="code" name="code" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></label>`],
+    ['drop', 'label', 'Drop files here, or click. The names appear below.', 'Dateien hierher ziehen oder klicken. Die Namen erscheinen darunter.', `<label gem="drop" icon="upload">Drop your pictures here <input type="file" name="files" accept="image/*" multiple></label>`],
     ['choice', 'fieldset', 'A few options side by side.', 'Wenige Optionen nebeneinander.', `<fieldset gem="choice">
   <legend>View</legend>
   <label><input type="radio" name="view" checked> Day</label>
@@ -94,6 +106,17 @@ export const groups = [
   <a href="#gem-dock" icon="chat" badge="2">Chat</a>
   <a href="#gem-dock" icon="user">Me</a>
 </nav>`],
+    ['side', 'nav', 'Links down the side. With links to sections it marks the one being read, like the one on this page.', 'Links an der Seite. Führen sie zu Abschnitten, ist der markiert, der gerade gelesen wird, so wie auf dieser Seite.', `<nav gem="side" aria-label="On this page">
+  <a href="#layout">Layout</a>
+  <a href="#navigation">Navigation</a>
+  <a href="#content">Content</a>
+</nav>`],
+    ['palette', 'dialog', 'A search over links and actions. The search field is added for you, <kbd>⌘K</kbd> or <kbd>Ctrl K</kbd> opens it.', 'Eine Suche über Links und Aktionen. Das Suchfeld kommt von selbst, <kbd>⌘K</kbd> oder <kbd>Strg K</kbd> öffnet sie.', `<button commandfor="go" command="show-modal" gem="ghost" icon="search">Find</button>
+<dialog gem="palette" id="go">
+  <a href="#forms" icon="edit">Forms <small>Fields and switches</small></a>
+  <a href="#motion" icon="wind">Motion</a>
+  <button icon="moon" onclick="GEM.theme('yin')">Dark mode</button>
+</dialog>`],
     ['path', 'nav', 'Where am I? Breadcrumbs.', 'Wo bin ich? Brotkrumen.', `<nav gem="path" aria-label="Breadcrumb"><ol>
   <li><a href="#navigation">Home</a></li>
   <li><a href="#navigation">Projects</a></li>
@@ -133,6 +156,40 @@ export const groups = [
   <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
   <li icon="mail">Messages <span gem="badge">5</span></li>
 </ul>`],
+    ['timeline', 'ol, ul', 'What happened when. <code>aria-current="true"</code> fills the point for today.', 'Was wann geschah. <code>aria-current="true"</code> füllt den Punkt für heute.', `<ol gem="timeline">
+  <li><time datetime="2025">2025</time><h4>The idea</h4><p>Two tones are enough.</p></li>
+  <li aria-current="true"><time datetime="2026">2026</time><h4>The first version</h4><p>One file, plain HTML.</p></li>
+</ol>`],
+    ['chat', '', 'A conversation. Your own messages carry <code>gem="me"</code>.', 'Ein Gespräch. Eigene Nachrichten tragen <code>gem="me"</code>.', `<div gem="chat">
+  <time>Today, 9:41</time>
+  <p>Tea at four?</p>
+  <p gem="me">Yes. I will bring the lemon cake.</p>
+  <p>Perfect.</p>
+</div>`],
+    ['me', '', 'Your own message inside <code>chat</code>.', 'Die eigene Nachricht in <code>chat</code>.', `<div gem="chat"><p gem="me">See you there.</p></div>`],
+    ['compare', '', 'Before and after. Two pictures or two blocks, and a line to drag.', 'Vorher und nachher. Zwei Bilder oder zwei Blöcke und eine Linie zum Ziehen.', `<div gem="compare">
+  <img src="view-day.svg" alt="Mountains by day">
+  <img src="view-night.svg" alt="The same mountains at night">
+</div>`],
+    ['gallery', '', 'Pictures that open large. Arrow keys leaf through them, the <code>alt</code> text becomes the caption.', 'Bilder, die sich groß öffnen. Mit den Pfeiltasten blättert man, der <code>alt</code>-Text wird zur Bildunterschrift.', `<div gem="gallery">
+  <img src="view-day.svg" alt="Mountains by day">
+  <img src="view-night.svg" alt="Mountains at night">
+  <img src="view-sea.svg" alt="The sea, very calm">
+</div>`],
+    ['ring', '', 'Progress as a circle. Change <code>value</code> and it follows.', 'Fortschritt als Kreis. Ändert sich <code>value</code>, zieht er mit.', `<label gem="ring"><progress value="65" max="100"></progress> Storage</label>
+<label gem="ring"><progress value="3" max="4"></progress> Chapters</label>`],
+    ['bars', 'table', 'A chart from a plain table. The last column holds the numbers.', 'Ein Diagramm aus einer normalen Tabelle. In der letzten Spalte stehen die Zahlen.', `<table gem="bars">
+  <thead><tr><th>Day</th><th>Minutes</th></tr></thead>
+  <tbody><tr><td>Monday</td><td>12</td></tr><tr><td>Tuesday</td><td>20</td></tr><tr><td>Wednesday</td><td>8</td></tr></tbody>
+</table>`],
+    ['sort', 'table', 'A table that sorts when you click a heading. It knows numbers, words and <code>&lt;time datetime&gt;</code>.', 'Eine Tabelle, die sich per Klick auf die Überschrift sortiert. Sie erkennt Zahlen, Wörter und <code>&lt;time datetime&gt;</code>.', `<table gem="sort">
+  <thead><tr><th>Tea</th><th>Minutes</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Sencha</td><td>2</td><td>€ 9.50</td></tr>
+    <tr><td>Assam</td><td>4</td><td>€ 7.00</td></tr>
+    <tr><td>Camomile</td><td>10</td><td>€ 12.00</td></tr>
+  </tbody>
+</table>`],
     ['empty', '', 'When there is nothing to show yet.', 'Wenn es noch nichts zu zeigen gibt.', `<div gem="empty" icon="folder">
   <h3>No files yet</h3>
   <p>Add the first one to get started.</p>
@@ -165,6 +222,7 @@ export const groups = [
 </dialog>`],
     ['', '', 'Tooltip with <code>tip</code>, short message with <code>GEM.toast()</code>.', 'Tooltip mit <code>tip</code>, kurze Meldung mit <code>GEM.toast()</code>.', `<button gem="ghost" tip="I am a tooltip">Point at me</button>
 <button onclick="GEM.toast('Saved', { icon: 'check' })">Show toast</button>`],
+    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.3 is here. <a href="#content">See what is new</a></p></div>`],
     ['loader', '', 'Waiting. For content that is still loading, put <code>aria-busy="true"</code> on it.', 'Warten. Inhalt, der noch lädt, bekommt <code>aria-busy="true"</code>.', `<span gem="loader">Loading</span>
 <p aria-busy="true">This text is still loading.</p>`],
     ['breath', '', 'A pause for your visitors: four breaths, in 40 %, out 60 %.', 'Eine Pause für Besucher: vier Atemzüge, 40 % ein, 60 % aus.', `<div gem="breath"></div>`],

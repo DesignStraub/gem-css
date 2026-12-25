@@ -24,8 +24,8 @@ if (saved === 'yin' || saved === 'yang') root.setAttribute('tone', saved)
 if (store.get('gem-still')) root.setAttribute('motion', 'none')
 
 const words = {
-  en: { menu: 'Menu', theme: 'Switch light and dark', copy: 'Copy', copied: 'Copied', back: 'Back', next: 'Next', top: 'Back to top', begin: 'Begin', stop: 'Stop', in: 'Breathe in', out: 'Breathe out', done: 'Well done.', ready: 'Four breaths, whenever you like.', news: 'new' },
-  de: { menu: 'Menü', theme: 'Hell und dunkel wechseln', copy: 'Kopieren', copied: 'Kopiert', back: 'Zurück', next: 'Weiter', top: 'Nach oben', begin: 'Beginnen', stop: 'Beenden', in: 'Einatmen', out: 'Ausatmen', done: 'Schön.', ready: 'Vier Atemzüge, wann du magst.', news: 'neu' },
+  en: { menu: 'Menu', theme: 'Switch light and dark', copy: 'Copy', copied: 'Copied', back: 'Back', next: 'Next', top: 'Back to top', begin: 'Begin', stop: 'Stop', in: 'Breathe in', out: 'Breathe out', done: 'Well done.', ready: 'Four breaths, whenever you like.', news: 'new', less: 'Less', more: 'More', show: 'Show password', remove: 'Remove', close: 'Close', search: 'Search', none: 'Nothing found', compare: 'Move the dividing line' },
+  de: { menu: 'Menü', theme: 'Hell und dunkel wechseln', copy: 'Kopieren', copied: 'Kopiert', back: 'Zurück', next: 'Weiter', top: 'Nach oben', begin: 'Beginnen', stop: 'Beenden', in: 'Einatmen', out: 'Ausatmen', done: 'Schön.', ready: 'Vier Atemzüge, wann du magst.', news: 'neu', less: 'Weniger', more: 'Mehr', show: 'Passwort zeigen', remove: 'Entfernen', close: 'Schließen', search: 'Suchen', none: 'Nichts gefunden', compare: 'Trennlinie verschieben' },
 }
 const say = k => (words[(root.lang || 'en').slice(0, 2)] || words.en)[k] || words.en[k]
 const still = () => root.getAttribute('motion') === 'none' || matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -66,6 +66,14 @@ function badge(el) {
 
 /* ---------- components ---------- */
 let uid = 0
+const tool = (name, label, more = '') => { const b = make(`<button type="button" gem="quiet" icon="${name}" aria-label="${say(label)}" ${more}></button>`); icon(b); return b }
+const tell = el => ['input', 'change'].forEach(n => el.dispatchEvent(new Event(n, { bubbles: true })))
+// "1.200", "1,200", "3,5 %" and "€ 40" are numbers, "Room 4" is not
+const num = s => {
+  s = s.trim(); if (!/^[^\p{L}\d]*\d[\d.,\s]*\P{N}{0,5}$/u.test(s)) return NaN
+  const n = s.replace(/[^\d.,-]/g, '').replace(/[.,](?=\d{3}(\D|$))/g, '').replace(',', '.')
+  return parseFloat(n)
+}
 const id = el => el.id || (el.id = 'gem-' + ++uid)
 const sized = new ResizeObserver(list => list.forEach(({ target: el }) => {
   const w = el.offsetWidth, h = el.offsetHeight, d = h - 13
@@ -157,7 +165,152 @@ const build = {
     el.append(coin, text, b); stop(say('ready'))
     doc.addEventListener('gem:lang', () => on || stop(say('ready')))
   },
+  number(el) {
+    const input = el.querySelector('input'); if (!input) return
+    // the arrow keys do the same, so the buttons stay out of the tab order and out of the field's name
+    const [less, more] = [['minus', 'less', 'stepDown'], ['plus', 'more', 'stepUp']].map(([name, label, step]) => {
+      const b = tool(name, label, 'tabindex="-1" aria-hidden="true"')
+      b.addEventListener('click', () => { input[step](); tell(input) }); el.append(b); return b
+    })
+    const edge = () => { const v = input.valueAsNumber; less.disabled = input.min !== '' && v <= +input.min; more.disabled = input.max !== '' && v >= +input.max }
+    input.addEventListener('input', edge); edge()
+  },
+  rating(el) {
+    const text = () => el.setAttribute('aria-valuetext', `${el.value} / ${el.max || 5}`)
+    if (!el.max) { const v = el.getAttribute('value'); el.max = 5; if (v) el.value = v }
+    el.style.setProperty('--n', el.max); el.addEventListener('input', text); text()
+    el.addEventListener('click', e => { // the star under the finger counts, not the nearest step
+      if (!e.detail) return
+      const r = el.getBoundingClientRect(), v = Math.max(1, Math.ceil((e.clientX - r.left) / r.width * el.max))
+      if (v !== +el.value) { el.value = v; tell(el) }
+    })
+  },
+  drop(el) {
+    const input = el.querySelector('input[type=file]'); if (!input) return
+    const names = make('<span class="gem-files" aria-live="polite"></span>'); el.append(names)
+    input.addEventListener('change', () => { names.textContent = [...input.files].map(f => f.name).join(', ') })
+    for (const n of ['dragenter', 'dragleave', 'drop']) input.addEventListener(n, () => el.toggleAttribute('data-over', n === 'dragenter'))
+  },
+  code(el) { el.style.setProperty('--n', el.maxLength > 0 ? el.maxLength : 6) },
+  tags(el) {
+    const store = el.querySelector('input'); if (!store) return
+    const entry = store.cloneNode(); let list = store.value.split(',').map(s => s.trim()).filter(Boolean)
+    for (const a of ['name', 'value', 'required']) entry.removeAttribute(a)
+    store.removeAttribute('id'); store.type = 'hidden'; entry.value = ''; store.after(entry)
+    const draw = say => {
+      $$(':scope > .gem-tag', el).forEach(b => b.remove())
+      for (const text of list) {
+        const b = tool('close', 'remove'); b.className = 'gem-tag'; b.setAttribute('aria-label', `${b.getAttribute('aria-label')}: ${text}`); b.append(text); icon(b); el.append(b)
+        b.addEventListener('click', () => { list = list.filter(x => x !== text); draw(true); entry.focus() })
+      }
+      store.value = list.join(', '); if (say) tell(store)
+    }
+    const take = () => { const more = entry.value.split(',').map(s => s.trim()).filter(s => s && !list.includes(s)); entry.value = ''; if (more.length) { list.push(...new Set(more)); draw(true) } }
+    entry.addEventListener('keydown', e => {
+      if (e.isComposing) return
+      if (e.key === ',' || (e.key === 'Enter' && entry.value.trim())) { e.preventDefault(); take() }
+      if (e.key === 'Backspace' && !entry.value && list.length) { list.pop(); draw(true) }
+    })
+    entry.addEventListener('blur', take)
+    el.addEventListener('click', e => e.target === el && entry.focus()); draw()
+  },
+  side(el) { // marks the section you are reading
+    const links = () => $$('a[href^="#"]', el).map(a => [a, doc.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(x => x[1])
+    let frame
+    const mark = () => {
+      frame = 0; const all = links(); if (!all.length) return
+      const end = scrollY > 0 && scrollY + innerHeight > root.scrollHeight - 4
+      let now = all[0]
+      for (const x of all) if (x[1].getBoundingClientRect().top < 140) now = x
+      if (end && all.at(-1)[1].getBoundingClientRect().top < innerHeight) now = all.at(-1)
+      for (const [a] of all) a === now[0] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')
+    }
+    addEventListener('scroll', () => { frame ||= requestAnimationFrame(mark) }, { passive: true }); mark()
+  },
+  palette(el) {
+    const found = make('<div class="gem-found"></div>'); found.append(...el.childNodes)
+    const field = make(`<div gem="field" icon="search"><input type="search" autofocus autocomplete="off"></div>`), input = field.firstElementChild, none = make('<p role="status"></p>')
+    icon(field)
+    const name = () => { input.placeholder = say('search'); input.setAttribute('aria-label', say('search')); el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby') || el.setAttribute('aria-label', say('search')) }
+    name(); doc.addEventListener('gem:lang', name)
+    const items = () => $$('a, button', found), shown = () => items().filter(i => !i.hidden)
+    const filter = () => {
+      const wanted = input.value.toLowerCase().split(/\s+/).filter(Boolean)
+      items().forEach(i => { const t = i.textContent.toLowerCase(); i.hidden = !wanted.every(w => t.includes(w)); i.removeAttribute('data-first') })
+      const first = shown()[0]; none.textContent = first ? '' : say('none')
+      if (first && wanted.length) first.setAttribute('data-first', '')
+    }
+    input.addEventListener('input', filter)
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target === input) { e.preventDefault(); const f = shown()[0]; if (f && input.value.trim()) f.click() }
+      if (!/^Arrow(Up|Down)$/.test(e.key)) return
+      e.preventDefault(); const all = [input, ...shown()], n = all.indexOf(doc.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)
+      all[(n + all.length) % all.length].focus()
+    })
+    found.addEventListener('click', e => e.target.closest('a, button') && el.close())
+    el.addEventListener('close', () => { input.value = ''; filter() })
+    el.append(field, found, none)
+  },
+  banner(el) {
+    const key = el.id && 'gem-closed-' + el.id
+    if (key && store.get(key)) return el.hidden = true
+    const b = tool('close', 'close'); el.append(b)
+    b.addEventListener('click', () => { el.hidden = true; key && store.set(key, 1) })
+  },
+  compare(el) {
+    const r = make(`<input type="range" value="50" aria-label="${say('compare')}">`)
+    r.addEventListener('input', () => el.style.setProperty('--at', r.value + '%')); el.append(r)
+  },
+  gallery(el) {
+    const shots = $$('img', el); if (!shots.length) return
+    const view = make('<dialog class="gem-view"><img alt=""><p aria-live="polite"></p></dialog>'), [big, text] = view.children; let at = 0
+    const show = n => { at = (n + shots.length) % shots.length; const s = shots[at], a = s.closest('a'); big.src = a ? a.href : s.currentSrc || s.src; big.alt = s.alt; text.textContent = s.alt; view.setAttribute('aria-label', s.alt) }
+    const steps = [['arrow-left', 'back', () => show(at - 1)], ['arrow-right', 'next', () => show(at + 1)], ['close', 'close', () => view.close()]]
+    const row = make('<div gem="row"></div>'); view.append(row)
+    for (const [name, label, run] of steps) { const b = tool(name, label); b.addEventListener('click', run); row.append(b); if (shots.length < 2 && name !== 'close') b.hidden = true }
+    view.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); show(at + d) } })
+    shots.forEach((s, n) => {
+      let by = s.closest('a')
+      if (!by || !el.contains(by)) { by = make('<button type="button" class="gem-shot"></button>'); s.replaceWith(by); by.append(s) }
+      by.addEventListener('click', e => { e.preventDefault(); if (!view.isConnected) doc.body.append(view); show(n); view.showModal() })
+    })
+  },
+  ring(el) {
+    const p = el.querySelector('progress'); if (!p) return
+    const text = make('<b aria-hidden="true"></b>'); p.after(text)
+    const sync = () => { const v = Math.max(0, p.position); el.style.setProperty('--ring', v); text.textContent = p.position < 0 ? '…' : Math.round(v * 100) + ' %' }
+    new MutationObserver(sync).observe(p, { attributes: true }); sync()
+  },
+  bars(el) {
+    const sync = () => {
+      const cells = $$('tbody tr', el).map(r => r.cells[r.cells.length - 1]).filter(Boolean), v = cells.map(c => num(c.textContent) || 0), max = Math.max(...v, 0) || 1
+      cells.forEach((c, i) => c.style.setProperty('--v', v[i] / max))
+    }
+    new MutationObserver(sync).observe(el, { childList: true, subtree: true, characterData: true }); sync()
+  },
+  sort(el) {
+    const heads = $$('thead th', el)
+    heads.forEach((th, n) => {
+      if (!th.textContent.trim()) return
+      const b = make('<button type="button" class="gem-sort" icon="chevron-down"></button>'); b.append(...th.childNodes); icon(b); th.append(b)
+      b.addEventListener('click', () => {
+        const up = th.getAttribute('aria-sort') !== 'ascending'
+        heads.forEach(h => h.removeAttribute('aria-sort')); th.setAttribute('aria-sort', up ? 'ascending' : 'descending')
+        for (const body of el.tBodies) {
+          const rows = [...body.rows].map(r => { const c = r.cells[n], t = c && c.querySelector('time[datetime]'); return [r, t ? t.dateTime : c ? c.textContent.trim() : ''] })
+          const digits = rows.every(r => !r[1] || !isNaN(num(r[1])))
+          rows.sort((a, b) => !a[1] - !b[1] || (up ? 1 : -1) * (digits ? num(a[1]) - num(b[1]) : a[1].localeCompare(b[1], root.lang || 'en', { numeric: true }))) // empty cells stay last
+          body.append(...rows.map(r => r[0]))
+        }
+      })
+    })
+  },
 }
+doc.addEventListener('keydown', e => { // Cmd or Ctrl and K opens the first palette
+  if (e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return
+  const p = doc.querySelector('dialog[gem=palette]'); if (!p) return
+  e.preventDefault(); if (p.open) p.close(); else if (!doc.querySelector('dialog:modal')) p.showModal()
+})
 
 const base = {
   'pre:has(> code)'(el) {
@@ -170,8 +323,12 @@ const base = {
     })
   },
   'summary:not([icon])'(el) { el.setAttribute('icon', 'plus'); icon(el) },
+  '[gem=field] > input[type=password]'(el) {
+    const b = tool('eye', 'show', 'aria-pressed="false"'); el.after(b)
+    b.addEventListener('click', () => { const on = el.type === 'password'; el.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', on) })
+  },
   'input[type=range]'(el) {
-    const fill = () => { const lo = +el.min || 0, hi = +(el.max || 100); el.style.setProperty('--fill', (el.value - lo) / (hi - lo) * 100 + '%') }
+    const fill = () => { const lo = el.matches('[gem=rating]') ? 0 : +el.min || 0, hi = +(el.max || 100); el.style.setProperty('--fill', (el.value - lo) / (hi - lo) * 100 + '%') }
     el.addEventListener('input', fill); fill()
   },
 }
@@ -224,6 +381,23 @@ function motion(el) {
   if (el.matches(AMBIENT)) around.observe(el)
   else if (el.matches(ARRIVE)) navigator.webdriver ? arrive(el) : seen.observe(el) // automated screenshots see everything
 }
+/* fingers do not hover: there, things move when tapped, and once when they come into view */
+const touch = matchMedia('(hover: none)').matches
+root.toggleAttribute('data-touch', touch)
+const LIVELY = '[icon]:not(.gem-copy, [gem=enso]), [gem=yinyang]:not([aria-pressed=true])'
+function play(el) {
+  if (el.hasAttribute('data-play') || still()) return
+  el.setAttribute('data-play', '')
+  setTimeout(() => el.removeAttribute('data-play'), ms('--moment') * (el.matches('[gem=yinyang]') ? 2.2 : 1.6)) // the coin rolls back
+}
+doc.addEventListener('pointerup', e => { const el = e.pointerType !== 'mouse' && e.target.closest && e.target.closest(LIVELY); el && play(el) }) // scrolling ends in pointercancel, not here
+const parade = []; let parading
+const march = () => { const el = parade.shift(); parading = el && setTimeout(march, parade.length > 8 ? 50 : 160); el && play(el) }
+const greet = touch && new IntersectionObserver(list => {
+  for (const e of list) if (e.isIntersecting) { greet.unobserve(e.target); parade.push(e.target) }
+  if (!parading) march()
+}, { rootMargin: '-8% 0px -14% 0px', threshold: .6 })
+
 addEventListener('beforeprint', () => $$(ARRIVE).forEach(arrive))
 
 /* ---------- upgrade what is there and whatever arrives later ---------- */
@@ -240,6 +414,7 @@ function upgrade(scope) {
   if (!ready) return
   all('[gem]').forEach(el => { const k = el.getAttribute('gem'); build[k] && once(el, k, build[k]) })
   for (const s in base) all(s).forEach(el => once(el, s, base[s]))
+  if (greet) all(LIVELY).forEach(el => once(el, 'greet', x => greet.observe(x)))
   all('[motion]').forEach(el => once(el, 'motion', motion))
 }
 new MutationObserver(list => {
@@ -356,6 +531,10 @@ function check(scope = doc) {
       if (attr === 'icon' && el.matches('input, img, textarea, select')) add(el, `<${el.localName}> cannot hold an icon`, 'Wrap it: <span gem="field" icon="search"><input></span>')
     }
   }
+  for (const [k, inner] of Object.entries({ field: 'input, select, textarea', number: 'input[type=number]', tags: 'input', drop: 'input[type=file]', ring: 'progress', gallery: 'img', palette: 'a, .gem-found button', bars: 'tbody td', sort: 'thead th' })) {
+    $$(`[gem=${k}]`, scope).forEach(el => el.querySelector(inner) || add(el, `gem="${k}" is missing its content`, `Put this inside: ${inner}`))
+  }
+  $$('[gem=compare]', scope).forEach(el => el.children.length === 3 || add(el, 'gem="compare" needs exactly two children', 'Put two images or two blocks inside'))
   $$('[gem=yinyang][badge], input[badge], img[badge]', scope).forEach(el => add(el, 'badge does not work here', 'Use it on a button, link, tab section, avatar, card, list item or heading'))
   const named = el => ownText(el) || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.title || el.querySelector('img[alt]:not([alt=""])')
   $$('button, a[href]', scope).forEach(el => named(el) || add(el, 'This control has no name', 'Add text or aria-label="…"'))

@@ -14,12 +14,14 @@
 <header gem="bar">
   <a href="./" icon="gem">GEM CSS</a>
   <nav><a href="docs.html" data-de="Doku">Docs</a><a href="docs.html#icons">Icons</a><a href="./#ai" data-de="Für KI">For AI</a><a href="https://github.com/DesignStraub/gem-css">GitHub</a></nav>
+  <button gem="quiet" icon="search" commandfor="find" command="show-modal" aria-label="Search the docs" tip="⌘K"></button>
   <button gem="quiet" class="lang" aria-label="Auf Deutsch umschalten">DE</button>
   <button gem="theme"></button>
 </header>
+<dialog gem="palette" id="find" aria-label="Search the docs">{{FIND}}</dialog>
 <main>
 <div class="doc">
-<nav aria-label="Contents"><a href="#start">Start</a><a href="#modes" data-de="Hell und Dunkel">Light and dark</a>{{NAV}}</nav>
+<nav gem="side" aria-label="Contents"><a href="#start">Start</a><a href="#modes" data-de="Hell und Dunkel">Light and dark</a>{{NAV}}</nav>
 <div>
   <section id="start"><h1 data-de="Doku">Docs</h1>
     <p data-de="Setze das Skript als Erstes in den <code>&amp;lt;head&amp;gt;</code>, ohne <code>defer</code>. So ist die Seite schon beim ersten Bild gestaltet. Es wiegt etwa {{SIZE}} KB (gzip) und lädt nichts nach.">Put the script first in <code>&lt;head&gt;</code>, without <code>defer</code>, so the page is styled from its first frame. It weighs about {{SIZE}} KB gzipped and loads nothing else.</p>

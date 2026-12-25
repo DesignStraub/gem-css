@@ -21,17 +21,19 @@
 
 /* docs */
 .doc { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 56px; padding-top: 40px; }
-.doc > nav { position: sticky; top: 96px; align-self: start; display: grid; gap: 2px; font-size: 15px; }
-.doc > nav a { padding: 7px 0; text-decoration: none; color: var(--ink-2); }
-.doc > nav a:hover { color: var(--ink); }
+.doc > nav { position: sticky; top: 96px; align-self: start; }
 .doc > div > section { padding-bottom: 72px; }
 .ex { grid-template-columns: minmax(0, 1fr); padding: 30px 0; border-top: 1px solid var(--line); display: grid; gap: 18px; }
 .ex h3 { margin-bottom: 8px; } .ex h3 code { background: none; padding: 0; font-size: 19px; }
 .ex > div > p { margin: 0; }
 .ex .demo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .ex .demo:empty { display: none; }
-.ex .demo > :is(div:not([popover]), form, ul, label:has([gem=field]), header, nav, table, details, blockquote, label:has([type=range], [type=file], progress), ol) { flex: 1 1 100%; min-width: 0; margin: 0; }
+.ex .demo > :is(div:not([popover]), form, ul, label:not([gem=ring], :has(> [type=checkbox])), header, nav, table, details, blockquote, label:has([type=range], [type=file], progress), ol) { flex: 1 1 100%; min-width: 0; margin: 0; }
 .ex .demo [gem=dock] { position: static; margin: 0; flex: 0 1 auto !important; box-shadow: none; }
+.ex .demo [gem=side] { max-width: 240px; }
+.ex .demo [gem=group] { flex: none !important; }
+.ex .demo [gem=compare] { max-width: 640px; }
+.ex .demo [gem=ring] { flex: none !important; margin-right: 16px !important; }
 .ex .demo [gem=avatars] { flex: none !important; }
 .ex .demo [gem=bar] { position: relative; top: 0; }
 .ex pre { margin: 0; }

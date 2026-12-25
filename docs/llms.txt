@@ -1,9 +1,9 @@
-# GEM CSS 0.2.0
+# GEM CSS 0.3.0
 
 > A black and white web framework with one rhythm. One script, plain HTML, seven attributes. No build step, no class names.
 
 ## Rules
-1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.2.0/dist/gem.js"></script>
+1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.3.0/dist/gem.js"></script>
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
 3. Use only these seven attributes: gem, icon, badge, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
@@ -17,6 +17,10 @@
 - <dialog> and popover menus may sit anywhere in <body>; next to the button that opens them is fine.
 - A form in a dialog: <form method="dialog"> closes the dialog on submit without sending anything. To send, use a normal action and method. A <button> inside a form submits; other buttons in it need type="button".
 - gem="yinyang" is the signature: at most one per page, on the most important action. All other buttons are plain, ghost or quiet. It already shows the coin, so do not combine it with icon or badge.
+- One element carries one gem value. To combine two, nest them.
+- Everything inside gem="…" that GEM adds itself (plus and minus, stars, search field, arrows, close buttons) must not be written by you.
+- In your own scripts listen to the native events: number, rating, tags and drop fire input and change on the <input>.
+- Dates and suggestions need nothing special: <input type="date">, <input list="…"> with <datalist>.
 - Footer: plain text and links. For columns use <div gem="grid"> inside it.
 - Headings go outside gem="tabs", which contains only <section aria-label="Tab title">. The aria-label is what visitors see on the tab.
 
@@ -28,7 +32,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Title</title>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.2.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.3.0/dist/gem.js"></script>
 </head>
 <body>
   <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
@@ -43,7 +47,7 @@
 ```
 
 ## icon="…"
-On button, a, summary, headings, p, li, card, chip, note, or an empty <span icon="…">. Moves on hover and focus.
+On button, a, summary, headings, p, li, card, chip, note, field, drop, or an empty <span icon="…">. Moves on hover and focus; on phones when tapped, and once when it comes into view.
 arrow-right, arrow-left, arrow-up, arrow-down, chevron-right, chevron-down, external, refresh, menu, plus, minus, close, check, search, edit, trash, copy, download, upload, share, link, logout, filter, play, image, camera, mic, sound, heart, star, bookmark, spark, info, warning, home, user, users, mail, bell, calendar, clock, settings, eye, lock, phone, pin, file, folder, code, terminal, globe, chat, cart, cube, robot, flag, tag, gift, chart, grid, more, sun, moon, leaf, lotus, wind, drop, mountain, coffee, enso, yinyang, gem
 Flags in real colours: flag-de, flag-at, flag-ch, flag-gb, flag-us, flag-fr, flag-it, flag-es, flag-pt, flag-nl, flag-be, flag-pl, flag-ua, flag-ie, flag-dk, flag-se, flag-no, flag-fi, flag-tr, flag-jp, flag-eu
 States: aria-pressed="true" or aria-expanded="true" on the button turns menu into a cross, play into pause, sun into moon, opens lock, fills heart, star and bookmark.
@@ -106,6 +110,15 @@ A counter on a button: `badge="3"`. Empty for a plain dot. Change the attribute 
 <button gem="quiet" icon="chat" badge="" aria-label="Chat"></button>
 ```
 
+gem="group": Buttons that belong together.
+```html
+<div gem="group" role="group" aria-label="Zoom">
+  <button gem="ghost" icon="minus" aria-label="Smaller"></button>
+  <button gem="ghost">100 %</button>
+  <button gem="ghost" icon="plus" aria-label="Larger"></button>
+</div>
+```
+
 gem="button" (only on a): Makes a link look like a button.
 ```html
 <a gem="button" href="#buttons" icon="download">Download</a>
@@ -138,6 +151,37 @@ gem="field": An icon inside a field, and a button if you need one.
 ```html
 <label>Search <span gem="field" icon="search"><input type="search" name="q"></span></label>
 <div gem="field" icon="mail"><input type="email" aria-label="Email" placeholder="you@example.com"><button type="button">Join</button></div>
+```
+
+A password in a `field` gets an eye to show it.
+```html
+<label>Password <span gem="field" icon="lock"><input type="password" name="password" autocomplete="current-password"></span></label>
+```
+
+gem="number": An amount with minus and plus. Respects `min`, `max` and `step`.
+```html
+<label>Guests <span gem="number"><input type="number" name="guests" value="2" min="1" max="8"></span></label>
+```
+
+gem="rating" (only on input[type=range]): Stars. `max` sets how many. With `disabled` they only show a value, halves included.
+```html
+<label>Your rating <input type="range" gem="rating" name="rating" max="5" value="4"></label>
+<label>Average <input type="range" gem="rating" max="5" step="0.1" value="3.5" disabled></label>
+```
+
+gem="tags": Several words in one field. Enter or a comma adds one. The form sends them as `Tea, Light`.
+```html
+<label>Topics <span gem="tags"><input name="topics" value="Tea, Light" placeholder="Add a topic"></span></label>
+```
+
+gem="code" (only on input): A one-time code. `maxlength` sets the number of cells, pasting works.
+```html
+<label>Code from the email <input gem="code" name="code" maxlength="6" inputmode="numeric" autocomplete="one-time-code"></label>
+```
+
+gem="drop" (only on label): Drop files here, or click. The names appear below.
+```html
+<label gem="drop" icon="upload">Drop your pictures here <input type="file" name="files" accept="image/*" multiple></label>
 ```
 
 gem="choice" (only on fieldset): A few options side by side.
@@ -249,6 +293,25 @@ gem="dock" (only on nav): A bar at the bottom edge, like in an app. Three to fiv
 </nav>
 ```
 
+gem="side" (only on nav): Links down the side. With links to sections it marks the one being read, like the one on this page.
+```html
+<nav gem="side" aria-label="On this page">
+  <a href="#layout">Layout</a>
+  <a href="#navigation">Navigation</a>
+  <a href="#content">Content</a>
+</nav>
+```
+
+gem="palette" (only on dialog): A search over links and actions. The search field is added for you, <kbd>⌘K</kbd> or <kbd>Ctrl K</kbd> opens it.
+```html
+<button commandfor="go" command="show-modal" gem="ghost" icon="search">Find</button>
+<dialog gem="palette" id="go">
+  <a href="#forms" icon="edit">Forms <small>Fields and switches</small></a>
+  <a href="#motion" icon="wind">Motion</a>
+  <button icon="moon" onclick="GEM.theme('yin')">Dark mode</button>
+</dialog>
+```
+
 gem="path" (only on nav): Where am I? Breadcrumbs.
 ```html
 <nav gem="path" aria-label="Breadcrumb"><ol>
@@ -335,6 +398,72 @@ gem="list" (only on ul, ol): Rows with an icon in front and something at the end
 </ul>
 ```
 
+gem="timeline" (only on ol, ul): What happened when. `aria-current="true"` fills the point for today.
+```html
+<ol gem="timeline">
+  <li><time datetime="2025">2025</time><h4>The idea</h4><p>Two tones are enough.</p></li>
+  <li aria-current="true"><time datetime="2026">2026</time><h4>The first version</h4><p>One file, plain HTML.</p></li>
+</ol>
+```
+
+gem="chat": A conversation. Your own messages carry `gem="me"`.
+```html
+<div gem="chat">
+  <time>Today, 9:41</time>
+  <p>Tea at four?</p>
+  <p gem="me">Yes. I will bring the lemon cake.</p>
+  <p>Perfect.</p>
+</div>
+```
+
+gem="me": Your own message inside `chat`.
+```html
+<div gem="chat"><p gem="me">See you there.</p></div>
+```
+
+gem="compare": Before and after. Two pictures or two blocks, and a line to drag.
+```html
+<div gem="compare">
+  <img src="view-day.svg" alt="Mountains by day">
+  <img src="view-night.svg" alt="The same mountains at night">
+</div>
+```
+
+gem="gallery": Pictures that open large. Arrow keys leaf through them, the `alt` text becomes the caption.
+```html
+<div gem="gallery">
+  <img src="view-day.svg" alt="Mountains by day">
+  <img src="view-night.svg" alt="Mountains at night">
+  <img src="view-sea.svg" alt="The sea, very calm">
+</div>
+```
+
+gem="ring": Progress as a circle. Change `value` and it follows.
+```html
+<label gem="ring"><progress value="65" max="100"></progress> Storage</label>
+<label gem="ring"><progress value="3" max="4"></progress> Chapters</label>
+```
+
+gem="bars" (only on table): A chart from a plain table. The last column holds the numbers.
+```html
+<table gem="bars">
+  <thead><tr><th>Day</th><th>Minutes</th></tr></thead>
+  <tbody><tr><td>Monday</td><td>12</td></tr><tr><td>Tuesday</td><td>20</td></tr><tr><td>Wednesday</td><td>8</td></tr></tbody>
+</table>
+```
+
+gem="sort" (only on table): A table that sorts when you click a heading. It knows numbers, words and `<time datetime>`.
+```html
+<table gem="sort">
+  <thead><tr><th>Tea</th><th>Minutes</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Sencha</td><td>2</td><td>€ 9.50</td></tr>
+    <tr><td>Assam</td><td>4</td><td>€ 7.00</td></tr>
+    <tr><td>Camomile</td><td>10</td><td>€ 12.00</td></tr>
+  </tbody>
+</table>
+```
+
 gem="empty": When there is nothing to show yet.
 ```html
 <div gem="empty" icon="folder">
@@ -388,6 +517,11 @@ Tooltip with `tip`, short message with `GEM.toast()`.
 ```html
 <button gem="ghost" tip="I am a tooltip">Point at me</button>
 <button onclick="GEM.toast('Saved', { icon: 'check' })">Show toast</button>
+```
+
+gem="banner": A line at the very top of the page, before the `bar`. Visitors can close it. With an `id` it stays closed.
+```html
+<div gem="banner" icon="spark"><p>Version 0.3 is here. <a href="#content">See what is new</a></p></div>
 ```
 
 gem="loader": Waiting. For content that is still loading, put `aria-busy="true"` on it.
