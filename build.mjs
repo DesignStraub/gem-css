@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib'
 import icons from './src/icons.mjs'
 import * as spec from './src/spec.mjs'
 
-const { motions, tones } = spec
+const { motions, tones, islands } = spec
 const flags = Object.keys(icons).filter(n => n.startsWith('flag-')), signs = Object.keys(icons).filter(n => !n.startsWith('flag-'))
 const groups = spec.groups.map(g => ({ ...g, items: g.items.map(i => i.map(s => s.replace('{{FLAGS}}', flags.length))) }))
 const { version } = JSON.parse(read('package.json', 'utf8'))
@@ -16,7 +16,8 @@ const items = groups.flatMap(g => g.items)
 
 // ---------- gem.js
 const css = read('src/gem.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim()
-const names = { gem: Object.fromEntries(items.filter(i => i[0]).map(i => [i[0], i[1]])), motion: [...motions.map(m => m[0]), 'none'], tone: tones.map(t => t[0]) }
+for (const n of islands) if (!read('src/world.js', 'utf8').includes(`\n  ${n}: (o,`)) throw Error('no landmark ' + n)
+const names = { gem: Object.fromEntries([...items.filter(i => i[0]).map(i => [i[0], i[1]]), ...islands.map(n => [n, '[gem=world] a'])]), motion: [...motions.map(m => m[0]), 'none'], tone: tones.map(t => t[0]) }
 const fill = { __CSS__: JSON.stringify(css), __ICONS__: JSON.stringify(icons), __NAMES__: JSON.stringify(names), __VERSION__: version }
 const js = read('src/gem.js', 'utf8').replace('__WORLD__', () => read('src/world.js', 'utf8')).replace(/__(CSS|ICONS|NAMES|VERSION)__/g, m => fill[m])
 mkdirSync('dist', { recursive: true }); mkdirSync('docs', { recursive: true })

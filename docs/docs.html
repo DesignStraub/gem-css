@@ -25,7 +25,7 @@
 <div>
   <section id="start"><h1 data-de="Doku">Docs</h1>
     <p data-de="Setze das Skript als Erstes in den <code>&amp;lt;head&amp;gt;</code>, ohne <code>defer</code>. So ist die Seite schon beim ersten Bild gestaltet. Es wiegt etwa 41 KB (gzip) und lädt nichts nach.">Put the script first in <code>&lt;head&gt;</code>, without <code>defer</code>, so the page is styled from its first frame. It weighs about 41 KB gzipped and loads nothing else.</p>
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.5.0/dist/gem.js"&gt;&lt;/script&gt;</code></pre>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.6.0/dist/gem.js"&gt;&lt;/script&gt;</code></pre>
     <div gem="note" icon="info"><b data-de="GEM braucht JavaScript">GEM needs JavaScript</b><p data-de="Styles, Icons und Verhalten stecken in einer Datei. Ohne JavaScript bleibt schlichtes, lesbares HTML.">Styles, icons and behaviour live in one file. Without JavaScript, plain readable HTML remains.</p></div>
   </section>
   <section id="modes"><h2 data-de="Hell und Dunkel">Light and dark</h2>
@@ -270,6 +270,30 @@ GEM.theme('auto')  // back to the system</code></pre>
     &lt;a href="#icons" icon="star"&gt;Icons&lt;/a&gt;
   &lt;/nav&gt;
 &lt;/header&gt;</code></pre></article>
+<article class="ex">
+<div><p data-de="Was auf einer Insel steht, wählst du mit <code>gem</code> am Link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. Das ist freiwillig: Links ohne Angabe bekommen der Reihe nach die Motive, die noch frei sind.">Choose what stands on an island with <code>gem</code> on its link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. It is optional: links without it get the landmarks that are still free, in this order.</p></div>
+<div class="demo">
+<nav gem="world" aria-label="Islands">
+  <a gem="forest" href="#gem-world">Forest</a>
+  <a gem="mountain" href="#gem-world">Mountain</a>
+  <a gem="lighthouse" href="#gem-world">Lighthouse</a>
+  <a gem="house" href="#gem-world">House</a>
+  <a gem="crystals" href="#gem-world">Crystals</a>
+  <a gem="gate" href="#gem-world">Gate</a>
+  <a gem="grove" href="#gem-world">Grove</a>
+  <a gem="cairn" href="#gem-world">Cairn</a>
+</nav></div>
+<pre><code>
+&lt;nav gem="world" aria-label="Islands"&gt;
+  &lt;a gem="forest" href="#gem-world"&gt;Forest&lt;/a&gt;
+  &lt;a gem="mountain" href="#gem-world"&gt;Mountain&lt;/a&gt;
+  &lt;a gem="lighthouse" href="#gem-world"&gt;Lighthouse&lt;/a&gt;
+  &lt;a gem="house" href="#gem-world"&gt;House&lt;/a&gt;
+  &lt;a gem="crystals" href="#gem-world"&gt;Crystals&lt;/a&gt;
+  &lt;a gem="gate" href="#gem-world"&gt;Gate&lt;/a&gt;
+  &lt;a gem="grove" href="#gem-world"&gt;Grove&lt;/a&gt;
+  &lt;a gem="cairn" href="#gem-world"&gt;Cairn&lt;/a&gt;
+&lt;/nav&gt;</code></pre></article>
 <article class="ex" id="gem-bar">
 <div><h3><code>gem="bar"</code></h3><p data-de="Die obere Leiste. Am Handy klappen die Links in ein Menü.">The top bar. On phones the links fold into a menu.</p></div>
 <div class="demo"><header gem="bar">
@@ -688,8 +712,8 @@ GEM.theme('auto')  // back to the system</code></pre>
 &lt;button onclick="GEM.toast('Saved', { icon: 'check' })"&gt;Show toast&lt;/button&gt;</code></pre></article>
 <article class="ex" id="gem-banner">
 <div><h3><code>gem="banner"</code></h3><p data-de="Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.">A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.</p></div>
-<div class="demo"><div gem="banner" icon="spark"><p>Version 0.5 is here. <a href="#content">See what is new</a></p></div></div>
-<pre><code>&lt;div gem="banner" icon="spark"&gt;&lt;p&gt;Version 0.5 is here. &lt;a href="#content"&gt;See what is new&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</code></pre></article>
+<div class="demo"><div gem="banner" icon="spark"><p>Version 0.6 is here. <a href="#content">See what is new</a></p></div></div>
+<pre><code>&lt;div gem="banner" icon="spark"&gt;&lt;p&gt;Version 0.6 is here. &lt;a href="#content"&gt;See what is new&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</code></pre></article>
 <article class="ex" id="gem-loader">
 <div><h3><code>gem="loader"</code></h3><p data-de="Warten. Inhalt, der noch lädt, bekommt <code>aria-busy=&quot;true&quot;</code>.">Waiting. For content that is still loading, put <code>aria-busy="true"</code> on it.</p></div>
 <div class="demo"><span gem="loader">Loading</span>
@@ -719,7 +743,7 @@ GEM.svg('heart')    // the raw SVG</code></pre>
   </section>
 </div></div>
 </main>
-<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS 0.5.0, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
+<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS 0.6.0, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
 <button gem="enso"></button>
 </body>
 </html>

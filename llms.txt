@@ -1,9 +1,9 @@
-# GEM CSS 0.5.0
+# GEM CSS 0.6.0
 
 > A black and white web framework with one rhythm. One script, plain HTML, seven attributes. No build step, no class names.
 
 ## Rules
-1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.5.0/dist/gem.js"></script>
+1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.6.0/dist/gem.js"></script>
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
 3. Use only these seven attributes: gem, icon, badge, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
@@ -32,7 +32,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Title</title>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.5.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.6.0/dist/gem.js"></script>
 </head>
 <body>
   <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
@@ -292,6 +292,21 @@ gem="world": A small world as navigation, and a complete head for a page. Every 
     <a href="#icons" icon="star">Icons</a>
   </nav>
 </header>
+```
+
+Choose what stands on an island with `gem` on its link: `forest`, `mountain`, `lighthouse`, `house`, `crystals`, `gate`, `grove`, `cairn`. It is optional: links without it get the landmarks that are still free, in this order.
+```html
+
+<nav gem="world" aria-label="Islands">
+  <a gem="forest" href="#gem-world">Forest</a>
+  <a gem="mountain" href="#gem-world">Mountain</a>
+  <a gem="lighthouse" href="#gem-world">Lighthouse</a>
+  <a gem="house" href="#gem-world">House</a>
+  <a gem="crystals" href="#gem-world">Crystals</a>
+  <a gem="gate" href="#gem-world">Gate</a>
+  <a gem="grove" href="#gem-world">Grove</a>
+  <a gem="cairn" href="#gem-world">Cairn</a>
+</nav>
 ```
 
 gem="bar": The top bar. On phones the links fold into a menu.
@@ -629,7 +644,7 @@ Tooltip with `tip`, short message with `GEM.toast()`.
 
 gem="banner": A line at the very top of the page, before the `bar`. Visitors can close it. With an `id` it stays closed.
 ```html
-<div gem="banner" icon="spark"><p>Version 0.5 is here. <a href="#content">See what is new</a></p></div>
+<div gem="banner" icon="spark"><p>Version 0.6 is here. <a href="#content">See what is new</a></p></div>
 ```
 
 gem="loader": Waiting. For content that is still loading, put `aria-busy="true"` on it.

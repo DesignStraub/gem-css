@@ -6,7 +6,7 @@ A black and white web framework with one rhythm. One script, plain HTML, seven a
 
 ```html
 <head>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.5.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.6.0/dist/gem.js"></script>
 </head>
 <body>
   <button gem="flow">Balance</button>
@@ -19,7 +19,7 @@ A black and white web framework with one rhythm. One script, plain HTML, seven a
 ## What is different
 
 - **Icons without SVG code.** `icon="bell"` draws the bell and lets it swing on hover. On phones it swings when tapped, and once as it comes into view. With `aria-expanded` the menu icon turns into a cross.
-- **A map as navigation.** `gem="world"` turns links into floating islands in real 3D, as navigation or as the whole head of a page. A stone hops across, then the page closes and opens like a gate.
+- **A map as navigation.** `gem="world"` turns links into floating islands in real 3D, as navigation or as the whole head of a page. A stone hops across, then the page closes and opens like a gate. `gem="lighthouse"` on a link chooses what stands on its island.
 - **Moves with the scroll.** `motion="tilt"`, `parallax`, `read` and others follow the scroll position in every browser, no extra library.
 - **One rhythm.** Every duration is a fraction of `--breath`. Elements arrive one after another, only one keeps moving at a time, and it rests after a few breaths. Visitors who prefer reduced motion get none.
 - **Two tones.** The page follows the system, light or dark. `tone="yin"` (dark) and `tone="yang"` (light) set single sections.
@@ -29,7 +29,7 @@ GEM needs JavaScript: styles, icons and behaviour live in one file. It uses curr
 
 ## Status
 
-0.5.0 is an early version, names may still change. It has been checked on macOS in Chromium, Firefox 162 and WebKit, the engine of Safari 27. iPhone and Android are still untested.
+0.6.0 is an early version, names may still change. It has been checked on macOS in Chromium, Firefox 162 and WebKit, the engine of Safari 27. iPhone and Android are still untested.
 
 ## Develop
 

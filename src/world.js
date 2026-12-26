@@ -103,16 +103,16 @@ const CUT = [[0, 0], [.4, .5, [2, 3.4]], [.42, .58, 2.7], [.25, .78, [3.4, 2]], 
 /* ---------- gem="world": links become islands ---------- */
 const pine = (o, x, z, s, id) => { lathe(o, x, 0, z, [[.05 * s, 0], [.04 * s, .3 * s, .1]], { sides: 5, id }); [[.36, .2, .62], [.29, .46, .9], [.2, .74, 1.2]].forEach(([r, a, b], k) => lathe(o, x, 0, z, [[0, a * s], [r * s, a * s, .06], [0, b * s, k > 1 ? .95 : .08]], { sides: 7, rot: k, rough: .16, id })) }
 const rock = (o, x, z, s, id, t = .14) => lathe(o, x, -.03, z, [[s, 0], [s * .8, s * .55, t], [0, s * .8, t + .1]], { sides: 6, rot: chance() * 6, rough: .4, id })
-const MARKS = [ // one landmark for each island, standing behind the landing place
-  (o, x, z, id) => { [[-.62, -.55, 1.15], [.08, -.92, 1.5], [.78, -.5, 1], [-1.12, -.02, .62]].forEach(([a, b, s]) => pine(o, x + a, z + b, s, id)) },
-  (o, x, z, id) => { lathe(o, x, -.02, z - .5, [[.98, 0], [.72, .5, .12], [.44, 1.05, .14], [.3, 1.3, 1], [0, 1.8, 1]], { sides: 8, rough: .3, id }); pine(o, x + .95, z + .25, .7, id) },
-  (o, x, z, id) => { const w = [.3, .24, .2]; lathe(o, x - .3, 0, z - .6, [[.36, 0], [.34, .06, .2], ...[0, 1, 2, 3, 4].map(k => [.3 - k * .024, .06 + (k + 1) * .3, k % 2 ? .06 : 1]), [.3, 1.56, .1], [.3, 1.62, .1], [.14, 1.62, .1], [.14, 1.88, 1], [.25, 1.88, .1], [0, 2.18, .08]], { sides: 12, id }); rock(o, x + .7, z - .45, .3, id); rock(o, x + .95, z - .1, .18, id) },
-  (o, x, z, id) => { const r = Math.PI / 4; lathe(o, x - .1, 0, z - .6, [[.62, 0], [.62, .5, .96], [.8, .5, .1], [0, 1.12, .07]], { sides: 4, rot: r, id, wide: 1.15 }); lathe(o, x + .32, .5, z - .66, [[.1, 0], [.1, .55, .9], [0, .55, .2]], { sides: 4, rot: r, id }); lathe(o, x - .1, 0, z - .16, [[.13, 0], [.13, .32, .06], [0, .32, .06]], { sides: 4, rot: r, id, deep: .3 }); pine(o, x - 1, z - .2, .85, id); lathe(o, x + .9, 0, z - .1, [[.22, 0], [.26, .16, .95], [0, .34, 1]], { sides: 7, rough: .2, id }) },
-  (o, x, z, id) => { [[-.1, -.62, 1.5, .24], [.32, -.42, 1, .2], [-.52, -.4, .85, .2], [.1, -.98, .95, .2], [.7, -.62, .5, .15], [-.88, -.6, .45, .14]].forEach(([a, b, h, r]) => lathe(o, x + a, -.02, z + b, [[r * .7, 0], [r, h * .68, [2, 3.3]], [0, h, [3.3, 2]]], { sides: 6, rot: a * 5, id })) },
-  (o, x, z, id) => { const r = Math.PI / 4; [-.55, .55].forEach(a => lathe(o, x + a, 0, z - .6, [[.17, 0], [.14, 1.15, .1], [0, 1.15, .1]], { sides: 4, rot: r, id })); lathe(o, x, .82, z - .6, [[0, 0], [.1, 0, .12], [.1, .12, .12], [0, .12, .12]], { sides: 4, rot: r, id, wide: 7 }); lathe(o, x, 1.15, z - .6, [[0, 0], [.17, 0, .08], [.19, .15, .08], [0, .19, .98]], { sides: 4, rot: r, id, wide: 6.2 }); rock(o, x - 1, z - .1, .2, id, .9); rock(o, x + 1, z - .3, .26, id) },
-  (o, x, z, id) => { [[-.5, -.5, 1.05, .97], [.2, -.8, 1.4, .1], [.8, -.35, .85, .97]].forEach(([a, b, s, t]) => { lathe(o, x + a, 0, z + b, [[.06 * s, 0], [.045 * s, .5 * s, .1]], { sides: 5, id }); lathe(o, x + a, .3 * s, z + b, [[0, 0], [.32 * s, .16 * s, t], [.4 * s, .44 * s, t], [.26 * s, .74 * s, t], [0, .84 * s, t]], { sides: 8, rough: .14, id }) }) },
-  (o, x, z, id) => { [[.44, .2], [.34, .18], [.26, .16], [.17, .15], [.1, .11]].reduce((y, [r, h], k) => (lathe(o, x + (k % 2 ? .05 : -.04), y, z - .6, [[0, 0], [r, h * .3, k % 2 ? .97 : .1], [r * .95, h * .75, k % 2 ? .97 : .1], [0, h, k % 2 ? .97 : .1]], { sides: 11, wide: 1.2, rough: .06, id }), y + h), 0); pine(o, x + .9, z - .35, .8, id); rock(o, x - .9, z - .3, .24, id) },
-]
+const MARKS = { // the landmarks by name: <a gem="lighthouse">. Each stands behind the landing place
+  forest: (o, x, z, id) => { [[-.62, -.55, 1.15], [.08, -.92, 1.5], [.78, -.5, 1], [-1.12, -.02, .62]].forEach(([a, b, s]) => pine(o, x + a, z + b, s, id)) },
+  mountain: (o, x, z, id) => { lathe(o, x, -.02, z - .5, [[.98, 0], [.72, .5, .12], [.44, 1.05, .14], [.3, 1.3, 1], [0, 1.8, 1]], { sides: 8, rough: .3, id }); pine(o, x + .95, z + .25, .7, id) },
+  lighthouse: (o, x, z, id) => { const w = [.3, .24, .2]; lathe(o, x - .3, 0, z - .6, [[.36, 0], [.34, .06, .2], ...[0, 1, 2, 3, 4].map(k => [.3 - k * .024, .06 + (k + 1) * .3, k % 2 ? .06 : 1]), [.3, 1.56, .1], [.3, 1.62, .1], [.14, 1.62, .1], [.14, 1.88, 1], [.25, 1.88, .1], [0, 2.18, .08]], { sides: 12, id }); rock(o, x + .7, z - .45, .3, id); rock(o, x + .95, z - .1, .18, id) },
+  house: (o, x, z, id) => { const r = Math.PI / 4; lathe(o, x - .1, 0, z - .6, [[.62, 0], [.62, .5, .96], [.8, .5, .1], [0, 1.12, .07]], { sides: 4, rot: r, id, wide: 1.15 }); lathe(o, x + .32, .5, z - .66, [[.1, 0], [.1, .55, .9], [0, .55, .2]], { sides: 4, rot: r, id }); lathe(o, x - .1, 0, z - .16, [[.13, 0], [.13, .32, .06], [0, .32, .06]], { sides: 4, rot: r, id, deep: .3 }); pine(o, x - 1, z - .2, .85, id); lathe(o, x + .9, 0, z - .1, [[.22, 0], [.26, .16, .95], [0, .34, 1]], { sides: 7, rough: .2, id }) },
+  crystals: (o, x, z, id) => { [[-.1, -.62, 1.5, .24], [.32, -.42, 1, .2], [-.52, -.4, .85, .2], [.1, -.98, .95, .2], [.7, -.62, .5, .15], [-.88, -.6, .45, .14]].forEach(([a, b, h, r]) => lathe(o, x + a, -.02, z + b, [[r * .7, 0], [r, h * .68, [2, 3.3]], [0, h, [3.3, 2]]], { sides: 6, rot: a * 5, id })) },
+  gate: (o, x, z, id) => { const r = Math.PI / 4; [-.55, .55].forEach(a => lathe(o, x + a, 0, z - .6, [[.17, 0], [.14, 1.15, .1], [0, 1.15, .1]], { sides: 4, rot: r, id })); lathe(o, x, .82, z - .6, [[0, 0], [.1, 0, .12], [.1, .12, .12], [0, .12, .12]], { sides: 4, rot: r, id, wide: 7 }); lathe(o, x, 1.15, z - .6, [[0, 0], [.17, 0, .08], [.19, .15, .08], [0, .19, .98]], { sides: 4, rot: r, id, wide: 6.2 }); rock(o, x - 1, z - .1, .2, id, .9); rock(o, x + 1, z - .3, .26, id) },
+  grove: (o, x, z, id) => { [[-.5, -.5, 1.05, .97], [.2, -.8, 1.4, .1], [.8, -.35, .85, .97]].forEach(([a, b, s, t]) => { lathe(o, x + a, 0, z + b, [[.06 * s, 0], [.045 * s, .5 * s, .1]], { sides: 5, id }); lathe(o, x + a, .3 * s, z + b, [[0, 0], [.32 * s, .16 * s, t], [.4 * s, .44 * s, t], [.26 * s, .74 * s, t], [0, .84 * s, t]], { sides: 8, rough: .14, id }) }) },
+  cairn: (o, x, z, id) => { [[.44, .2], [.34, .18], [.26, .16], [.17, .15], [.1, .11]].reduce((y, [r, h], k) => (lathe(o, x + (k % 2 ? .05 : -.04), y, z - .6, [[0, 0], [r, h * .3, k % 2 ? .97 : .1], [r * .95, h * .75, k % 2 ? .97 : .1], [0, h, k % 2 ? .97 : .1]], { sides: 11, wide: 1.2, rough: .06, id }), y + h), 0); pine(o, x + .9, z - .35, .8, id); rock(o, x - .9, z - .3, .24, id) },
+}
 const LAND = .62 // the landing place lies in front of the landmark
 
 /* leaving and arriving: the page closes to the shape of the stone, and opens again */
@@ -164,11 +164,14 @@ function world(el) {
       const r = Math.floor(i / cols), k = r % 2 ? cols - 1 - i % cols : i % cols, last = Math.min(cols, n - r * cols), slip = r && last < cols ? (r % 2 ? -1 : 1) * (cols - last) * .5 : 0
       return [(k - (cols - 1) / 2 + (r === 0 && n < cols ? (cols - n) / 2 : 0) + slip * 0) * 4.3 + (rows > 1 ? (r % 2 ? .5 : -.5) : 0), (chance() - .5) * .5, (rows > 1 ? r * 5.5 : 0) + (k % 2 ? -.75 : .75)]
     })
+    // a link names its landmark; the others get those nobody asked for, so nothing repeats before it has to
+    const all = Object.keys(MARKS), own = spots.map(a => all.find(m => m === a.getAttribute('gem'))), free = all.filter(m => !own.includes(m)), rest = free.length ? free : all; let taken = 0
+    const marks = own.map(m => m || rest[taken++ % rest.length])
     const out = []
     isles.forEach(([x, y, z], i) => {
       const R = 1.5 + chance() * .14, id = i, from = out.length
       lathe(out, x, 0, z, [[0, .02], [R * .55, .02, .98], [R * .9, 0, .98], [R, -.1, .9], [R * .95, -.34, .12], [R * .74, -.95, .1], [R * .42, -1.75, .1], [0, -2.7, .1]], { sides: 15, rough: .13, rot: chance() * 6, id })
-      MARKS[i % MARKS.length](out, x, z, id)
+      MARKS[marks[i]](out, x, z, id)
       lathe(out, x, .0, z + LAND, [[.44, 0], [.44, .1, .06], [.36, .1, .06], [.33, .1, 1], [0, .1, 1]], { sides: 24, id })
       for (let k = from; k < out.length; k += 8) out[k + 1] += y
     })
@@ -268,6 +271,7 @@ function world(el) {
     if (best && best[0] > .35) { spots[best[1]].focus({ preventScroll: true }); walk(best[1]) }
   })
   el.setAttribute('data-ready', ''); new ResizeObserver(() => { measure(); if (land) { paint(0, isDark()); label(); wake() } }).observe(el)
+  new MutationObserver(list => { if (land && list.some(m => spots.includes(m.target))) { build(); label(); paint(0, isDark()); wake() } }).observe(el, { subtree: true, attributes: true, attributeFilter: ['gem'] })
   doc.addEventListener('gem:lang', () => setTimeout(() => { measure(); wake() }))
 }
 

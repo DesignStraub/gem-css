@@ -1,5 +1,8 @@
 // The one source for the checker in gem.js, docs/docs.html and llms.txt.
 // [name, allowed elements (selector, '' = any), English, German, example]
+// what can stand on an island of gem="world"; drawn in MARKS in world.js
+export const islands = ['forest', 'mountain', 'lighthouse', 'house', 'crystals', 'gate', 'grove', 'cairn']
+
 export const groups = [
   { id: 'buttons', en: 'Buttons', de: 'Buttons', items: [
     ['', '', 'A plain button is already finished: on hover or tap the opposite tone flows in behind the text. Add <code>icon</code> for a moving icon.', 'Ein normaler Button ist schon fertig: Bei Berührung fließt der Gegenton im Hintergrund herein. <code>icon</code> ergänzt ein bewegtes Icon.', `<button>Save</button>
@@ -97,6 +100,17 @@ export const groups = [
     <a href="#icons" icon="star">Icons</a>
   </nav>
 </header>`],
+    ['', '', 'Choose what stands on an island with <code>gem</code> on its link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. It is optional: links without it get the landmarks that are still free, in this order.', 'Was auf einer Insel steht, wählst du mit <code>gem</code> am Link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. Das ist freiwillig: Links ohne Angabe bekommen der Reihe nach die Motive, die noch frei sind.', `
+<nav gem="world" aria-label="Islands">
+  <a gem="forest" href="#gem-world">Forest</a>
+  <a gem="mountain" href="#gem-world">Mountain</a>
+  <a gem="lighthouse" href="#gem-world">Lighthouse</a>
+  <a gem="house" href="#gem-world">House</a>
+  <a gem="crystals" href="#gem-world">Crystals</a>
+  <a gem="gate" href="#gem-world">Gate</a>
+  <a gem="grove" href="#gem-world">Grove</a>
+  <a gem="cairn" href="#gem-world">Cairn</a>
+</nav>`],
     ['bar', '', 'The top bar. On phones the links fold into a menu.', 'Die obere Leiste. Am Handy klappen die Links in ein Menü.', `<header gem="bar">
   <a href="#navigation" icon="gem">Name</a>
   <nav><a href="#navigation" aria-current="page">Work</a><a href="#navigation">About</a></nav>
@@ -268,7 +282,7 @@ export const groups = [
 </dialog>`],
     ['', '', 'Tooltip with <code>tip</code>, short message with <code>GEM.toast()</code>.', 'Tooltip mit <code>tip</code>, kurze Meldung mit <code>GEM.toast()</code>.', `<button gem="ghost" tip="I am a tooltip">Point at me</button>
 <button onclick="GEM.toast('Saved', { icon: 'check' })">Show toast</button>`],
-    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.5 is here. <a href="#content">See what is new</a></p></div>`],
+    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.6 is here. <a href="#content">See what is new</a></p></div>`],
     ['loader', '', 'Waiting. For content that is still loading, put <code>aria-busy="true"</code> on it.', 'Warten. Inhalt, der noch lädt, bekommt <code>aria-busy="true"</code>.', `<span gem="loader">Loading</span>
 <p aria-busy="true">This text is still loading.</p>`],
   ] },
