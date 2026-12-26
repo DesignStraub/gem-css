@@ -1,9 +1,83 @@
 // The one source for the checker in gem.js, docs/docs.html and llms.txt.
-// [name, allowed elements (selector, '' = any), English, German, example]
 // what can stand on an island of gem="world"; drawn in MARKS in world.js
 export const islands = ['forest', 'mountain', 'lighthouse', 'house', 'crystals', 'gate', 'grove', 'cairn']
 
-export const groups = [
+// second words that only make sense inside another element
+export const inner = { me: '[gem=chat] > *' }
+
+// a plain name for everything: what people would call it. 'forms:0' is the first unnamed entry of a group
+export const titles = {
+  'buttons:0': ['Button', 'Button'], flow: ['Main button', 'Hauptbutton'], ghost: ['Second button', 'Zweiter Button'], quiet: ['Quiet button', 'Leiser Button'], 'buttons:1': ['Counter', 'Zähler'], group: ['Button group', 'Buttongruppe'], button: ['Link as button', 'Link als Button'], theme: ['Light and dark switch', 'Umschalter hell und dunkel'],
+  'forms:0': ['Form', 'Formular'], switch: ['Switch', 'Schalter'], field: ['Field with icon', 'Feld mit Icon'], 'forms:1': ['Password', 'Passwort'], number: ['Amount', 'Menge'], rating: ['Stars', 'Sterne'], tags: ['Tags', 'Schlagwörter'], code: ['One-time code', 'Einmalcode'], drop: ['File upload', 'Datei-Upload'], calendar: ['Calendar', 'Kalender'], wizard: ['Form in steps', 'Formular in Schritten'], choice: ['Choice', 'Auswahl'], 'forms:2': ['Range, progress, file', 'Regler, Fortschritt, Datei'],
+  grid: ['Columns', 'Spalten'], row: ['Row', 'Reihe'], stack: ['Stack', 'Stapel'], split: ['Two halves', 'Zwei Hälften'], cover: ['Opening, headline only', 'Auftakt nur mit Überschrift'], hero: ['Opening with text', 'Auftakt mit Text'],
+  world: ['Map', 'Karte'], 'navigation:0': ['Map: choose the islands', 'Karte: Inseln wählen'], bar: ['Top bar', 'Kopfleiste'], tabs: ['Tabs', 'Tabs'], menu: ['Dropdown menu', 'Aufklappmenü'], 'navigation:1': ['Language menu', 'Sprachmenü'], dock: ['Bottom bar', 'Fußleiste'], side: ['Table of contents', 'Inhaltsverzeichnis'], palette: ['Search', 'Suche'], path: ['Breadcrumbs', 'Brotkrumen'], pages: ['Page numbers', 'Seitenzahlen'], top: ['Back to top', 'Nach oben'],
+  card: ['Card', 'Karte mit Text'], badge: ['Label, filled', 'Marke, gefüllt'], chip: ['Label, outlined', 'Marke mit Umriss'], note: ['Note', 'Hinweis'], stat: ['Key figure', 'Kennzahl'], steps: ['Steps', 'Schritte'], avatar: ['Person', 'Person'], avatars: ['Several people', 'Mehrere Personen'], list: ['List', 'Liste'], stone: ['3D stone', '3D-Edelstein'], pile: ['Stacking cards', 'Stapelnde Karten'], marquee: ['Moving band', 'Laufband'], plans: ['Prices', 'Preise'], tree: ['Folders', 'Ordner'], countdown: ['Countdown', 'Countdown'], media: ['Video or picture', 'Video oder Bild'], timeline: ['Timeline', 'Zeitleiste'], chat: ['Chat', 'Chat'], compare: ['Before and after', 'Vorher und nachher'], gallery: ['Gallery', 'Galerie'], ring: ['Progress ring', 'Fortschrittsring'], bars: ['Bar chart', 'Balkendiagramm'], sort: ['Sortable table', 'Sortierbare Tabelle'], empty: ['Nothing here yet', 'Noch nichts da'], carousel: ['Carousel', 'Karussell'], 'content:0': ['Accordion, table, quote', 'Akkordeon, Tabelle, Zitat'],
+  'layers:0': ['Dialog', 'Dialog'], drawer: ['Side panel', 'Seitenpanel'], 'layers:1': ['Tooltip and message', 'Tooltip und Meldung'], banner: ['Announcement', 'Ankündigung'], loader: ['Loading', 'Laden'],
+}
+
+// complete sections, made only of the pieces below. [id, English, German, what for, wofür, html]
+export const sections = [
+  ['opening', 'Opening', 'Auftakt', 'One sentence, one explanation, two ways on.', 'Ein Satz, eine Erklärung, zwei Wege weiter.', `<section gem="hero">
+  <h2>Bread from the wood oven</h2>
+  <p>Baked every morning, delivered by bike before eight.</p>
+  <div gem="row"><a gem="flow" href="/order">Order now</a><a gem="ghost" href="/bakery" icon="arrow-right">The bakery</a></div>
+</section>`],
+  ['offer', 'What you offer', 'Dein Angebot', 'Three cards that arrive one after another.', 'Drei Karten, die nacheinander ankommen.', `<section>
+  <h2>What we bake</h2>
+  <div gem="grid" motion="cascade">
+    <a gem="card" href="/bread" icon="leaf"><h3>Bread</h3><p>Rye, spelt and wheat.</p></a>
+    <a gem="card" href="/cake" icon="heart"><h3>Cake</h3><p>On Fridays and Saturdays.</p></a>
+    <a gem="card" href="/courses" icon="user"><h3>Courses</h3><p>Bake with us, six people at most.</p></a>
+  </div>
+</section>`],
+  ['about', 'Picture and text', 'Bild und Text', 'A story on one side, a picture on the other.', 'Eine Geschichte auf der einen, ein Bild auf der anderen Seite.', `<section>
+  <div gem="split">
+    <div><h2>Three generations</h2><p>The oven is from 1931. The recipes are older.</p><a href="/story" icon="arrow-right">Read the story</a></div>
+    <figure gem="media" style="--ratio:4/3"><img src="view-day.svg" alt="The hills behind the bakery"></figure>
+  </div>
+</section>`],
+  ['numbers', 'Numbers', 'Zahlen', 'What can be counted, on a dark ground.', 'Was sich zählen lässt, auf dunklem Grund.', `<section tone="yin">
+  <div gem="grid" style="--min:140px">
+    <div gem="stat"><b motion="count">240</b> loaves a day</div>
+    <div gem="stat"><b motion="count">12</b> kinds of bread</div>
+    <div gem="stat"><b motion="count">95</b> years</div>
+  </div>
+</section>`],
+  ['process', 'How it works', 'So läuft es ab', 'Steps, and the button right after them.', 'Schritte, und direkt danach der Button.', `<section>
+  <h2>How it works</h2>
+  <ol gem="steps">
+    <li><h3>Choose</h3><p>Before six in the evening.</p></li>
+    <li><h3>We bake</h3><p>While you sleep.</p></li>
+    <li><h3>It arrives</h3><p>Warm, before eight.</p></li>
+  </ol>
+  <a gem="button" href="/order">Order now</a>
+</section>`],
+  ['prices', 'Prices', 'Preise', 'Two offers, one of them recommended.', 'Zwei Angebote, eins davon empfohlen.', `<section>
+  <h2>Bread every week</h2>
+  <div gem="plans">
+    <div><h3>Small</h3><b>€ 9 <small>a week</small></b><ul><li>One loaf</li><li>Pause any time</li></ul><button gem="ghost">Take small</button></div>
+    <div aria-current="true"><h3>Family <span gem="badge">Popular</span></h3><b>€ 19 <small>a week</small></b><ul><li>Two loaves and a cake</li><li>Pause any time</li></ul><button>Take family</button></div>
+  </div>
+</section>`],
+  ['questions', 'Questions', 'Fragen', 'Answers that open on demand, one at a time.', 'Antworten, die sich bei Bedarf öffnen, immer nur eine.', `<section>
+  <h2>Questions</h2>
+  <details name="bakery" open><summary>When do you deliver?</summary><p>Between six and eight, except on Sundays.</p></details>
+  <details name="bakery"><summary>Can I pause?</summary><p>Yes, until noon of the day before.</p></details>
+  <details name="bakery"><summary>Is there gluten-free bread?</summary><p>Not yet. Our oven is never free of flour.</p></details>
+</section>`],
+  ['contact', 'Contact', 'Kontakt', 'The ways to reach you, and a short form.', 'Die Wege zu dir und ein kurzes Formular.', `<section>
+  <div gem="split">
+    <div><h2>Write to us</h2><ul gem="list"><li icon="pin">12 Mill Lane</li><li icon="clock">Open from 6 to 13</li></ul></div>
+    <form>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Message <textarea name="message" required></textarea></label>
+      <button icon="mail">Send</button>
+    </form>
+  </div>
+</section>`],
+]
+
+export const groups = [ // [name, allowed elements (selector, '' = any), English, German, example]
   { id: 'buttons', en: 'Buttons', de: 'Buttons', items: [
     ['', '', 'A plain button is already finished: on hover or tap the opposite tone flows in behind the text. Add <code>icon</code> for a moving icon.', 'Ein normaler Button ist schon fertig: Bei Berührung fließt der Gegenton im Hintergrund herein. <code>icon</code> ergänzt ein bewegtes Icon.', `<button>Save</button>
 <button icon="heart">Like</button>
@@ -69,7 +143,7 @@ export const groups = [
   <div gem="card">Two</div>
   <div gem="card">Three</div>
 </div>`],
-    ['row', '', 'Things in a line.', 'Dinge in einer Reihe.', `<div gem="row">
+    ['row', '', 'Things in a line, for example two buttons. They wrap when there is no room.', 'Dinge in einer Reihe, zum Beispiel zwei Buttons. Sie brechen um, wenn der Platz fehlt.', `<div gem="row">
   <button>Yes</button>
   <button gem="ghost">No</button>
 </div>`],
@@ -81,35 +155,33 @@ export const groups = [
   <div><h3>Left</h3><p>Text on one side.</p></div>
   <div gem="card">Picture on the other.</div>
 </div>`],
-    ['cover', '', 'The large opening with the sign. The headline is always the opposite of what lies behind it. Keep it to two to five words.', 'Der große Auftakt mit dem Zeichen. Die Überschrift ist immer das Gegenteil von dem, was hinter ihr liegt. Zwei bis fünf Wörter genügen.', `<div gem="cover" style="--tall:460px"><h2>Two tones, one rhythm.</h2></div>`],
-    ['hero', '', 'The centred opening of a page.', 'Der zentrierte Anfang einer Seite.', `<div gem="hero" style="min-height:300px">
+    ['cover', '', 'The start of a page when the headline alone should speak. The sign turns behind it. Keep it to two to five words.', 'Der Anfang einer Seite, wenn nur die Überschrift sprechen soll. Dahinter steht das Zeichen. Zwei bis fünf Wörter genügen.', `<div gem="cover" style="--tall:460px"><h2>Two tones, one rhythm.</h2></div>`],
+    ['hero', '', 'The start of a page: one sentence, one explanation, one button. Everything is centred.', 'Der Anfang einer Seite: ein Satz, eine Erklärung, ein Button. Alles steht in der Mitte.', `<div gem="hero" style="min-height:300px">
   <h2>One clear sentence</h2>
   <p>And one that explains it.</p>
   <button gem="flow">Begin</button>
 </div>`],
   ] },
   { id: 'navigation', en: 'Navigation', de: 'Navigation', items: [
-    ['world', '', 'A small world as navigation, and a complete head for a page. Every link in the <code>nav</code> becomes an island, the stone hops across, then the page closes and opens like a gate. Click an island or use the arrow keys. A heading and a paragraph on top are optional. Three to ten links; <code>aria-current</code> sets where the walk begins, <code>--tall</code> the height.', 'Eine kleine Welt als Navigation und ein fertiger Seitenkopf. Jeder Link im <code>nav</code> wird eine Insel, der Stein hüpft hinüber, dann schließt und öffnet sich die Seite wie ein Tor. Klick eine Insel an oder nimm die Pfeiltasten. Überschrift und Absatz darüber sind freiwillig. Drei bis zehn Links; <code>aria-current</code> setzt den Startpunkt, <code>--tall</code> die Höhe.', `<header gem="world" style="--tall:640px">
+    ['world', '', 'Links as islands. Every link in the <code>nav</code> is one, and a stone walks to the one you choose before the link opens. With a heading it is a complete page head. Use it for three to eight main areas. <code>--tall</code> sets the height. To stay on the page instead, call <code>preventDefault()</code> on the event <code>arrive</code>.', 'Links als Inseln. Jeder Link im <code>nav</code> ist eine, und ein Stein läuft zur gewählten, bevor der Link öffnet. Mit Überschrift ist es ein fertiger Seitenkopf. Gut für drei bis acht Hauptbereiche. <code>--tall</code> setzt die Höhe. Soll die Seite bleiben, rufst du beim Ereignis <code>arrive</code> <code>preventDefault()</code> auf.', `<header gem="world" style="--tall:460px">
   <h2>Where to?</h2>
-  <p>Pick an island.</p>
-  <nav aria-label="World">
-    <a href="#buttons" icon="play">Buttons</a>
-    <a href="#forms" icon="edit">Forms</a>
-    <a href="#content" icon="book">Content</a>
-    <a href="#motion" icon="wind">Motion</a>
-    <a href="#icons" icon="star">Icons</a>
+  <nav aria-label="Main">
+    <a href="/work" icon="grid">Work</a>
+    <a href="/about" icon="user">About</a>
+    <a href="/shop" icon="cart">Shop</a>
+    <a href="/contact" icon="mail">Contact</a>
   </nav>
 </header>`],
-    ['', '', 'Choose what stands on an island with <code>gem</code> on its link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. It is optional: links without it get the landmarks that are still free, in this order.', 'Was auf einer Insel steht, wählst du mit <code>gem</code> am Link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. Das ist freiwillig: Links ohne Angabe bekommen der Reihe nach die Motive, die noch frei sind.', `
+    ['', '', 'What stands on an island is up to <code>gem</code> on its link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. It is optional: links without it get the landmarks that are still free, in this order.', 'Was auf einer Insel steht, wählst du mit <code>gem</code> am Link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. Das ist freiwillig: Links ohne Angabe bekommen der Reihe nach die Motive, die noch frei sind.', `
 <nav gem="world" aria-label="Islands">
-  <a gem="forest" href="#gem-world">Forest</a>
-  <a gem="mountain" href="#gem-world">Mountain</a>
-  <a gem="lighthouse" href="#gem-world">Lighthouse</a>
-  <a gem="house" href="#gem-world">House</a>
-  <a gem="crystals" href="#gem-world">Crystals</a>
-  <a gem="gate" href="#gem-world">Gate</a>
-  <a gem="grove" href="#gem-world">Grove</a>
-  <a gem="cairn" href="#gem-world">Cairn</a>
+  <a gem="forest" href="/">Forest</a>
+  <a gem="mountain" href="/">Mountain</a>
+  <a gem="lighthouse" href="/">Lighthouse</a>
+  <a gem="house" href="/">House</a>
+  <a gem="crystals" href="/">Crystals</a>
+  <a gem="gate" href="/">Gate</a>
+  <a gem="grove" href="/">Grove</a>
+  <a gem="cairn" href="/">Cairn</a>
 </nav>`],
     ['bar', '', 'The top bar. On phones the links fold into a menu.', 'Die obere Leiste. Am Handy klappen die Links in ein Menü.', `<header gem="bar">
   <a href="#navigation" icon="gem">Name</a>
@@ -150,7 +222,7 @@ export const groups = [
   <a href="#motion" icon="wind">Motion</a>
   <button icon="moon" onclick="GEM.theme('yin')">Dark mode</button>
 </dialog>`],
-    ['path', 'nav', 'Where am I? Breadcrumbs.', 'Wo bin ich? Brotkrumen.', `<nav gem="path" aria-label="Breadcrumb"><ol>
+    ['path', 'nav', 'Shows where a page lies and leads back up.', 'Zeigt, wo eine Seite liegt, und führt zurück nach oben.', `<nav gem="path" aria-label="Breadcrumb"><ol>
   <li><a href="#navigation">Home</a></li>
   <li><a href="#navigation">Projects</a></li>
   <li aria-current="page">GEM</li>
@@ -160,10 +232,10 @@ export const groups = [
   <a href="#navigation" aria-current="page">2</a>
   <a href="#navigation">3</a>
 </nav>`],
-    ['enso', 'button', 'A circle that closes while you read. A click leads back up. It sits in the bottom right corner of this page.', 'Ein Kreis, der sich beim Lesen schließt. Ein Klick führt nach oben. Er sitzt auf dieser Seite unten rechts.', `<button gem="enso"></button>`],
+    ['top', 'button', 'Back to the top. The circle around the arrow closes while you read. It sits in the bottom right corner of this page.', 'Zurück nach oben. Der Kreis um den Pfeil schließt sich beim Lesen. Er sitzt auf dieser Seite unten rechts.', `<button gem="top"></button>`],
   ] },
   { id: 'content', en: 'Content', de: 'Inhalt', items: [
-    ['card', '', 'A surface. On a link the whole card is clickable.', 'Eine Fläche. Als Link ist die ganze Karte klickbar.', `<div gem="grid">
+    ['card', '', 'One thing with a title and a text. Put it on a link and the whole card is clickable.', 'Eine Sache mit Titel und Text. Auf einem Link ist die ganze Karte klickbar.', `<div gem="grid">
   <a gem="card" href="#content" icon="leaf"><h3>Grow</h3><p>The whole card is a link.</p></a>
   <div gem="card" icon="mountain"><h3>Rest</h3><p>This one just sits there.</p></div>
 </div>`],
@@ -171,12 +243,12 @@ export const groups = [
 <span gem="badge" icon="star">Top</span>`],
     ['chip', '', 'A small outlined label.', 'Eine kleine Marke mit Umriss.', `<span gem="chip">New</span>
 <span gem="chip" icon="check">Tested</span>`],
-    ['note', '', 'Something worth noticing.', 'Etwas, das auffallen soll.', `<div gem="note" icon="info"><b>Good to know</b><p>Notes keep their icon on the left.</p></div>`],
+    ['note', '', 'A hint inside a text that readers should not miss.', 'Ein Hinweis im Text, den man nicht übersehen soll.', `<div gem="note" icon="info"><b>Good to know</b><p>Notes keep their icon on the left.</p></div>`],
     ['stat', '', 'One number, large.', 'Eine große Zahl.', `<div gem="grid" style="--min:120px">
   <div gem="stat"><b>7</b> attributes</div>
   <div gem="stat"><b>1</b> file</div>
 </div>`],
-    ['steps', 'ol', 'A path in order, alternating between the two tones.', 'Ein Weg der Reihe nach, im Wechsel der zwei Töne.', `<ol gem="steps">
+    ['steps', 'ol', 'How something works, one step after another.', 'Wie etwas abläuft, Schritt für Schritt.', `<ol gem="steps">
   <li><h4>Load</h4><p>One script tag.</p></li>
   <li><h4>Write</h4><p>Plain HTML.</p></li>
   <li><h4>Check</h4><p>GEM.check() tells you what is off.</p></li>
@@ -189,17 +261,11 @@ export const groups = [
   <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
   <li icon="mail">Messages <span gem="badge">5</span></li>
 </ul>`],
-    ['stone', '', 'A cut stone in real 3D. Drag to spin it, tap to break it, and it pulls itself together again. It also turns with the scroll. <code>--size</code> sets its width.', 'Ein geschliffener Stein in echtem 3D. Ziehen dreht ihn, Antippen lässt ihn zerspringen, dann fügt er sich wieder zusammen. Auch beim Scrollen dreht er sich. <code>--size</code> setzt die Breite.', `<div gem="stone" aria-label="A cut stone"></div>`],
-    ['pile', '', 'Cards that stack up on each other while you scroll.', 'Karten, die sich beim Scrollen übereinanderlegen.', `<div gem="pile">
+    ['stone', '', 'A decoration in real 3D, for next to a text. Drag to spin it, tap to break it, and it pulls itself together again. <code>--size</code> sets its width.', 'Ein Schmuckstück in echtem 3D, für neben einen Text. Ziehen dreht es, Antippen lässt es zerspringen, dann fügt es sich wieder zusammen. <code>--size</code> setzt die Breite.', `<div gem="stone" aria-label="A cut stone"></div>`],
+    ['pile', '', 'Cards that lie down on each other while you scroll, for three to five points of one story.', 'Karten, die sich beim Scrollen übereinanderlegen, für drei bis fünf Punkte einer Geschichte.', `<div gem="pile">
   <div gem="card"><h3>First</h3><p>Keep scrolling.</p></div>
   <div gem="card" tone="yin"><h3>Second</h3><p>It slides over the first.</p></div>
   <div gem="card"><h3>Third</h3><p>And this one on top.</p></div>
-</div>`],
-    ['journey', '', 'Scrolling down moves sideways, from card to card. <code>--tall</code> sets the height.', 'Nach unten scrollen bewegt zur Seite, von Karte zu Karte. <code>--tall</code> setzt die Höhe.', `<div gem="journey" style="--tall:320px">
-  <div gem="card" icon="sun"><h3>Morning</h3><p>Tea and light.</p></div>
-  <div gem="card" icon="mountain"><h3>Noon</h3><p>Up the hill.</p></div>
-  <div gem="card" icon="leaf"><h3>Afternoon</h3><p>Shade and rest.</p></div>
-  <div gem="card" icon="moon"><h3>Night</h3><p>Everything is quiet.</p></div>
 </div>`],
     ['marquee', '', 'A band that passes by. It pauses when you point at it and rests after three rounds.', 'Ein Band, das vorbeizieht. Es hält an, wenn man darauf zeigt, und ruht nach drei Runden.', `<div gem="marquee"><span>Plain HTML</span><span>One script</span><span>Two tones</span><span>One rhythm</span></div>`],
     ['plans', '', 'Prices side by side. <code>aria-current="true"</code> lifts one out.', 'Preise nebeneinander. <code>aria-current="true"</code> hebt einen hervor.', `<div gem="plans">
@@ -225,7 +291,6 @@ export const groups = [
   <p gem="me">Yes. I will bring the lemon cake.</p>
   <p>Perfect.</p>
 </div>`],
-    ['me', '', 'Your own message inside <code>chat</code>.', 'Die eigene Nachricht in <code>chat</code>.', `<div gem="chat"><p gem="me">See you there.</p></div>`],
     ['compare', '', 'Before and after. Two pictures or two blocks, and a line to drag.', 'Vorher und nachher. Zwei Bilder oder zwei Blöcke und eine Linie zum Ziehen.', `<div gem="compare">
   <img src="view-day.svg" alt="Mountains by day">
   <img src="view-night.svg" alt="The same mountains at night">
@@ -254,7 +319,7 @@ export const groups = [
   <p>Add the first one to get started.</p>
   <button icon="plus">Add file</button>
 </div>`],
-    ['carousel', '', 'Slides that snap. The arrows are added for you.', 'Karten, die einrasten. Die Pfeile kommen von selbst.', `<div gem="carousel" style="--min:220px">
+    ['carousel', '', 'More cards than fit side by side. Swipe or use the arrows, which are added for you.', 'Mehr Karten, als nebeneinander passen. Wischen oder die Pfeile nehmen, die von selbst kommen.', `<div gem="carousel" style="--min:220px">
   <div gem="card">Spring</div>
   <div gem="card">Summer</div>
   <div gem="card">Autumn</div>
@@ -282,7 +347,7 @@ export const groups = [
 </dialog>`],
     ['', '', 'Tooltip with <code>tip</code>, short message with <code>GEM.toast()</code>.', 'Tooltip mit <code>tip</code>, kurze Meldung mit <code>GEM.toast()</code>.', `<button gem="ghost" tip="I am a tooltip">Point at me</button>
 <button onclick="GEM.toast('Saved', { icon: 'check' })">Show toast</button>`],
-    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.6 is here. <a href="#content">See what is new</a></p></div>`],
+    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.7 is here. <a href="#content">See what is new</a></p></div>`],
     ['loader', '', 'Waiting. For content that is still loading, put <code>aria-busy="true"</code> on it.', 'Warten. Inhalt, der noch lädt, bekommt <code>aria-busy="true"</code>.', `<span gem="loader">Loading</span>
 <p aria-busy="true">This text is still loading.</p>`],
   ] },

@@ -22,21 +22,19 @@
   <section class="under" style="border:0">
     <p data-de="GEM ist ein Web-Framework in Schwarz und Weiß. Ein Skript, normales HTML, und Icons, die auf Berührung reagieren.">GEM is a web framework in black and white. One script, plain HTML, and icons that respond when you touch them.</p>
     <div gem="row" style="justify-content:center"><a gem="flow" href="docs.html" data-de="Zur Doku">Read the docs</a><a gem="ghost" href="#ai" icon="robot"><span data-de="Für deine KI">For your AI</span></a></div>
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.6.0/dist/gem.js"&gt;&lt;/script&gt;</code></pre>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.7.0/dist/gem.js"&gt;&lt;/script&gt;</code></pre>
   </section>
 
-  <section gem="world">
-    <h2 data-de="Lauf einmal durch">Take a walk through it</h2>
-    <p data-de="Klick eine Insel an oder nimm die Pfeiltasten. Das ist ein normales <code>nav</code> mit Links.">Click an island or use the arrow keys. This is a plain <code>nav</code> with links.</p>
-    <nav aria-label="World">
-      <a href="docs.html#buttons" icon="play">Buttons</a>
-      <a href="docs.html#forms" icon="edit"><span data-de="Formulare">Forms</span></a>
-      <a gem="house" href="docs.html#layout" icon="layers">Layout</a>
-      <a gem="lighthouse" href="docs.html#navigation" icon="map">Navigation</a>
-      <a href="docs.html#content" icon="book"><span data-de="Inhalt">Content</span></a>
-      <a href="docs.html#layers" icon="chat"><span data-de="Ebenen">Layers</span></a>
-      <a href="docs.html#motion" icon="wind"><span data-de="Bewegung">Motion</span></a>
-      <a href="docs.html#icons" icon="star">Icons</a>
+  <section gem="world" id="map">
+    <h2 data-de="Was drinsteckt">What is inside</h2>
+    <p id="map-text" aria-live="polite" data-de="Wähl eine Insel. Du bleibst hier und liest, was es dort gibt.">Choose an island. You stay here and read what it holds.</p>
+    <nav aria-label="What is inside">
+      <a gem="forest" href="docs.html#buttons" icon="play" data-about="Main, second and quiet buttons, with icons that move and counters." data-about-de="Haupt-, Zweit- und leise Buttons, mit bewegten Icons und Zählern."><span data-de="Buttons">Buttons</span></a>
+      <a gem="mountain" href="docs.html#forms" icon="edit" data-about="Fields, switches, stars, a calendar and forms in steps." data-about-de="Felder, Schalter, Sterne, ein Kalender und Formulare in Schritten."><span data-de="Formulare">Forms</span></a>
+      <a gem="house" href="docs.html#sections" icon="layers" data-about="Opening, prices, questions, contact: complete parts of a page to copy." data-about-de="Auftakt, Preise, Fragen, Kontakt: fertige Teile einer Seite zum Kopieren."><span data-de="Abschnitte">Sections</span></a>
+      <a gem="lighthouse" href="docs.html#navigation" icon="map" data-about="Top bar, tabs, menus, search, and this map." data-about-de="Kopfleiste, Tabs, Menüs, Suche und diese Karte."><span data-de="Navigation">Navigation</span></a>
+      <a gem="crystals" href="docs.html#content" icon="book" data-about="Cards, lists, galleries, charts and timelines." data-about-de="Karten, Listen, Galerien, Diagramme und Zeitleisten."><span data-de="Inhalt">Content</span></a>
+      <a gem="grove" href="docs.html#motion" icon="wind" data-about="How things arrive, and how they follow the scroll." data-about-de="Wie Dinge ankommen und wie sie dem Scrollen folgen."><span data-de="Bewegung">Motion</span></a>
     </nav>
   </section>
 
@@ -76,7 +74,7 @@
     <div gem="pile">
       <div gem="card"><h3>motion="cascade"</h3><p data-de="Karten kommen nacheinander an.">Cards arrive one after another.</p></div>
       <div gem="card" tone="yin"><h3>motion="parallax"</h3><p data-de="Bilder ziehen langsamer vorbei als die Seite.">Pictures pass by at their own speed.</p></div>
-      <div gem="card"><h3>gem="journey"</h3><p data-de="Nach unten scrollen, zur Seite reisen.">Scroll down, travel sideways.</p></div>
+      <div gem="card"><h3>gem="pile"</h3><p data-de="Karten legen sich übereinander, so wie diese drei.">Cards lie down on each other, like these three.</p></div>
     </div>
   </section>
 
@@ -117,7 +115,7 @@ When done, run GEM.check() and fix until it returns [].</code></pre>
     </div>
   </section>
 </main>
-<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS 0.6.0, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
-<button gem="enso"></button>
+<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS 0.7.0, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
+<button gem="top"></button>
 </body>
 </html>

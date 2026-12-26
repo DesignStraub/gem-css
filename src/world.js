@@ -33,7 +33,7 @@ const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const times = (a, b) => { const o = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o.push(a[r] * b[c * 4] + a[r + 4] * b[c * 4 + 1] + a[r + 8] * b[c * 4 + 2] + a[r + 12] * b[c * 4 + 3]); return o }
 const look = (eye, to) => { const z = unit(eye.map((v, i) => v - to[i])), x = unit(cross3([0, 1, 0], z)), y = cross3(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1] }
 const spin3 = (yaw, pitch = 0) => { const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(pitch), b = Math.sin(pitch); return [c, b * s, -a * s, 0, a, b, s, -b * c, a * c] }
-const SUN = unit([-.55, .95, .5]), LENS = Math.tan(.29)
+const SUN = unit([-.55, .95, .5]), LENS = Math.tan(.29), FAR = Math.tan(.05) // the world is seen from far away, so every island has the same size and stands straight
 
 function space(canvas, reach) { // reach: how far the shadow has to look
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) return null
@@ -58,13 +58,13 @@ function space(canvas, reach) { // reach: how far the shadow has to look
   return {
     mesh(data) { const m = { data }; meshes.push(m); load(m); return m },
     clear() { meshes = [] },
-    view(eye, to, far, shift = 0) {
+    view(eye, to, far, shift = 0, lens = LENS) {
       const asp = canvas.width / canvas.height || 1, near = Math.max(.5, far - reach * 2 - 6), end = far + reach * 2 + 14
-      return times([1 / LENS / asp, 0, 0, 0, 0, 1 / LENS, 0, 0, 0, shift, -(end + near) / (end - near), -1, 0, 0, -2 * end * near / (end - near), 0], look(eye, to))
+      return times([1 / lens / asp, 0, 0, 0, 0, 1 / lens, 0, 0, 0, shift, -(end + near) / (end - near), -1, 0, 0, -2 * end * near / (end - near), 0], look(eye, to))
     },
     // things: [{ mesh, at, scale, turn, burst }]
-    draw({ things, eye, to, far, time = 0, sway = 0, touch = [-9, 0, -9, 0], dark, fade, shift = 0, middle = [0, 0, 0] }) {
-      const view = this.view(eye, to, far, shift), back = reach * 2.5
+    draw({ things, eye, to, far, time = 0, sway = 0, touch = [-9, 0, -9, 0], dark, fade, shift = 0, lens = LENS, middle = [0, 0, 0] }) {
+      const view = this.view(eye, to, far, shift, lens), back = reach * 2.5
       const light = times([1 / reach, 0, 0, 0, 0, 1 / reach, 0, 0, 0, 0, -1 / back, 0, 0, 0, 0, 1], look(middle.map((v, i) => v + SUN[i] * .001), middle))
       gl.uniformMatrix4fv(u.V, false, view); gl.uniformMatrix4fv(u.L, false, light); gl.uniform1f(u.T, time); gl.uniform1f(u.A, sway); gl.uniform4fv(u.H, touch)
       gl.uniform3fv(u.E, eye); gl.uniform3fv(u.U, SUN); gl.uniform1f(u.K, dark ? 1 : 0); gl.uniform1f(u.F, fade ? 1 : 0)
@@ -158,11 +158,11 @@ function world(el) {
   const bob = id => Math.sin(time * .8 + id * 2.4) * sway()
 
   const build = () => {
-    const [w, h] = size, tall = w / h < 1.05, cols = tall ? 2 : Math.max(3, Math.min(5, Math.round(w / h * 2.1))), rows = Math.ceil(n / cols); seed = 11
+    const [w, h] = size, tall = w / h < 1.05, most = Math.max(3, Math.min(5, Math.round(w / h * 2.4))), rows = Math.ceil(n / most), cols = tall ? 2 : Math.ceil(n / rows); seed = 11
     isles = spots.map((_, i) => {
-      if (tall) return [(i % 2 ? 1 : -1) * 1.75, (chance() - .5) * .3, -i * 2.75]
-      const r = Math.floor(i / cols), k = r % 2 ? cols - 1 - i % cols : i % cols, last = Math.min(cols, n - r * cols), slip = r && last < cols ? (r % 2 ? -1 : 1) * (cols - last) * .5 : 0
-      return [(k - (cols - 1) / 2 + (r === 0 && n < cols ? (cols - n) / 2 : 0) + slip * 0) * 4.3 + (rows > 1 ? (r % 2 ? .5 : -.5) : 0), (chance() - .5) * .5, (rows > 1 ? r * 5.5 : 0) + (k % 2 ? -.75 : .75)]
+      if (tall) return [(i % 2 ? 1 : -1) * 1.8, 0, -i * 3.5]
+      const r = Math.floor(i / cols), k = r % 2 ? cols - 1 - i % cols : i % cols, last = Math.min(cols, n - r * cols)
+      return [(k - (cols - 1) / 2 + (last < cols ? (cols - last) / 2 * (r % 2 ? -1 : 1) : 0)) * 4.7, 0, r * 7 + (rows > 1 ? 0 : k % 2 ? -.8 : .8)]
     })
     // a link names its landmark; the others get those nobody asked for, so nothing repeats before it has to
     const all = Object.keys(MARKS), own = spots.map(a => all.find(m => m === a.getAttribute('gem'))), free = all.filter(m => !own.includes(m)), rest = free.length ? free : all; let taken = 0
@@ -170,7 +170,7 @@ function world(el) {
     const out = []
     isles.forEach(([x, y, z], i) => {
       const R = 1.5 + chance() * .14, id = i, from = out.length
-      lathe(out, x, 0, z, [[0, .02], [R * .55, .02, .98], [R * .9, 0, .98], [R, -.1, .9], [R * .95, -.34, .12], [R * .74, -.95, .1], [R * .42, -1.75, .1], [0, -2.7, .1]], { sides: 15, rough: .13, rot: chance() * 6, id })
+      lathe(out, x, 0, z, [[0, .02], [R * .55, .02, .98], [R * .9, 0, .98], [R, -.1, .9], [R * .96, -.3, .12], [R * .7, -.72, .1], [R * .34, -1.15, .1], [0, -1.5, .1]], { sides: 15, rough: .13, rot: chance() * 6, id })
       MARKS[marks[i]](out, x, z, id)
       lathe(out, x, .0, z + LAND, [[.44, 0], [.44, .1, .06], [.36, .1, .06], [.33, .1, 1], [0, .1, 1]], { sides: 24, id })
       for (let k = from; k < out.length; k += 8) out[k + 1] += y
@@ -200,13 +200,13 @@ function world(el) {
     const xs = isles.map(p => p[0]), zs = isles.map(p => p[2]), room = Math.max(.4, 1 - head), span = a => [Math.min(...a), Math.max(...a)], side = 52 / size[0]; mid = [(Math.max(...xs) + Math.min(...xs)) / 2, 0, (Math.max(...zs) + Math.min(...zs)) / 2]
     const ndc = (v, p) => { const w = v[3] * p[0] + v[7] * p[1] + v[11] * p[2] + v[15]; return [0, 1].map(i => (v[i] * p[0] + v[i + 4] * p[1] + v[i + 8] * p[2] + v[i + 12]) / w) }
     const fits = (d, tall) => {
-      const v = sky.view(stand(mid, d), mid, d), all = isles.flatMap(([x, y, z]) => [ndc(v, [x - 1.65, y, z]), ndc(v, [x + 1.65, y, z]), ndc(v, [x, y + 2, z - .7]), ndc(v, [x, y - 1.2, z + 1.65])])
+      const v = sky.view(stand(mid, d), mid, d, 0, FAR), all = isles.flatMap(([x, y, z]) => [ndc(v, [x - 1.65, y, z]), ndc(v, [x + 1.65, y, z]), ndc(v, [x, y + 2, z - .7]), ndc(v, [x, y - 1.2, z + 1.65])])
       const [l, r] = span(all.map(p => p[0])), [b, t] = span(all.map(p => p[1])), low = b - 44 / size[1]
-      shift = (low + t) / 2 + head; return Math.max(-l, r) < 1 - side * .3 && (tall || t - low < 2 * room - .06)
+      shift = (low + t) / 2 + head; return Math.max(-l, r) < 1 - side * .9 && (tall || t - low < 2 * room - .06)
     }
-    follow = false; for (dist = 9; dist < 70 && !fits(dist); dist *= 1.03);
+    follow = false; for (dist = 50; dist < 480 && !fits(dist); dist *= 1.03);
     if (size[0] / size[1] < 1.05) { // on a phone the camera walks along instead of stepping far back
-      const all = dist; mid[2] = 0; for (dist = 11; dist < 70; dist += .5) { const [x] = ndc(sky.view(stand([mid[0], .3, -1], dist), [mid[0], .3, -1], dist), [mid[0] + 1.75 + 1.6, 0, 0]); if (x < .98) break }
+      const all = dist; mid[2] = 0; for (dist = 60; dist < 480; dist += 2.5) { const [x] = ndc(sky.view(stand([mid[0], .3, -1], dist), [mid[0], .3, -1], dist, 0, FAR), [mid[0] + 1.8 + 1.95, 0, 0]); if (x < .98) break }
       follow = all > dist * 1.25; if (follow) shift = head + .05; else { dist = all; mid[2] = (Math.max(...zs) + Math.min(...zs)) / 2; fits(dist) }
     }
   }
@@ -224,12 +224,12 @@ function world(el) {
     } else { turn += calm ? 0 : dt * .5; squash += (0 - squash) * ease(9) }
     dip += (0 - dip) * ease(7); lift += ((over >= 0 ? .16 : 0) - lift) * ease(8); lean = lean.map((v, i) => v + (aim[i] - v) * ease(3))
     // camera
-    const want = follow ? [mid[0] + (pos[0] - mid[0]) * .25, .35, pos[2] - 1.1] : [mid[0] + (pos[0] - mid[0]) * .08, 0, mid[2] + (pos[2] - mid[2]) * .12]
+    const want = follow ? [mid[0] + (pos[0] - mid[0]) * .25, .35, pos[2] - 1.1] : [mid[0] + (pos[0] - mid[0]) * .015, 0, mid[2] + (pos[2] - mid[2]) * .02]
     cam = cam ? cam.map((v, i) => v + (want[i] - v) * ease(3.2)) : want
     const eye = stand(cam, dist, lean[0] * .13, PITCH + lean[1] * .06)
     view = sky.draw({
-      things: [{ mesh: land }, { mesh: gem, at: [pos[0], pos[1] - (moving ? 0 : dip), pos[2]], scale: [1 - squash * .5, 1 + squash, 1 - squash * .5].map(v => v * 1.4), turn: spin3(turn) }],
-      eye, to: cam, far: dist, time, sway: sway(), touch: [route[cur][3], moving ? 0 : dip, over, lift], dark, fade: true, shift, middle: follow ? [mid[0], 0, pos[2] - 2] : mid,
+      things: [{ mesh: land }, { mesh: gem, at: [pos[0], pos[1] - (moving ? 0 : dip), pos[2]], scale: [1 - squash * .5, 1 + squash, 1 - squash * .5].map(v => v * 1.15), turn: spin3(turn) }],
+      eye, to: cam, far: dist, time, sway: sway(), touch: [route[cur][3], moving ? 0 : dip, over, lift], dark, fade: true, shift, lens: FAR, middle: follow ? [mid[0], 0, pos[2] - 2] : mid,
     })
     isles.forEach((p, i) => { const s = place([p[0], p[1] + bob(i) - .2, p[2] + 1.62]); pads[i] = place([p[0], p[1] + .1, p[2]]); spots[i].style.transform = `translate(${s[0].toFixed(1)}px, ${s[1].toFixed(1)}px) translateX(-50%)`; spots[i].toggleAttribute('data-out', s[0] < 0 || s[0] > size[0] || s[1] < size[1] * (head + (follow ? .07 : -.02)) || s[1] > size[1] - 20) })
     if (!moving && arrived) { const f = arrived; arrived = null; f(place(pos)) }
@@ -242,6 +242,7 @@ function world(el) {
   let pass
   const open = async ([x, y]) => {
     const a = spots[at], go = () => { pass = true; a.click(); pass = false }
+    if (!a.dispatchEvent(new CustomEvent('arrive', { bubbles: true, cancelable: true }))) return // the page wants to stay and do something of its own
     if (still()) return go()
     const r = el.getBoundingClientRect(), here = a.origin + a.pathname + a.search === location.origin + location.pathname + location.search
     await shutter(false, r.left + x, r.top + y - 14)
@@ -254,7 +255,7 @@ function world(el) {
     if (pass || i < 0 || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== '_self') || !route.length) return
     e.preventDefault(); walk(i, open)
   })
-  const under = e => { const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, d = 1.45 / (LENS * dist) * size[1] / 2; pads.forEach((p, i) => { const k = Math.hypot(p[0] - x, (p[1] - y) * 1.3); if (k < d) { d = k; best = i } }); return best }
+  const under = e => { const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, d = 1.45 / (FAR * dist) * size[1] / 2; pads.forEach((p, i) => { const k = Math.hypot(p[0] - x, (p[1] - y) * 1.3); if (k < d) { d = k; best = i } }); return best }
   canvas.addEventListener('click', e => { const i = under(e); i >= 0 && spots[i].click() }) // the island itself is a target too
   el.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return

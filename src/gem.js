@@ -80,19 +80,6 @@ const build = {
   world, stone,
   cover(el) { el.prepend(make(`<span class="gem-sign" aria-hidden="true">${svg('gem')}</span>`)) },
   pile: el => [...el.children].forEach((c, n) => c.style.setProperty('--n', n)),
-  journey(el) { // scrolling down moves sideways
-    const pin = make('<div class="gem-pin"><div class="gem-lane"></div></div>'), lane = pin.firstElementChild
-    lane.append(...el.children); el.append(pin)
-    const way = () => Math.max(0, lane.scrollWidth - pin.clientWidth)
-    const go = () => { if (still()) return lane.style.transform = ''; const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, (parseFloat(getComputedStyle(pin).top) - r.top) / (way() || 1))); lane.style.transform = `translateX(${-p * way()}px)` }
-    new ResizeObserver(() => { el.style.setProperty('--way', way() + 'px'); go() }).observe(pin)
-    whileNear(el, go)
-    lane.addEventListener('focusin', e => { // the tab key reaches cards that are still outside
-      const c = [...lane.children].find(x => x.contains(e.target)); if (!c || still()) return
-      const want = Math.min(way(), Math.max(0, c.offsetLeft - (pin.clientWidth - c.offsetWidth) / 2))
-      pin.scrollLeft = 0; scrollTo({ top: scrollY + el.getBoundingClientRect().top - parseFloat(getComputedStyle(pin).top) + want, behavior: 'smooth' })
-    })
-  },
   marquee(el) {
     const lane = make('<div class="gem-lane"><div></div></div>'), one = lane.firstElementChild
     one.append(...el.childNodes); el.append(lane)
@@ -220,7 +207,7 @@ const build = {
     track.addEventListener('scroll', edge, { passive: true }); new ResizeObserver(edge).observe(track)
     el.append(track, steer)
   },
-  enso(el) {
+  top(el) {
     if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', say('top'))
     el.append(make('<svg class="gem-ring" viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="21"/></svg>'))
     if (!el.hasAttribute('icon')) { el.setAttribute('icon', 'arrow-up'); icon(el) }
@@ -480,7 +467,7 @@ function motion(el) {
 /* fingers do not hover: there, things move when tapped, and once when they come into view */
 const touch = matchMedia('(hover: none)').matches
 root.toggleAttribute('data-touch', touch)
-const LIVELY = '[icon]:not(.gem-copy, [gem=enso]), [gem=flow]:not([aria-pressed=true])'
+const LIVELY = '[icon]:not(.gem-copy, [gem=top]), [gem=flow]:not([aria-pressed=true])'
 const WAVES = 'button:not([gem]), a[gem=button], [gem=ghost]'
 function play(el, how = '') {
   if (el.hasAttribute('data-play') || still()) return
@@ -506,7 +493,7 @@ const once = (el, key, fn) => {
 let ready = false
 function upgrade(scope) {
   const all = s => (scope.matches && scope.matches(s) ? [scope] : []).concat($$(s, scope))
-  all('[gem=yinyang]').forEach(el => el.setAttribute('gem', 'flow')) // its name before 0.4
+  for (const [old, now] of [['yinyang', 'flow'], ['enso', 'top'], ['journey', 'carousel']]) all(`[gem=${old}]`).forEach(el => el.setAttribute('gem', now)) // names from earlier versions keep working
   all('[icon]').forEach(icon)
   all('[badge]').forEach(badge)
   if (!ready) return
@@ -629,7 +616,7 @@ function check(scope = doc) {
       if (attr === 'icon' && el.matches('input, img, textarea, select')) add(el, `<${el.localName}> cannot hold an icon`, 'Wrap it: <span gem="field" icon="search"><input></span>')
     }
   }
-  for (const [k, inner] of Object.entries({ field: 'input, select, textarea', number: 'input[type=number]', tags: 'input', drop: 'input[type=file]', ring: 'progress', gallery: 'img', palette: 'a, .gem-found button', world: 'a', cover: 'h1, h2', calendar: 'input[type=date]', wizard: 'fieldset', journey: '.gem-lane > *', pile: ':scope > *', plans: ':scope > *', bars: 'tbody td', sort: 'thead th' })) {
+  for (const [k, inner] of Object.entries({ field: 'input, select, textarea', number: 'input[type=number]', tags: 'input', drop: 'input[type=file]', ring: 'progress', gallery: 'img', palette: 'a, .gem-found button', world: 'a', cover: 'h1, h2', calendar: 'input[type=date]', wizard: 'fieldset', pile: ':scope > *', plans: ':scope > *', bars: 'tbody td', sort: 'thead th' })) {
     $$(`[gem=${k}]`, scope).forEach(el => el.querySelector(inner) || add(el, `gem="${k}" is missing its content`, `Put this inside: ${inner}`))
   }
   $$('[gem=compare]', scope).forEach(el => el.children.length === 3 || add(el, 'gem="compare" needs exactly two children', 'Put two images or two blocks inside'))

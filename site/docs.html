@@ -21,7 +21,7 @@
 <dialog gem="palette" id="find" aria-label="Search the docs">{{FIND}}</dialog>
 <main>
 <div class="doc">
-<nav gem="side" aria-label="Contents"><a href="#start">Start</a><a href="#modes" data-de="Hell und Dunkel">Light and dark</a>{{NAV}}</nav>
+<nav gem="side" aria-label="Contents"><a href="#start">Start</a><a href="#modes" data-de="Hell und Dunkel">Light and dark</a><a href="#sections" data-de="Fertige Abschnitte">Ready sections</a>{{NAV}}</nav>
 <div>
   <section id="start"><h1 data-de="Doku">Docs</h1>
     <p data-de="Setze das Skript als Erstes in den <code>&amp;lt;head&amp;gt;</code>, ohne <code>defer</code>. So ist die Seite schon beim ersten Bild gestaltet. Es wiegt etwa {{SIZE}} KB (gzip) und lädt nichts nach.">Put the script first in <code>&lt;head&gt;</code>, without <code>defer</code>, so the page is styled from its first frame. It weighs about {{SIZE}} KB gzipped and loads nothing else.</p>
@@ -36,6 +36,9 @@
 GEM.theme('yin')   // dark, remembered
 GEM.theme('auto')  // back to the system</code></pre>
   </section>
+  <section id="sections"><h2 data-de="Fertige Abschnitte">Ready sections</h2>
+    <p data-de="So passen die Bausteine zusammen. Nimm einen Abschnitt als Ganzes oder nur ein Stück daraus, jedes Teil funktioniert auch allein. Alle Links und Formulare auf dieser Seite sind Beispiele, sie führen nirgendwohin.">This is how the pieces fit together. Take a whole section or just a part of it, every piece also works alone. All links and forms in the examples stay on this page.</p>
+    {{SECTIONS}}</section>
   {{GROUPS}}
   <section id="motion"><h2 data-de="Bewegung">Motion</h2>
     <p data-de="<code>motion=&quot;rise&quot;</code> und andere Ankünfte spielen einmal, wenn das Element sichtbar wird. Die letzten vier (<code>breathe</code> bis <code>ripple</code>) bewegen sich länger, aber immer nur eine zur Zeit. Klick eine Karte an.">Arrivals like <code>motion="rise"</code> play once when the element comes into view. The last four, <code>breathe</code> to <code>ripple</code>, keep moving for longer, but only one at a time. Click a card.</p>
@@ -61,6 +64,6 @@ GEM.svg('heart')    // the raw SVG</code></pre>
 </div></div>
 </main>
 <footer><div gem="row" style="justify-content:space-between"><span>GEM CSS {{VERSION}}, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
-<button gem="enso"></button>
+<button gem="top"></button>
 </body>
 </html>
