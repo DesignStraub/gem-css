@@ -55,11 +55,3 @@ document.addEventListener('submit', e => {
   if (!e.target.closest('.demo') || e.target.method === 'dialog' || e.defaultPrevented) return
   e.preventDefault(); only('Only an example, nothing was sent', 'Nur ein Beispiel, nichts wurde gesendet')
 })
-document.addEventListener('arrive', e => {
-  if (e.target.closest('.demo')) return e.preventDefault()
-  const text = document.querySelector('#map-text'), a = e.target; if (!text || !a.dataset.about) return
-  e.preventDefault() // the map on the start page tells what an island holds, the link below leads there
-  const more = (words, link) => `${words} <a href="${a.getAttribute('href')}">${link}</a>`
-  text.dataset.en = more(a.dataset.about, 'See it in the docs'); text.dataset.de = more(a.dataset.aboutDe, 'In der Doku ansehen')
-  text.innerHTML = de() ? text.dataset.de : text.dataset.en
-})

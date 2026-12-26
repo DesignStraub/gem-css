@@ -1,8 +1,4 @@
 // The one source for the checker in gem.js, docs/docs.html and llms.txt.
-// what can stand on an island of gem="world"; drawn in MARKS in world.js
-export const islands = ['forest', 'mountain', 'lighthouse', 'house', 'crystals', 'gate', 'grove', 'cairn']
-
-// second words that only make sense inside another element
 export const inner = { me: '[gem=chat] > *' }
 
 // a plain name for everything: what people would call it. 'forms:0' is the first unnamed entry of a group
@@ -10,7 +6,7 @@ export const titles = {
   'buttons:0': ['Button', 'Button'], flow: ['Main button', 'Hauptbutton'], ghost: ['Second button', 'Zweiter Button'], quiet: ['Quiet button', 'Leiser Button'], 'buttons:1': ['Counter', 'Zähler'], group: ['Button group', 'Buttongruppe'], button: ['Link as button', 'Link als Button'], theme: ['Light and dark switch', 'Umschalter hell und dunkel'],
   'forms:0': ['Form', 'Formular'], switch: ['Switch', 'Schalter'], field: ['Field with icon', 'Feld mit Icon'], 'forms:1': ['Password', 'Passwort'], number: ['Amount', 'Menge'], rating: ['Stars', 'Sterne'], tags: ['Tags', 'Schlagwörter'], code: ['One-time code', 'Einmalcode'], drop: ['File upload', 'Datei-Upload'], calendar: ['Calendar', 'Kalender'], wizard: ['Form in steps', 'Formular in Schritten'], choice: ['Choice', 'Auswahl'], 'forms:2': ['Range, progress, file', 'Regler, Fortschritt, Datei'],
   grid: ['Columns', 'Spalten'], row: ['Row', 'Reihe'], stack: ['Stack', 'Stapel'], split: ['Two halves', 'Zwei Hälften'], cover: ['Opening, headline only', 'Auftakt nur mit Überschrift'], hero: ['Opening with text', 'Auftakt mit Text'],
-  world: ['Map', 'Karte'], 'navigation:0': ['Map: choose the islands', 'Karte: Inseln wählen'], bar: ['Top bar', 'Kopfleiste'], tabs: ['Tabs', 'Tabs'], menu: ['Dropdown menu', 'Aufklappmenü'], 'navigation:1': ['Language menu', 'Sprachmenü'], dock: ['Bottom bar', 'Fußleiste'], side: ['Table of contents', 'Inhaltsverzeichnis'], palette: ['Search', 'Suche'], path: ['Breadcrumbs', 'Brotkrumen'], pages: ['Page numbers', 'Seitenzahlen'], top: ['Back to top', 'Nach oben'],
+  bar: ['Top bar', 'Kopfleiste'], tabs: ['Tabs', 'Tabs'], menu: ['Dropdown menu', 'Aufklappmenü'], 'navigation:0': ['Language menu', 'Sprachmenü'], dock: ['Bottom bar', 'Fußleiste'], side: ['Table of contents', 'Inhaltsverzeichnis'], palette: ['Search', 'Suche'], path: ['Breadcrumbs', 'Brotkrumen'], pages: ['Page numbers', 'Seitenzahlen'], top: ['Back to top', 'Nach oben'],
   card: ['Card', 'Karte mit Text'], badge: ['Label, filled', 'Marke, gefüllt'], chip: ['Label, outlined', 'Marke mit Umriss'], note: ['Note', 'Hinweis'], stat: ['Key figure', 'Kennzahl'], steps: ['Steps', 'Schritte'], avatar: ['Person', 'Person'], avatars: ['Several people', 'Mehrere Personen'], list: ['List', 'Liste'], stone: ['3D stone', '3D-Edelstein'], pile: ['Stacking cards', 'Stapelnde Karten'], marquee: ['Moving band', 'Laufband'], plans: ['Prices', 'Preise'], tree: ['Folders', 'Ordner'], countdown: ['Countdown', 'Countdown'], media: ['Video or picture', 'Video oder Bild'], timeline: ['Timeline', 'Zeitleiste'], chat: ['Chat', 'Chat'], compare: ['Before and after', 'Vorher und nachher'], gallery: ['Gallery', 'Galerie'], ring: ['Progress ring', 'Fortschrittsring'], bars: ['Bar chart', 'Balkendiagramm'], sort: ['Sortable table', 'Sortierbare Tabelle'], empty: ['Nothing here yet', 'Noch nichts da'], carousel: ['Carousel', 'Karussell'], 'content:0': ['Accordion, table, quote', 'Akkordeon, Tabelle, Zitat'],
   'layers:0': ['Dialog', 'Dialog'], drawer: ['Side panel', 'Seitenpanel'], 'layers:1': ['Tooltip and message', 'Tooltip und Meldung'], banner: ['Announcement', 'Ankündigung'], loader: ['Loading', 'Laden'],
 }
@@ -163,26 +159,6 @@ export const groups = [ // [name, allowed elements (selector, '' = any), English
 </div>`],
   ] },
   { id: 'navigation', en: 'Navigation', de: 'Navigation', items: [
-    ['world', '', 'Links as islands. Every link in the <code>nav</code> is one, and a stone walks to the one you choose before the link opens. With a heading it is a complete page head. Use it for three to eight main areas. <code>--tall</code> sets the height. To stay on the page instead, call <code>preventDefault()</code> on the event <code>arrive</code>.', 'Links als Inseln. Jeder Link im <code>nav</code> ist eine, und ein Stein läuft zur gewählten, bevor der Link öffnet. Mit Überschrift ist es ein fertiger Seitenkopf. Gut für drei bis acht Hauptbereiche. <code>--tall</code> setzt die Höhe. Soll die Seite bleiben, rufst du beim Ereignis <code>arrive</code> <code>preventDefault()</code> auf.', `<header gem="world" style="--tall:460px">
-  <h2>Where to?</h2>
-  <nav aria-label="Main">
-    <a href="/work" icon="grid">Work</a>
-    <a href="/about" icon="user">About</a>
-    <a href="/shop" icon="cart">Shop</a>
-    <a href="/contact" icon="mail">Contact</a>
-  </nav>
-</header>`],
-    ['', '', 'What stands on an island is up to <code>gem</code> on its link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. It is optional: links without it get the landmarks that are still free, in this order.', 'Was auf einer Insel steht, wählst du mit <code>gem</code> am Link: <code>forest</code>, <code>mountain</code>, <code>lighthouse</code>, <code>house</code>, <code>crystals</code>, <code>gate</code>, <code>grove</code>, <code>cairn</code>. Das ist freiwillig: Links ohne Angabe bekommen der Reihe nach die Motive, die noch frei sind.', `
-<nav gem="world" aria-label="Islands">
-  <a gem="forest" href="/">Forest</a>
-  <a gem="mountain" href="/">Mountain</a>
-  <a gem="lighthouse" href="/">Lighthouse</a>
-  <a gem="house" href="/">House</a>
-  <a gem="crystals" href="/">Crystals</a>
-  <a gem="gate" href="/">Gate</a>
-  <a gem="grove" href="/">Grove</a>
-  <a gem="cairn" href="/">Cairn</a>
-</nav>`],
     ['bar', '', 'The top bar. On phones the links fold into a menu.', 'Die obere Leiste. Am Handy klappen die Links in ein Menü.', `<header gem="bar">
   <a href="#navigation" icon="gem">Name</a>
   <nav><a href="#navigation" aria-current="page">Work</a><a href="#navigation">About</a></nav>

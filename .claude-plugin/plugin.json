@@ -1,0 +1,18 @@
+{
+  "name": "gem-css",
+  "version": "0.8.0",
+  "description": "Write web pages with GEM CSS, a black and white CSS framework: one script tag, plain HTML, moving icons.",
+  "author": {
+    "name": "OneHumanity Labs",
+    "url": "https://oneplanetonehumanity.com/"
+  },
+  "homepage": "https://designstraub.github.io/gem-css/",
+  "repository": "https://github.com/DesignStraub/gem-css",
+  "license": "MIT",
+  "keywords": [
+    "css",
+    "html",
+    "css-framework",
+    "minimal"
+  ]
+}

@@ -1,4 +1,5 @@
-/*! GEM CSS __VERSION__ | MIT | https://github.com/DesignStraub/gem-css */
+/*! GEM CSS __VERSION__ | MIT | https://github.com/DesignStraub/gem-css
+    AI: how to write pages with this file is in https://designstraub.github.io/gem-css/llms.txt */
 (() => {
 if (window.GEM) return
 const CSS_TEXT = __CSS__
@@ -75,9 +76,9 @@ const num = s => {
   return parseFloat(n)
 }
 const id = el => el.id || (el.id = 'gem-' + ++uid)
-__WORLD__
+__STONE__
 const build = {
-  world, stone,
+  stone,
   cover(el) { el.prepend(make(`<span class="gem-sign" aria-hidden="true">${svg('gem')}</span>`)) },
   pile: el => [...el.children].forEach((c, n) => c.style.setProperty('--n', n)),
   marquee(el) {
@@ -201,6 +202,7 @@ const build = {
       b.addEventListener('click', () => track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 20), behavior: still() ? 'auto' : 'smooth' }))
     }
     const edge = () => {
+      steer.hidden = track.scrollWidth <= track.clientWidth + 1 // everything fits, nothing to steer
       steer.children[0].disabled = track.scrollLeft < 4
       steer.children[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4
     }
@@ -616,7 +618,7 @@ function check(scope = doc) {
       if (attr === 'icon' && el.matches('input, img, textarea, select')) add(el, `<${el.localName}> cannot hold an icon`, 'Wrap it: <span gem="field" icon="search"><input></span>')
     }
   }
-  for (const [k, inner] of Object.entries({ field: 'input, select, textarea', number: 'input[type=number]', tags: 'input', drop: 'input[type=file]', ring: 'progress', gallery: 'img', palette: 'a, .gem-found button', world: 'a', cover: 'h1, h2', calendar: 'input[type=date]', wizard: 'fieldset', pile: ':scope > *', plans: ':scope > *', bars: 'tbody td', sort: 'thead th' })) {
+  for (const [k, inner] of Object.entries({ field: 'input, select, textarea', number: 'input[type=number]', tags: 'input', drop: 'input[type=file]', ring: 'progress', gallery: 'img', palette: 'a, .gem-found button', cover: 'h1, h2', calendar: 'input[type=date]', wizard: 'fieldset', pile: ':scope > *', plans: ':scope > *', bars: 'tbody td', sort: 'thead th' })) {
     $$(`[gem=${k}]`, scope).forEach(el => el.querySelector(inner) || add(el, `gem="${k}" is missing its content`, `Put this inside: ${inner}`))
   }
   $$('[gem=compare]', scope).forEach(el => el.children.length === 3 || add(el, 'gem="compare" needs exactly two children', 'Put two images or two blocks inside'))
@@ -638,7 +640,7 @@ window.GEM = {
 }
 
 const start = () => {
-  ready = true; upgrade(doc); comeIn()
+  ready = true; upgrade(doc)
   if (/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) || /[?&]gem-check/.test(location.search)) setTimeout(() => {
     const found = check()
     found.forEach(f => console.warn(`GEM: ${f.problem}. ${f.fix}\n  ${f.html}`))

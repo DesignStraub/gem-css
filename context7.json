@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "GEM CSS",
+  "description": "Black and white CSS framework: one script tag, plain HTML, seven attributes, moving icons, light and dark by itself.",
+  "folders": [
+    "skills"
+  ],
+  "rules": [
+    "Load gem.js first in <head>, without defer or async.",
+    "Use only the attributes gem, icon, badge, motion, tone, tip and native aria-* states. Do not invent class names or values.",
+    "Write semantic HTML; plain elements are styled without attributes.",
+    "Use gem=\"flow\" at most once per page.",
+    "Run GEM.check() at the end and fix until it returns []."
+  ]
+}

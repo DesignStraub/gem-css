@@ -54,9 +54,8 @@ button.mo:hover { background: var(--surface-2); }
 .ex .demo > :is(time, figure, span[gem=marquee]) { flex: 1 1 100%; margin: 0; } .ex .demo time[gem=countdown] { flex: none; }
 .ex .demo [gem=tree] { max-width: 340px; }
 .ex .demo [gem=stone] { max-width: 320px; }
-.ex .demo :is([gem=world], [gem=cover]) { border-radius: var(--r-lg); border: 1px solid var(--line); }
+.ex .demo [gem=cover] { border-radius: var(--r-lg); border: 1px solid var(--line); }
 
-#map-text { min-height: 3.3em; }
 .whole .demo { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
 .whole .demo > section { flex: 1 1 100%; min-width: 0; padding: clamp(24px, 5vw, 56px); background: var(--paper); color: var(--ink); }
 .whole > details { border: 0; } .whole > details pre { margin-top: 8px; }

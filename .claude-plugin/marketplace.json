@@ -1,0 +1,14 @@
+{
+  "name": "gem-css",
+  "description": "GEM CSS for Claude Code",
+  "owner": {
+    "name": "OneHumanity Labs"
+  },
+  "plugins": [
+    {
+      "name": "gem-css",
+      "source": "./",
+      "description": "Write web pages with GEM CSS, a black and white CSS framework: one script tag, plain HTML, moving icons."
+    }
+  ]
+}

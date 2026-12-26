@@ -1,11 +1,13 @@
 {
   "name": "gem-css",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "A black and white web framework with one rhythm. One script, plain HTML, seven attributes.",
   "license": "MIT",
   "type": "module",
   "main": "dist/gem.js",
-  "files": ["dist", "llms.txt"],
+  "files": ["dist", "skills", "llms.txt"],
+  "keywords": ["css-framework", "css", "classless", "no-build", "black-and-white", "minimal", "dark-mode", "icons", "animation", "scroll-animation", "llms-txt", "ai", "agent-skill"],
+  "author": "OneHumanity Labs (https://oneplanetonehumanity.com/)",
   "homepage": "https://designstraub.github.io/gem-css/",
   "repository": { "type": "git", "url": "git+https://github.com/DesignStraub/gem-css.git" },
   "scripts": { "build": "node build.mjs" }

@@ -1,10 +1,10 @@
-// node build.mjs  → dist/gem.js, docs/ (GitHub Pages) and llms.txt. No dependencies.
+// node build.mjs  → dist/gem.js, docs/ (GitHub Pages), skills/ and llms.txt. No dependencies.
 import { readFileSync as read, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import icons from './src/icons.mjs'
 import * as spec from './src/spec.mjs'
 
-const { motions, tones, islands, sections, inner, titles } = spec
+const { motions, tones, sections, inner, titles } = spec
 const flags = Object.keys(icons).filter(n => n.startsWith('flag-')), signs = Object.keys(icons).filter(n => !n.startsWith('flag-'))
 const groups = spec.groups.map(g => { // every entry gets its plain name as [5] and [6]
   let plainOnes = 0
@@ -19,27 +19,23 @@ const items = groups.flatMap(g => g.items)
 
 // ---------- gem.js
 const css = read('src/gem.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').trim()
-for (const n of islands) if (!read('src/world.js', 'utf8').includes(`\n  ${n}: (o,`)) throw Error('no landmark ' + n)
-const names = { gem: Object.fromEntries([...items.filter(i => i[0]).map(i => [i[0], i[1]]), ...islands.map(n => [n, '[gem=world] a']), ...Object.entries(inner)]), motion: [...motions.map(m => m[0]), 'none'], tone: tones.map(t => t[0]) }
+const names = { gem: Object.fromEntries([...items.filter(i => i[0]).map(i => [i[0], i[1]]), ...Object.entries(inner)]), motion: [...motions.map(m => m[0]), 'none'], tone: tones.map(t => t[0]) }
 const fill = { __CSS__: JSON.stringify(css), __ICONS__: JSON.stringify(icons), __NAMES__: JSON.stringify(names), __VERSION__: version }
-const js = read('src/gem.js', 'utf8').replace('__WORLD__', () => read('src/world.js', 'utf8')).replace(/__(CSS|ICONS|NAMES|VERSION)__/g, m => fill[m])
+const js = read('src/gem.js', 'utf8').replace('__STONE__', () => read('src/stone.js', 'utf8')).replace(/__(CSS|ICONS|NAMES|VERSION)__/g, m => fill[m])
 mkdirSync('dist', { recursive: true }); mkdirSync('docs', { recursive: true })
 writeFileSync('dist/gem.js', js); writeFileSync('docs/gem.js', js)
 const size = Math.round(gzipSync(js).length / 1024)
 
 // ---------- llms.txt
 const plain = s => s.replace(/<\/?code>/g, '`').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-const llms = `# GEM CSS ${version}
-
-> A black and white web framework with one rhythm. One script, plain HTML, seven attributes. No build step, no class names.
-
-## Rules
+const HOME = 'https://designstraub.github.io/gem-css/', ABOUT = 'GEM CSS is a black and white CSS framework for web pages: one script tag, plain HTML, seven attributes, moving icons, light and dark by itself. No build step, no class names.'
+const rules = `## Rules
 1. Put this first in <head>, without defer or async: ${TAG}
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
 3. Use only these seven attributes: gem, icon, badge, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
 5. No colours of your own. Use the variables --paper, --surface, --ink, --ink-2, --line. For contrast use tone="yin" (dark) or tone="yang" (light) on a section.
-6. Icons come only from the list below. Never paste SVG for them. An icon-only button needs aria-label.
+6. Icons come only from the list under icon="…". Never paste SVG for them. An icon-only button needs aria-label.
 7. Use motion sparingly: at most one ambient and one scroll motion per section. GEM queues arrivals and stops ambient motion after a few breaths. For a grid use motion="cascade" on the grid instead of motion on every card.
 8. When done, run GEM.check() in the console. It returns [{ problem, fix, html }]. Fix until it returns [].
 
@@ -53,7 +49,6 @@ const llms = `# GEM CSS ${version}
 - In your own scripts listen to the native events: number, rating, tags and drop fire input and change on the <input>.
 - Dates and suggestions need nothing special: <input type="date">, <input list="…"> with <datalist>.
 - Footer: plain text and links. For columns use <div gem="grid"> inside it.
-- To react to a choice on gem="world" without leaving the page: world.addEventListener('arrive', e => { e.preventDefault(); … }). e.target is the link.
 - Headings go outside gem="tabs", which contains only <section aria-label="Tab title">. The aria-label is what visitors see on the tab.
 
 ## Skeleton
@@ -78,6 +73,17 @@ const llms = `# GEM CSS ${version}
 </html>
 \`\`\`
 
+`
+const llms = `# GEM CSS ${version}
+
+> ${ABOUT}
+
+Good for landing pages, portfolios, docs, project pages and small tools. Not for brand palettes in many colours, old browsers, or pages that must be styled without JavaScript.
+
+- [Docs with live examples](${HOME}docs.html): every element with its code
+- [Source on GitHub](https://github.com/DesignStraub/gem-css): MIT
+
+${rules}
 ## icon="…"
 On button, a, summary, headings, p, li, card, chip, note, field, drop, or an empty <span icon="…">. Moves on hover and focus; on phones when tapped, and once when it comes into view.
 ${signs.join(', ')}
@@ -114,6 +120,32 @@ GEM.toast(text, { icon, time }), GEM.theme('yin' | 'yang' | 'auto'), GEM.still(t
 `
 writeFileSync('llms.txt', llms); writeFileSync('docs/llms.txt', llms)
 
+// ---------- skill for coding agents: the rules at once, the full list when needed
+mkdirSync('skills/gem-css/references', { recursive: true })
+writeFileSync('skills/gem-css/references/reference.md', llms)
+writeFileSync('skills/gem-css/SKILL.md', `---
+name: gem-css
+description: Build or edit web pages with GEM CSS, a black and white CSS framework that needs one script tag and plain HTML. Use when a page loads gem.js or has gem="…" attributes, when the user mentions GEM CSS, or when they want a calm, minimal, monochrome landing page, portfolio, docs or project page without a build step.
+license: MIT
+metadata:
+  version: "${version}"
+  homepage: ${HOME}
+---
+
+# GEM CSS
+
+${ABOUT}
+
+Read [references/reference.md](references/reference.md) before you write HTML. It lists every allowed value for gem, icon, motion and tone with an example, and complete sections to copy. Values that are not in it do not exist.
+
+If the project already uses another CSS framework, ask before adding GEM next to it.
+
+${rules}`)
+for (const f of ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) { // same version everywhere
+  const j = JSON.parse(read(f, 'utf8')); if (j.version) j.version = version
+  writeFileSync(f, JSON.stringify(j, null, 2) + '\n')
+}
+
 // ---------- docs
 const t = (en, de, tag = 'span', more = '') => `<${tag}${more} data-de="${attr(de)}">${en}</${tag}>`
 const example = i => `<article class="ex"${i[0] ? ` id="gem-${i[0]}"` : ''}>
@@ -126,6 +158,7 @@ const whole = s => `<article class="ex whole" id="section-${s[0]}">
 <details><summary>${t('Show the code', 'Code zeigen')}</summary><pre><code>${esc(s[5])}</code></pre></details></article>`
 const parts = {
   SECTIONS: sections.map(whole).join('\n'),
+  ABOUT, LD: JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'GEM CSS', alternateName: 'gem-css', description: ABOUT, url: HOME, codeRepository: 'https://github.com/DesignStraub/gem-css', license: 'https://opensource.org/license/mit', programmingLanguage: ['CSS', 'JavaScript', 'HTML'], version, author: { '@type': 'Organization', name: 'OneHumanity Labs', url: 'https://oneplanetonehumanity.com/' } }),
   TAG: esc(TAG), VERSION: version, SIZE: size, COUNT: signs.length, FLAGS: flags.length,
   NAV: [...groups.map(g => [g.id, g.en, g.de]), ['motion', 'Motion', 'Bewegung'], ['icons', 'Icons', 'Icons'], ['adjust', 'Adjust', 'Anpassen']].map(g => `<a href="#${g[0]}" data-de="${g[2]}">${g[1]}</a>`).join(''),
   GROUPS: groups.map(g => `<section id="${g.id}">${t(g.en, g.de, 'h2')}${g.items.map(example).join('\n')}</section>`).join('\n'),
@@ -139,4 +172,9 @@ for (const f of readdirSync('site')) {
   writeFileSync(`docs/${f}`, read(`site/${f}`, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in parts)) throw Error('unknown ' + k); return parts[k] }))
 }
 writeFileSync('docs/.nojekyll', '')
+writeFileSync('docs/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['', 'docs.html', 'llms.txt'].map(p => `  <url><loc>${HOME}${p}</loc></url>`).join('\n')}
+</urlset>
+`)
 console.log(`gem.js ${version}: ${Math.round(js.length / 1024)} KB, ${size} KB gzip, ${Object.keys(icons).length} icons, ${Object.keys(names.gem).length} gem values`)

@@ -1,14 +1,19 @@
-# GEM CSS 0.7.0
+# GEM CSS 0.8.0
 
-> A black and white web framework with one rhythm. One script, plain HTML, seven attributes. No build step, no class names.
+> GEM CSS is a black and white CSS framework for web pages: one script tag, plain HTML, seven attributes, moving icons, light and dark by itself. No build step, no class names.
+
+Good for landing pages, portfolios, docs, project pages and small tools. Not for brand palettes in many colours, old browsers, or pages that must be styled without JavaScript.
+
+- [Docs with live examples](https://designstraub.github.io/gem-css/docs.html): every element with its code
+- [Source on GitHub](https://github.com/DesignStraub/gem-css): MIT
 
 ## Rules
-1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.7.0/dist/gem.js"></script>
+1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.8.0/dist/gem.js"></script>
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
 3. Use only these seven attributes: gem, icon, badge, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
 5. No colours of your own. Use the variables --paper, --surface, --ink, --ink-2, --line. For contrast use tone="yin" (dark) or tone="yang" (light) on a section.
-6. Icons come only from the list below. Never paste SVG for them. An icon-only button needs aria-label.
+6. Icons come only from the list under icon="…". Never paste SVG for them. An icon-only button needs aria-label.
 7. Use motion sparingly: at most one ambient and one scroll motion per section. GEM queues arrivals and stops ambient motion after a few breaths. For a grid use motion="cascade" on the grid instead of motion on every card.
 8. When done, run GEM.check() in the console. It returns [{ problem, fix, html }]. Fix until it returns [].
 
@@ -22,7 +27,6 @@
 - In your own scripts listen to the native events: number, rating, tags and drop fire input and change on the <input>.
 - Dates and suggestions need nothing special: <input type="date">, <input list="…"> with <datalist>.
 - Footer: plain text and links. For columns use <div gem="grid"> inside it.
-- To react to a choice on gem="world" without leaving the page: world.addEventListener('arrive', e => { e.preventDefault(); … }). e.target is the link.
 - Headings go outside gem="tabs", which contains only <section aria-label="Tab title">. The aria-label is what visitors see on the tab.
 
 ## Skeleton
@@ -33,7 +37,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Title</title>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.7.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.8.0/dist/gem.js"></script>
 </head>
 <body>
   <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
@@ -47,9 +51,10 @@
 </html>
 ```
 
+
 ## icon="…"
 On button, a, summary, headings, p, li, card, chip, note, field, drop, or an empty <span icon="…">. Moves on hover and focus; on phones when tapped, and once when it comes into view.
-arrow-right, arrow-left, arrow-up, arrow-down, chevron-right, chevron-left, chevron-down, external, refresh, menu, plus, minus, close, check, search, edit, trash, copy, download, upload, share, link, logout, filter, play, image, camera, mic, sound, heart, star, bookmark, spark, info, warning, home, user, users, mail, bell, calendar, clock, settings, eye, lock, phone, pin, file, folder, code, terminal, globe, chat, cart, cube, robot, flag, tag, gift, chart, grid, more, sun, moon, leaf, lotus, wind, drop, mountain, coffee, enso, map, book, layers, gem
+arrow-right, arrow-left, arrow-up, arrow-down, chevron-right, chevron-left, chevron-down, external, refresh, menu, plus, minus, close, check, search, edit, trash, copy, download, upload, share, link, logout, filter, play, image, camera, mic, sound, heart, star, bookmark, spark, info, warning, home, user, users, mail, bell, calendar, clock, settings, eye, lock, phone, pin, file, folder, code, terminal, globe, chat, cart, cube, robot, flag, tag, gift, chart, grid, more, sun, moon, leaf, lotus, wind, drop, mountain, coffee, enso, map, book, layers, gem, send, reply, attach, undo, redo, save, login, expand, sort, list, history, cut, pause, next, previous, music, video, headphones, laptop, mobile, screen, keyboard, printer, wifi, battery, plug, chip, database, server, bug, branch, bulb, wrench, hammer, ruler, palette, brush, package, smile, like, question, briefcase, building, school, key, shield, trophy, target, trend, bag, store, card, percent, compass, rocket, car, bike, plane, train, truck, cloud, rain, snow, bolt, fire, tree, flower, food, bed, health, pulse
 Flags in real colours: flag-de, flag-at, flag-ch, flag-gb, flag-us, flag-fr, flag-it, flag-es, flag-pt, flag-nl, flag-be, flag-pl, flag-ua, flag-ie, flag-dk, flag-se, flag-no, flag-fi, flag-tr, flag-jp, flag-eu
 States: aria-pressed="true" or aria-expanded="true" on the button turns menu into a cross, play into pause, sun into moon, opens lock, fills heart, star and bookmark.
 
@@ -380,34 +385,6 @@ Opening with text, gem="hero": The start of a page: one sentence, one explanatio
 ```
 
 ### Navigation
-Map, gem="world": Links as islands. Every link in the `nav` is one, and a stone walks to the one you choose before the link opens. With a heading it is a complete page head. Use it for three to eight main areas. `--tall` sets the height. To stay on the page instead, call `preventDefault()` on the event `arrive`.
-```html
-<header gem="world" style="--tall:460px">
-  <h2>Where to?</h2>
-  <nav aria-label="Main">
-    <a href="/work" icon="grid">Work</a>
-    <a href="/about" icon="user">About</a>
-    <a href="/shop" icon="cart">Shop</a>
-    <a href="/contact" icon="mail">Contact</a>
-  </nav>
-</header>
-```
-
-Map: choose the islands: What stands on an island is up to `gem` on its link: `forest`, `mountain`, `lighthouse`, `house`, `crystals`, `gate`, `grove`, `cairn`. It is optional: links without it get the landmarks that are still free, in this order.
-```html
-
-<nav gem="world" aria-label="Islands">
-  <a gem="forest" href="/">Forest</a>
-  <a gem="mountain" href="/">Mountain</a>
-  <a gem="lighthouse" href="/">Lighthouse</a>
-  <a gem="house" href="/">House</a>
-  <a gem="crystals" href="/">Crystals</a>
-  <a gem="gate" href="/">Gate</a>
-  <a gem="grove" href="/">Grove</a>
-  <a gem="cairn" href="/">Cairn</a>
-</nav>
-```
-
 Top bar, gem="bar": The top bar. On phones the links fold into a menu.
 ```html
 <header gem="bar">

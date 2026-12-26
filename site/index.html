@@ -7,8 +7,13 @@
 <script src="gem.js"></script>
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
-<title>GEM CSS: two tones, one rhythm</title>
-<meta name="description" content="A black and white web framework for people and AIs. One script, plain HTML, seven attributes, icons that move.">
+<title>GEM CSS: a black and white CSS framework, one script, plain HTML</title>
+<meta name="description" content="{{ABOUT}}">
+<link rel="canonical" href="https://designstraub.github.io/gem-css/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="The whole of GEM CSS for AIs">
+<meta property="og:title" content="GEM CSS">
+<meta property="og:description" content="{{ABOUT}}">
+<script type="application/ld+json">{{LD}}</script>
 </head>
 <body>
 <header gem="bar">
@@ -25,17 +30,16 @@
     <pre><code>{{TAG}}</code></pre>
   </section>
 
-  <section gem="world" id="map">
+  <section id="inside">
     <h2 data-de="Was drinsteckt">What is inside</h2>
-    <p id="map-text" aria-live="polite" data-de="Wähl eine Insel. Du bleibst hier und liest, was es dort gibt.">Choose an island. You stay here and read what it holds.</p>
-    <nav aria-label="What is inside">
-      <a gem="forest" href="docs.html#buttons" icon="play" data-about="Main, second and quiet buttons, with icons that move and counters." data-about-de="Haupt-, Zweit- und leise Buttons, mit bewegten Icons und Zählern."><span data-de="Buttons">Buttons</span></a>
-      <a gem="mountain" href="docs.html#forms" icon="edit" data-about="Fields, switches, stars, a calendar and forms in steps." data-about-de="Felder, Schalter, Sterne, ein Kalender und Formulare in Schritten."><span data-de="Formulare">Forms</span></a>
-      <a gem="house" href="docs.html#sections" icon="layers" data-about="Opening, prices, questions, contact: complete parts of a page to copy." data-about-de="Auftakt, Preise, Fragen, Kontakt: fertige Teile einer Seite zum Kopieren."><span data-de="Abschnitte">Sections</span></a>
-      <a gem="lighthouse" href="docs.html#navigation" icon="map" data-about="Top bar, tabs, menus, search, and this map." data-about-de="Kopfleiste, Tabs, Menüs, Suche und diese Karte."><span data-de="Navigation">Navigation</span></a>
-      <a gem="crystals" href="docs.html#content" icon="book" data-about="Cards, lists, galleries, charts and timelines." data-about-de="Karten, Listen, Galerien, Diagramme und Zeitleisten."><span data-de="Inhalt">Content</span></a>
-      <a gem="grove" href="docs.html#motion" icon="wind" data-about="How things arrive, and how they follow the scroll." data-about-de="Wie Dinge ankommen und wie sie dem Scrollen folgen."><span data-de="Bewegung">Motion</span></a>
-    </nav>
+    <div gem="grid" motion="cascade">
+      <a gem="card" href="docs.html#sections" icon="layers"><h3 data-de="Fertige Abschnitte">Ready sections</h3><p data-de="Auftakt, Preise, Fragen, Kontakt: fertige Teile einer Seite zum Kopieren.">Opening, prices, questions, contact: complete parts of a page to copy.</p></a>
+      <a gem="card" href="docs.html#buttons" icon="play"><h3 data-de="Buttons">Buttons</h3><p data-de="Haupt-, Zweit- und leise Buttons, mit bewegten Icons und Zählern.">Main, second and quiet buttons, with icons that move and counters.</p></a>
+      <a gem="card" href="docs.html#forms" icon="edit"><h3 data-de="Formulare">Forms</h3><p data-de="Felder, Schalter, Sterne, ein Kalender und Formulare in Schritten.">Fields, switches, stars, a calendar and forms in steps.</p></a>
+      <a gem="card" href="docs.html#navigation" icon="compass"><h3 data-de="Navigation">Navigation</h3><p data-de="Kopfleiste, Tabs, Menüs und eine Suche.">Top bar, tabs, menus and a search.</p></a>
+      <a gem="card" href="docs.html#content" icon="book"><h3 data-de="Inhalt">Content</h3><p data-de="Karten, Listen, Galerien, Diagramme und Zeitleisten.">Cards, lists, galleries, charts and timelines.</p></a>
+      <a gem="card" href="docs.html#motion" icon="wind"><h3 data-de="Bewegung">Motion</h3><p data-de="Wie Dinge ankommen und wie sie dem Scrollen folgen.">How things arrive, and how they follow the scroll.</p></a>
+    </div>
   </section>
 
   <section>
@@ -58,7 +62,7 @@
   <section>
     <h2 data-de="Sieben Attribute, sonst nichts">Seven attributes, nothing else</h2>
     <dl class="six">
-      <div><dt>gem</dt><dd data-de="Was es ist: card, tabs, bar, world …">What it is: card, tabs, bar, world …</dd></div>
+      <div><dt>gem</dt><dd data-de="Was es ist: card, tabs, bar, hero …">What it is: card, tabs, bar, hero …</dd></div>
       <div><dt>icon</dt><dd data-de="Eines von {{COUNT}} Icons, die sich bewegen">One of {{COUNT}} icons that move</dd></div>
       <div><dt>badge</dt><dd data-de="Ein Zähler oder Punkt, an Buttons, Tabs und Links">A counter or a dot, on buttons, tabs and links</dd></div>
       <div><dt>motion</dt><dd data-de="Wie es ankommt oder atmet: rise, tilt, breathe …">How it arrives or breathes: rise, tilt, breathe …</dd></div>
@@ -112,6 +116,13 @@ When done, run GEM.check() and fix until it returns [].</code></pre>
 // problem: icon="hart" does not exist
 // fix:     Did you mean icon="heart"?</code></pre>
       </div>
+    </div>
+    <h3 style="margin-top:56px" data-de="Oder gib es ihr dauerhaft mit">Or teach it for good</h3>
+    <p data-de="Als Skill weiß deine KI von selbst, wann GEM passt und wie man es schreibt.">As a skill, your AI knows by itself when GEM fits and how to write it.</p>
+    <div gem="tabs">
+      <section aria-label="Claude Code"><pre><code>claude plugin marketplace add DesignStraub/gem-css
+claude plugin install gem-css@gem-css</code></pre></section>
+      <section aria-label="Cursor, Codex, Copilot"><pre><code>npx skills add DesignStraub/gem-css</code></pre></section>
     </div>
   </section>
 </main>
