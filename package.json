@@ -1,6 +1,6 @@
 {
   "name": "gem-css",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "A black and white web framework with one rhythm. One script, plain HTML, seven attributes.",
   "license": "MIT",
   "type": "module",

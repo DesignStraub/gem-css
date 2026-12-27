@@ -3,7 +3,7 @@ name: gem-css
 description: Build or edit web pages with GEM CSS, a black and white CSS framework that needs one script tag and plain HTML. Use when a page loads gem.js or has gem="…" attributes, when the user mentions GEM CSS, or when they want a calm, minimal, monochrome landing page, portfolio, docs or project page without a build step.
 license: MIT
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
   homepage: https://designstraub.github.io/gem-css/
 ---
 
@@ -16,7 +16,7 @@ Read [references/reference.md](references/reference.md) before you write HTML. I
 If the project already uses another CSS framework, ask before adding GEM next to it.
 
 ## Rules
-1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.8.0/dist/gem.js"></script>
+1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.9.0/dist/gem.js"></script>
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
 3. Use only these seven attributes: gem, icon, badge, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
@@ -45,7 +45,7 @@ If the project already uses another CSS framework, ask before adding GEM next to
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Title</title>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.8.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.9.0/dist/gem.js"></script>
 </head>
 <body>
   <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>

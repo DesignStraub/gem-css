@@ -28,6 +28,10 @@ const words = {
   en: { menu: 'Menu', theme: 'Switch light and dark', copy: 'Copy', copied: 'Copied', back: 'Back', next: 'Next', top: 'Back to top', news: 'new', less: 'Less', more: 'More', show: 'Show password', remove: 'Remove', close: 'Close', search: 'Search', none: 'Nothing found', compare: 'Move the dividing line', days: 'days', hours: 'hours', minutes: 'min', seconds: 'sec', month: 'Next month', before: 'Previous month' },
   de: { menu: 'Menü', theme: 'Hell und dunkel wechseln', copy: 'Kopieren', copied: 'Kopiert', back: 'Zurück', next: 'Weiter', top: 'Nach oben', news: 'neu', less: 'Weniger', more: 'Mehr', show: 'Passwort zeigen', remove: 'Entfernen', close: 'Schließen', search: 'Suchen', none: 'Nichts gefunden', compare: 'Trennlinie verschieben', days: 'Tage', hours: 'Std.', minutes: 'Min.', seconds: 'Sek.', month: 'Nächster Monat', before: 'Voriger Monat' },
 }
+/* a label GEM sets itself; it follows when the page changes its language */
+const call = (el, key) => { el.dataset.say = key; el.setAttribute('aria-label', say(key)); return el }
+doc.addEventListener('gem:lang', () => { $$('[data-say]').forEach(el => call(el, el.dataset.say)); $$('[data-b]').forEach(news) })
+new MutationObserver(() => doc.dispatchEvent(new Event('gem:lang'))).observe(root, { attributes: true, attributeFilter: ['lang'] })
 const say = k => (words[(root.lang || 'en').slice(0, 2)] || words.en)[k] || words.en[k]
 const still = () => root.getAttribute('motion') === 'none' || matchMedia('(prefers-reduced-motion: reduce)').matches
 const ms = name => { // resolves the calc() durations of the rhythm
@@ -60,14 +64,15 @@ function badge(el) {
   const text = v == null || v === '0' ? null : v > 99 ? '99+' : v
   if (old && old.textContent === text && !old.nextSibling) return
   old && old.remove()
-  if (text == null) { if (el.dataset.b) { el.removeAttribute('aria-description'); delete el.dataset.b }; return }
+  if (text == null) { if (el.hasAttribute('data-b')) { el.removeAttribute('aria-description'); delete el.dataset.b }; return }
   const b = make('<span class="gem-b" aria-hidden="true"></span>'); b.textContent = text; el.append(b)
-  el.dataset.b = 1; el.setAttribute('aria-description', (text + ' ' + say('news')).trim()) // read out after the name
+  el.dataset.b = text; news(el)
 }
+function news(el) { el.setAttribute('aria-description', (el.dataset.b + ' ' + say('news')).trim()) } // read out after the name
 
 /* ---------- components ---------- */
 let uid = 0
-const tool = (name, label, more = '') => { const b = make(`<button type="button" gem="quiet" icon="${name}" aria-label="${say(label)}" ${more}></button>`); icon(b); return b }
+const tool = (name, label, more = '') => { const b = make(`<button type="button" gem="quiet" icon="${name}" ${more}></button>`); icon(b); return call(b, label) }
 const tell = el => ['input', 'change'].forEach(n => el.dispatchEvent(new Event(n, { bubbles: true })))
 // "1.200", "1,200", "3,5 %" and "€ 40" are numbers, "Room 4" is not
 const num = s => {
@@ -162,8 +167,8 @@ const build = {
   },
   bar(el) {
     const nav = el.querySelector('nav'); if (!nav) return
-    const b = make(`<button class="gem-menu" gem="quiet" icon="menu" aria-expanded="false" aria-controls="${id(nav)}" aria-label="${say('menu')}"></button>`)
-    icon(b); el.append(b)
+    const b = make(`<button class="gem-menu" gem="quiet" icon="menu" aria-expanded="false" aria-controls="${id(nav)}"></button>`)
+    icon(b); call(b, 'menu'); el.append(b)
     const set = open => { b.setAttribute('aria-expanded', open); nav.toggleAttribute('data-open', open) }
     b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'))
     nav.addEventListener('click', e => e.target.closest('a') && set(false))
@@ -197,8 +202,8 @@ const build = {
     track.append(...el.children)
     const steer = make('<div class="gem-steer"></div>')
     for (const [dir, name, key] of [[-1, 'arrow-left', 'back'], [1, 'arrow-right', 'next']]) {
-      const b = make(`<button type="button" gem="ghost" icon="${name}" aria-label="${say(key)}"></button>`)
-      icon(b); steer.append(b)
+      const b = make(`<button type="button" gem="ghost" icon="${name}"></button>`)
+      icon(b); call(b, key); steer.append(b)
       b.addEventListener('click', () => track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 20), behavior: still() ? 'auto' : 'smooth' }))
     }
     const edge = () => {
@@ -210,7 +215,7 @@ const build = {
     el.append(track, steer)
   },
   top(el) {
-    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', say('top'))
+    if (!el.hasAttribute('aria-label')) call(el, 'top')
     el.append(make('<svg class="gem-ring" viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="21"/></svg>'))
     if (!el.hasAttribute('icon')) { el.setAttribute('icon', 'arrow-up'); icon(el) }
     el.addEventListener('click', () => scrollTo({ top: 0, behavior: still() ? 'auto' : 'smooth' }))
@@ -255,7 +260,7 @@ const build = {
     const draw = say => {
       $$(':scope > .gem-tag', el).forEach(b => b.remove())
       for (const text of list) {
-        const b = tool('close', 'remove'); b.className = 'gem-tag'; b.setAttribute('aria-label', `${b.getAttribute('aria-label')}: ${text}`); b.append(text); icon(b); el.append(b)
+        const b = tool('close', 'remove'); b.className = 'gem-tag'; delete b.dataset.say; b.setAttribute('aria-label', `${b.getAttribute('aria-label')}: ${text}`); b.append(text); icon(b); el.append(b)
         b.addEventListener('click', () => { list = list.filter(x => x !== text); draw(true); entry.focus() })
       }
       store.value = list.join(', '); if (say) tell(store)
@@ -267,7 +272,7 @@ const build = {
       if (e.key === 'Backspace' && !entry.value && list.length) { list.pop(); draw(true) }
     })
     entry.addEventListener('blur', take)
-    el.addEventListener('click', e => e.target === el && entry.focus()); draw()
+    el.addEventListener('click', e => e.target === el && entry.focus()); doc.addEventListener('gem:lang', () => draw()); draw()
   },
   side(el) { // marks the section you are reading
     const links = () => $$('a[href^="#"]', el).map(a => [a, doc.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(x => x[1])
@@ -313,7 +318,7 @@ const build = {
     b.addEventListener('click', () => { el.hidden = true; key && store.set(key, 1) })
   },
   compare(el) {
-    const r = make(`<input type="range" value="50" aria-label="${say('compare')}">`)
+    const r = make(`<input type="range" value="50">`); call(r, 'compare')
     r.addEventListener('input', () => el.style.setProperty('--at', r.value + '%')); el.append(r)
   },
   gallery(el) {
@@ -369,13 +374,17 @@ doc.addEventListener('keydown', e => { // Cmd or Ctrl and K opens the first pale
 
 const base = {
   'pre:has(> code)'(el) {
-    const b = make(`<button type="button" class="gem-copy" icon="copy" aria-label="${say('copy')}"></button>`)
-    icon(b); el.append(b)
+    const b = make(`<button type="button" class="gem-copy" icon="copy"></button>`)
+    icon(b); call(b, 'copy'); el.append(b)
     b.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(el.querySelector('code').textContent) } catch { return }
       b.setAttribute('icon', 'check'); icon(b); b.setAttribute('data-play', ''); toast(say('copied'))
       setTimeout(() => { b.setAttribute('icon', 'copy'); b.removeAttribute('data-play'); icon(b) }, 1600)
     })
+  },
+  table(el) { // scrolls sideways only when it does not fit
+    if (!el.parentElement) return
+    new ResizeObserver(() => { el.removeAttribute('data-wide'); el.toggleAttribute('data-wide', el.offsetWidth > el.parentElement.clientWidth + 1) }).observe(el.parentElement)
   },
   'summary:not([icon])'(el) { el.setAttribute('icon', 'plus'); icon(el) },
   '[gem=field] > input[type=password]'(el) {
@@ -623,6 +632,7 @@ function check(scope = doc) {
   }
   $$('[gem=compare]', scope).forEach(el => el.children.length === 3 || add(el, 'gem="compare" needs exactly two children', 'Put two images or two blocks inside'))
   $$('[gem=flow][badge], input[badge], img[badge]', scope).forEach(el => add(el, 'badge does not work here', 'Use it on a button, link, tab section, avatar, card, list item or heading'))
+  $$('[badge]', scope).forEach(el => /^(\d+\+?)?$/.test(el.getAttribute('badge')) || add(el, `badge="${el.getAttribute('badge')}" is not a number`, 'badge counts. For a word use <span gem="badge">New</span> inside'))
   const named = el => ownText(el) || el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.title || el.querySelector('img[alt]:not([alt=""])')
   $$('button, a[href]', scope).forEach(el => named(el) || add(el, 'This control has no name', 'Add text or aria-label="…"'))
   $$('img:not([alt])', scope).forEach(el => add(el, 'Image without alt', 'Add alt="…", or alt="" if it is decoration'))

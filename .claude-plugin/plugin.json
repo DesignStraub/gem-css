@@ -1,6 +1,6 @@
 {
   "name": "gem-css",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Write web pages with GEM CSS, a black and white CSS framework: one script tag, plain HTML, moving icons.",
   "author": {
     "name": "OneHumanity Labs",

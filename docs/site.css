@@ -7,7 +7,7 @@
 
 .six dt { font-family: var(--mono); font-size: 17px; }
 .six { display: grid; gap: 0; }
-.six > div { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.six > div { display: grid; grid-template-columns: clamp(76px, 18vw, 200px) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .six dd { margin: 0; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; }
 .wall .ic { width: 100%; aspect-ratio: 1; border-radius: var(--r); display: grid; place-content: center; justify-items: center; padding: 0; gap: 10px; }

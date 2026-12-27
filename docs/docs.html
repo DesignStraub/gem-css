@@ -13,7 +13,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="The whole of GEM CSS for AIs">
 <meta property="og:title" content="GEM CSS docs">
 <meta property="og:description" content="GEM CSS is a black and white CSS framework for web pages: one script tag, plain HTML, seven attributes, moving icons, light and dark by itself. No build step, no class names.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"GEM CSS","alternateName":"gem-css","description":"GEM CSS is a black and white CSS framework for web pages: one script tag, plain HTML, seven attributes, moving icons, light and dark by itself. No build step, no class names.","url":"https://designstraub.github.io/gem-css/","codeRepository":"https://github.com/DesignStraub/gem-css","license":"https://opensource.org/license/mit","programmingLanguage":["CSS","JavaScript","HTML"],"version":"0.8.0","author":{"@type":"Organization","name":"OneHumanity Labs","url":"https://oneplanetonehumanity.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"GEM CSS","alternateName":"gem-css","description":"GEM CSS is a black and white CSS framework for web pages: one script tag, plain HTML, seven attributes, moving icons, light and dark by itself. No build step, no class names.","url":"https://designstraub.github.io/gem-css/","codeRepository":"https://github.com/DesignStraub/gem-css","license":"https://opensource.org/license/mit","programmingLanguage":["CSS","JavaScript","HTML"],"version":"0.9.0","author":{"@type":"Organization","name":"OneHumanity Labs","url":"https://oneplanetonehumanity.com/"}}</script>
 </head>
 <body>
 <header gem="bar">
@@ -30,7 +30,7 @@
 <div>
   <section id="start"><h1 data-de="Doku">Docs</h1>
     <p data-de="Setze das Skript als Erstes in den <code>&amp;lt;head&amp;gt;</code>, ohne <code>defer</code>. So ist die Seite schon beim ersten Bild gestaltet. Es wiegt etwa 38 KB (gzip) und lädt nichts nach.">Put the script first in <code>&lt;head&gt;</code>, without <code>defer</code>, so the page is styled from its first frame. It weighs about 38 KB gzipped and loads nothing else.</p>
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.8.0/dist/gem.js"&gt;&lt;/script&gt;</code></pre>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.9.0/dist/gem.js"&gt;&lt;/script&gt;</code></pre>
     <div gem="note" icon="info"><b data-de="GEM braucht JavaScript">GEM needs JavaScript</b><p data-de="Styles, Icons und Verhalten stecken in einer Datei. Ohne JavaScript bleibt schlichtes, lesbares HTML.">Styles, icons and behaviour live in one file. Without JavaScript, plain readable HTML remains.</p></div>
   </section>
   <section id="modes"><h2 data-de="Hell und Dunkel">Light and dark</h2>
@@ -190,7 +190,7 @@ GEM.theme('auto')  // back to the system</code></pre>
 &lt;button disabled&gt;Disabled&lt;/button&gt;
 &lt;button aria-busy="true"&gt;Saving&lt;/button&gt;</code></pre></article>
 <article class="ex" id="gem-flow">
-<div><h3><span data-de="Hauptbutton">Main button</span> <code>gem="flow"</code></h3><p data-de="Der Signatur-Button. Beide Töne zugleich, geteilt durch die Welle des Zeichens, und der Text ist immer das Gegenteil von dem, was hinter ihm liegt. Einmal pro Seite, für das Wichtigste.">The signature button. Both tones at once, divided by the wave of the sign, and the text is always the opposite of what lies behind it. Use it once per page, for the one thing that matters most.</p></div>
+<div><h3><span data-de="Hauptbutton">Main button</span> <code>gem="flow"</code></h3><p data-de="Der Signatur-Button. Beide Töne zugleich, geteilt durch eine Welle, und der Text ist immer das Gegenteil von dem, was hinter ihm liegt. Einmal pro Seite, für das Wichtigste.">The signature button. Both tones at once, divided by a wave, and the text is always the opposite of what lies behind it. Use it once per page, for the one thing that matters most.</p></div>
 <div class="demo"><button gem="flow">Find your balance</button>
 <button gem="flow" aria-pressed="true">Filled</button></div>
 <pre><code>&lt;button gem="flow"&gt;Find your balance&lt;/button&gt;
@@ -320,7 +320,7 @@ GEM.theme('auto')  // back to the system</code></pre>
   &lt;label&gt;&lt;input type="radio" name="view"&gt; Month&lt;/label&gt;
 &lt;/fieldset&gt;</code></pre></article>
 <article class="ex">
-<div><h3><span data-de="Regler, Fortschritt, Datei">Range, progress, file</span></h3><p data-de="Regler, Fortschritt und Datei.">Range, progress and file.</p></div>
+<div><h3><span data-de="Regler, Fortschritt, Datei">Range, progress, file</span></h3><p data-de="Ein Wert zum Ziehen, der Stand einer Sache und ein einfaches Dateifeld.">A value to drag, how far something has come, and a plain file field.</p></div>
 <div class="demo"><label>Volume <input type="range" value="40"></label>
 <label>Upload <progress value="65" max="100"></progress></label>
 <label>File <input type="file"></label></div>
@@ -370,7 +370,7 @@ GEM.theme('auto')  // back to the system</code></pre>
   &lt;div gem="card"&gt;Picture on the other.&lt;/div&gt;
 &lt;/div&gt;</code></pre></article>
 <article class="ex" id="gem-cover">
-<div><h3><span data-de="Auftakt nur mit Überschrift">Opening, headline only</span> <code>gem="cover"</code></h3><p data-de="Der Anfang einer Seite, wenn nur die Überschrift sprechen soll. Dahinter steht das Zeichen. Zwei bis fünf Wörter genügen.">The start of a page when the headline alone should speak. The sign turns behind it. Keep it to two to five words.</p></div>
+<div><h3><span data-de="Auftakt nur mit Überschrift">Opening, headline only</span> <code>gem="cover"</code></h3><p data-de="Der Anfang einer Seite, wenn nur die Überschrift sprechen soll. Dahinter wiegt sich ein geschliffener Stein. Zwei bis fünf Wörter genügen.">The start of a page when the headline alone should speak. A cut gem sways behind it. Keep it to two to five words.</p></div>
 <div class="demo"><div gem="cover" style="--tall:460px"><h2>Two tones, one rhythm.</h2></div></div>
 <pre><code>&lt;div gem="cover" style="--tall:460px"&gt;&lt;h2&gt;Two tones, one rhythm.&lt;/h2&gt;&lt;/div&gt;</code></pre></article>
 <article class="ex" id="gem-hero">
@@ -490,7 +490,7 @@ GEM.theme('auto')  // back to the system</code></pre>
   &lt;li aria-current="page"&gt;GEM&lt;/li&gt;
 &lt;/ol&gt;&lt;/nav&gt;</code></pre></article>
 <article class="ex" id="gem-pages">
-<div><h3><span data-de="Seitenzahlen">Page numbers</span> <code>gem="pages"</code></h3><p data-de="Seitenzahlen.">Page numbers.</p></div>
+<div><h3><span data-de="Seitenzahlen">Page numbers</span> <code>gem="pages"</code></h3><p data-de="Für Listen, die über mehrere Seiten gehen. <code>aria-current=&quot;page&quot;</code> markiert die offene.">For lists that go on over several pages. <code>aria-current="page"</code> marks the open one.</p></div>
 <div class="demo"><nav gem="pages" aria-label="Pages">
   <a href="#navigation">1</a>
   <a href="#navigation" aria-current="page">2</a>
@@ -517,12 +517,10 @@ GEM.theme('auto')  // back to the system</code></pre>
 &lt;/div&gt;</code></pre></article>
 <article class="ex" id="gem-badge">
 <div><h3><span data-de="Marke, gefüllt">Label, filled</span> <code>gem="badge"</code></h3><p data-de="Eine gefüllte Marke, zum Beispiel neben einer Überschrift. Für Zahlen an Buttons gibt es das Attribut <code>badge</code>.">A solid label, for example next to a heading. For numbers on buttons use the <code>badge</code> attribute.</p></div>
-<div class="demo"><h3>Pro plan <span gem="badge">New</span></h3>
-<span gem="badge" icon="star">Top</span></div>
-<pre><code>&lt;h3&gt;Pro plan &lt;span gem="badge"&gt;New&lt;/span&gt;&lt;/h3&gt;
-&lt;span gem="badge" icon="star"&gt;Top&lt;/span&gt;</code></pre></article>
+<div class="demo"><h3>Pro plan <span gem="badge">New</span> <span gem="badge" icon="star">Top</span></h3></div>
+<pre><code>&lt;h3&gt;Pro plan &lt;span gem="badge"&gt;New&lt;/span&gt; &lt;span gem="badge" icon="star"&gt;Top&lt;/span&gt;&lt;/h3&gt;</code></pre></article>
 <article class="ex" id="gem-chip">
-<div><h3><span data-de="Marke mit Umriss">Label, outlined</span> <code>gem="chip"</code></h3><p data-de="Eine kleine Marke mit Umriss.">A small outlined label.</p></div>
+<div><h3><span data-de="Marke mit Umriss">Label, outlined</span> <code>gem="chip"</code></h3><p data-de="Die leisere Marke, zum Beispiel für einen Zustand.">The quieter label, for example for a state.</p></div>
 <div class="demo"><span gem="chip">New</span>
 <span gem="chip" icon="check">Tested</span></div>
 <pre><code>&lt;span gem="chip"&gt;New&lt;/span&gt;
@@ -568,12 +566,12 @@ GEM.theme('auto')  // back to the system</code></pre>
 <div class="demo"><ul gem="list">
   <li icon="bell">Notifications <input type="checkbox" gem="switch" aria-label="Notifications" checked></li>
   <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
-  <li icon="mail">Messages <span gem="badge">5</span></li>
+  <li icon="mail" badge="5">Messages</li>
 </ul></div>
 <pre><code>&lt;ul gem="list"&gt;
   &lt;li icon="bell"&gt;Notifications &lt;input type="checkbox" gem="switch" aria-label="Notifications" checked&gt;&lt;/li&gt;
   &lt;li icon="lock"&gt;Privacy &lt;button gem="quiet" icon="chevron-right" aria-label="Open privacy"&gt;&lt;/button&gt;&lt;/li&gt;
-  &lt;li icon="mail"&gt;Messages &lt;span gem="badge"&gt;5&lt;/span&gt;&lt;/li&gt;
+  &lt;li icon="mail" badge="5"&gt;Messages&lt;/li&gt;
 &lt;/ul&gt;</code></pre></article>
 <article class="ex" id="gem-stone">
 <div><h3><span data-de="3D-Edelstein">3D stone</span> <code>gem="stone"</code></h3><p data-de="Ein Schmuckstück in echtem 3D, für neben einen Text. Ziehen dreht es, Antippen lässt es zerspringen, dann fügt es sich wieder zusammen. <code>--size</code> setzt die Breite.">A decoration in real 3D, for next to a text. Drag to spin it, tap to break it, and it pulls itself together again. <code>--size</code> sets its width.</p></div>
@@ -785,8 +783,8 @@ GEM.theme('auto')  // back to the system</code></pre>
 &lt;button onclick="GEM.toast('Saved', { icon: 'check' })"&gt;Show toast&lt;/button&gt;</code></pre></article>
 <article class="ex" id="gem-banner">
 <div><h3><span data-de="Ankündigung">Announcement</span> <code>gem="banner"</code></h3><p data-de="Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.">A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.</p></div>
-<div class="demo"><div gem="banner" icon="spark"><p>Version 0.7 is here. <a href="#content">See what is new</a></p></div></div>
-<pre><code>&lt;div gem="banner" icon="spark"&gt;&lt;p&gt;Version 0.7 is here. &lt;a href="#content"&gt;See what is new&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</code></pre></article>
+<div class="demo"><div gem="banner" icon="spark"><p>A new version is here. <a href="#content">See what has changed</a></p></div></div>
+<pre><code>&lt;div gem="banner" icon="spark"&gt;&lt;p&gt;A new version is here. &lt;a href="#content"&gt;See what has changed&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</code></pre></article>
 <article class="ex" id="gem-loader">
 <div><h3><span data-de="Laden">Loading</span> <code>gem="loader"</code></h3><p data-de="Warten. Inhalt, der noch lädt, bekommt <code>aria-busy=&quot;true&quot;</code>.">Waiting. For content that is still loading, put <code>aria-busy="true"</code> on it.</p></div>
 <div class="demo"><span gem="loader">Loading</span>
@@ -816,7 +814,7 @@ GEM.svg('heart')    // the raw SVG</code></pre>
   </section>
 </div></div>
 </main>
-<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS 0.8.0, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
+<footer><div gem="row" style="justify-content:space-between"><span>GEM CSS 0.9.0, MIT. <span data-de="Ein Projekt von">A project by</span> <a href="https://oneplanetonehumanity.com/">OneHumanity Labs</a></span><button id="calm" gem="quiet" icon="lotus" aria-pressed="false"><span data-de="Bewegung anhalten">Stop all motion</span></button></div></footer>
 <button gem="top"></button>
 </body>
 </html>

@@ -81,7 +81,7 @@ export const groups = [ // [name, allowed elements (selector, '' = any), English
 <button icon="bell" aria-label="Notifications"></button>
 <button disabled>Disabled</button>
 <button aria-busy="true">Saving</button>`],
-    ['flow', 'button, a', 'The signature button. Both tones at once, divided by the wave of the sign, and the text is always the opposite of what lies behind it. Use it once per page, for the one thing that matters most.', 'Der Signatur-Button. Beide Töne zugleich, geteilt durch die Welle des Zeichens, und der Text ist immer das Gegenteil von dem, was hinter ihm liegt. Einmal pro Seite, für das Wichtigste.', `<button gem="flow">Find your balance</button>
+    ['flow', 'button, a', 'The signature button. Both tones at once, divided by a wave, and the text is always the opposite of what lies behind it. Use it once per page, for the one thing that matters most.', 'Der Signatur-Button. Beide Töne zugleich, geteilt durch eine Welle, und der Text ist immer das Gegenteil von dem, was hinter ihm liegt. Einmal pro Seite, für das Wichtigste.', `<button gem="flow">Find your balance</button>
 <button gem="flow" aria-pressed="true">Filled</button>`],
     ['ghost', 'button, a', 'Outline only, for the second choice.', 'Nur Umriss, für die zweite Wahl.', `<button gem="ghost">Cancel</button>`],
     ['quiet', 'button, a', 'No outline, for toolbars.', 'Ohne Umriss, für Werkzeugleisten.', `<button gem="quiet" icon="edit">Edit</button>
@@ -129,7 +129,7 @@ export const groups = [ // [name, allowed elements (selector, '' = any), English
   <label><input type="radio" name="view"> Week</label>
   <label><input type="radio" name="view"> Month</label>
 </fieldset>`],
-    ['', '', 'Range, progress and file.', 'Regler, Fortschritt und Datei.', `<label>Volume <input type="range" value="40"></label>
+    ['', '', 'A value to drag, how far something has come, and a plain file field.', 'Ein Wert zum Ziehen, der Stand einer Sache und ein einfaches Dateifeld.', `<label>Volume <input type="range" value="40"></label>
 <label>Upload <progress value="65" max="100"></progress></label>
 <label>File <input type="file"></label>`],
   ] },
@@ -151,7 +151,7 @@ export const groups = [ // [name, allowed elements (selector, '' = any), English
   <div><h3>Left</h3><p>Text on one side.</p></div>
   <div gem="card">Picture on the other.</div>
 </div>`],
-    ['cover', '', 'The start of a page when the headline alone should speak. The sign turns behind it. Keep it to two to five words.', 'Der Anfang einer Seite, wenn nur die Überschrift sprechen soll. Dahinter steht das Zeichen. Zwei bis fünf Wörter genügen.', `<div gem="cover" style="--tall:460px"><h2>Two tones, one rhythm.</h2></div>`],
+    ['cover', '', 'The start of a page when the headline alone should speak. A cut gem sways behind it. Keep it to two to five words.', 'Der Anfang einer Seite, wenn nur die Überschrift sprechen soll. Dahinter wiegt sich ein geschliffener Stein. Zwei bis fünf Wörter genügen.', `<div gem="cover" style="--tall:460px"><h2>Two tones, one rhythm.</h2></div>`],
     ['hero', '', 'The start of a page: one sentence, one explanation, one button. Everything is centred.', 'Der Anfang einer Seite: ein Satz, eine Erklärung, ein Button. Alles steht in der Mitte.', `<div gem="hero" style="min-height:300px">
   <h2>One clear sentence</h2>
   <p>And one that explains it.</p>
@@ -203,7 +203,7 @@ export const groups = [ // [name, allowed elements (selector, '' = any), English
   <li><a href="#navigation">Projects</a></li>
   <li aria-current="page">GEM</li>
 </ol></nav>`],
-    ['pages', 'nav', 'Page numbers.', 'Seitenzahlen.', `<nav gem="pages" aria-label="Pages">
+    ['pages', 'nav', 'For lists that go on over several pages. <code>aria-current="page"</code> marks the open one.', 'Für Listen, die über mehrere Seiten gehen. <code>aria-current="page"</code> markiert die offene.', `<nav gem="pages" aria-label="Pages">
   <a href="#navigation">1</a>
   <a href="#navigation" aria-current="page">2</a>
   <a href="#navigation">3</a>
@@ -215,9 +215,8 @@ export const groups = [ // [name, allowed elements (selector, '' = any), English
   <a gem="card" href="#content" icon="leaf"><h3>Grow</h3><p>The whole card is a link.</p></a>
   <div gem="card" icon="mountain"><h3>Rest</h3><p>This one just sits there.</p></div>
 </div>`],
-    ['badge', '', 'A solid label, for example next to a heading. For numbers on buttons use the <code>badge</code> attribute.', 'Eine gefüllte Marke, zum Beispiel neben einer Überschrift. Für Zahlen an Buttons gibt es das Attribut <code>badge</code>.', `<h3>Pro plan <span gem="badge">New</span></h3>
-<span gem="badge" icon="star">Top</span>`],
-    ['chip', '', 'A small outlined label.', 'Eine kleine Marke mit Umriss.', `<span gem="chip">New</span>
+    ['badge', '', 'A solid label, for example next to a heading. For numbers on buttons use the <code>badge</code> attribute.', 'Eine gefüllte Marke, zum Beispiel neben einer Überschrift. Für Zahlen an Buttons gibt es das Attribut <code>badge</code>.', `<h3>Pro plan <span gem="badge">New</span> <span gem="badge" icon="star">Top</span></h3>`],
+    ['chip', '', 'The quieter label, for example for a state.', 'Die leisere Marke, zum Beispiel für einen Zustand.', `<span gem="chip">New</span>
 <span gem="chip" icon="check">Tested</span>`],
     ['note', '', 'A hint inside a text that readers should not miss.', 'Ein Hinweis im Text, den man nicht übersehen soll.', `<div gem="note" icon="info"><b>Good to know</b><p>Notes keep their icon on the left.</p></div>`],
     ['stat', '', 'One number, large.', 'Eine große Zahl.', `<div gem="grid" style="--min:120px">
@@ -235,7 +234,7 @@ export const groups = [ // [name, allowed elements (selector, '' = any), English
     ['list', 'ul, ol', 'Rows with an icon in front and something at the end.', 'Zeilen mit Icon vorn und etwas am Ende.', `<ul gem="list">
   <li icon="bell">Notifications <input type="checkbox" gem="switch" aria-label="Notifications" checked></li>
   <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
-  <li icon="mail">Messages <span gem="badge">5</span></li>
+  <li icon="mail" badge="5">Messages</li>
 </ul>`],
     ['stone', '', 'A decoration in real 3D, for next to a text. Drag to spin it, tap to break it, and it pulls itself together again. <code>--size</code> sets its width.', 'Ein Schmuckstück in echtem 3D, für neben einen Text. Ziehen dreht es, Antippen lässt es zerspringen, dann fügt es sich wieder zusammen. <code>--size</code> setzt die Breite.', `<div gem="stone" aria-label="A cut stone"></div>`],
     ['pile', '', 'Cards that lie down on each other while you scroll, for three to five points of one story.', 'Karten, die sich beim Scrollen übereinanderlegen, für drei bis fünf Punkte einer Geschichte.', `<div gem="pile">
@@ -323,7 +322,7 @@ export const groups = [ // [name, allowed elements (selector, '' = any), English
 </dialog>`],
     ['', '', 'Tooltip with <code>tip</code>, short message with <code>GEM.toast()</code>.', 'Tooltip mit <code>tip</code>, kurze Meldung mit <code>GEM.toast()</code>.', `<button gem="ghost" tip="I am a tooltip">Point at me</button>
 <button onclick="GEM.toast('Saved', { icon: 'check' })">Show toast</button>`],
-    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>Version 0.7 is here. <a href="#content">See what is new</a></p></div>`],
+    ['banner', '', 'A line at the very top of the page, before the <code>bar</code>. Visitors can close it. With an <code>id</code> it stays closed.', 'Eine Zeile ganz oben, noch vor der <code>bar</code>. Besucher können sie schließen. Mit einer <code>id</code> bleibt sie zu.', `<div gem="banner" icon="spark"><p>A new version is here. <a href="#content">See what has changed</a></p></div>`],
     ['loader', '', 'Waiting. For content that is still loading, put <code>aria-busy="true"</code> on it.', 'Warten. Inhalt, der noch lädt, bekommt <code>aria-busy="true"</code>.', `<span gem="loader">Loading</span>
 <p aria-busy="true">This text is still loading.</p>`],
   ] },

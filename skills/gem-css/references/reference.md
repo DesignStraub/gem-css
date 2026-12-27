@@ -1,4 +1,4 @@
-# GEM CSS 0.8.0
+# GEM CSS 0.9.0
 
 > GEM CSS is a black and white CSS framework for web pages: one script tag, plain HTML, seven attributes, moving icons, light and dark by itself. No build step, no class names.
 
@@ -8,7 +8,7 @@ Good for landing pages, portfolios, docs, project pages and small tools. Not for
 - [Source on GitHub](https://github.com/DesignStraub/gem-css): MIT
 
 ## Rules
-1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.8.0/dist/gem.js"></script>
+1. Put this first in <head>, without defer or async: <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.9.0/dist/gem.js"></script>
 2. Write semantic HTML. button, input, table, details, dialog, blockquote and so on are styled without any attribute.
 3. Use only these seven attributes: gem, icon, badge, motion, tone, tip, and the native aria-* states. Do not invent class names or values.
 4. Page skeleton: <body><header gem="bar">…</header><main><section>…</section></main><footer>…</footer></body>. Sections run full width and centre their content; do not add wrapper divs.
@@ -37,7 +37,7 @@ Good for landing pages, portfolios, docs, project pages and small tools. Not for
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Title</title>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.8.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.9.0/dist/gem.js"></script>
 </head>
 <body>
   <header gem="bar"><a href="/" icon="gem">Name</a><nav><a href="#work">Work</a></nav><button gem="theme"></button></header>
@@ -206,7 +206,7 @@ Button: A plain button is already finished: on hover or tap the opposite tone fl
 <button aria-busy="true">Saving</button>
 ```
 
-Main button, gem="flow" (only on button, a): The signature button. Both tones at once, divided by the wave of the sign, and the text is always the opposite of what lies behind it. Use it once per page, for the one thing that matters most.
+Main button, gem="flow" (only on button, a): The signature button. Both tones at once, divided by a wave, and the text is always the opposite of what lies behind it. Use it once per page, for the one thing that matters most.
 ```html
 <button gem="flow">Find your balance</button>
 <button gem="flow" aria-pressed="true">Filled</button>
@@ -329,7 +329,7 @@ Choice, gem="choice" (only on fieldset): A few options side by side.
 </fieldset>
 ```
 
-Range, progress, file: Range, progress and file.
+Range, progress, file: A value to drag, how far something has come, and a plain file field.
 ```html
 <label>Volume <input type="range" value="40"></label>
 <label>Upload <progress value="65" max="100"></progress></label>
@@ -370,7 +370,7 @@ Two halves, gem="split": Two halves, stacked on phones.
 </div>
 ```
 
-Opening, headline only, gem="cover": The start of a page when the headline alone should speak. The sign turns behind it. Keep it to two to five words.
+Opening, headline only, gem="cover": The start of a page when the headline alone should speak. A cut gem sways behind it. Keep it to two to five words.
 ```html
 <div gem="cover" style="--tall:460px"><h2>Two tones, one rhythm.</h2></div>
 ```
@@ -461,7 +461,7 @@ Breadcrumbs, gem="path" (only on nav): Shows where a page lies and leads back up
 </ol></nav>
 ```
 
-Page numbers, gem="pages" (only on nav): Page numbers.
+Page numbers, gem="pages" (only on nav): For lists that go on over several pages. `aria-current="page"` marks the open one.
 ```html
 <nav gem="pages" aria-label="Pages">
   <a href="#navigation">1</a>
@@ -486,11 +486,10 @@ Card, gem="card": One thing with a title and a text. Put it on a link and the wh
 
 Label, filled, gem="badge": A solid label, for example next to a heading. For numbers on buttons use the `badge` attribute.
 ```html
-<h3>Pro plan <span gem="badge">New</span></h3>
-<span gem="badge" icon="star">Top</span>
+<h3>Pro plan <span gem="badge">New</span> <span gem="badge" icon="star">Top</span></h3>
 ```
 
-Label, outlined, gem="chip": A small outlined label.
+Label, outlined, gem="chip": The quieter label, for example for a state.
 ```html
 <span gem="chip">New</span>
 <span gem="chip" icon="check">Tested</span>
@@ -534,7 +533,7 @@ List, gem="list" (only on ul, ol): Rows with an icon in front and something at t
 <ul gem="list">
   <li icon="bell">Notifications <input type="checkbox" gem="switch" aria-label="Notifications" checked></li>
   <li icon="lock">Privacy <button gem="quiet" icon="chevron-right" aria-label="Open privacy"></button></li>
-  <li icon="mail">Messages <span gem="badge">5</span></li>
+  <li icon="mail" badge="5">Messages</li>
 </ul>
 ```
 
@@ -705,7 +704,7 @@ Tooltip and message: Tooltip with `tip`, short message with `GEM.toast()`.
 
 Announcement, gem="banner": A line at the very top of the page, before the `bar`. Visitors can close it. With an `id` it stays closed.
 ```html
-<div gem="banner" icon="spark"><p>Version 0.7 is here. <a href="#content">See what is new</a></p></div>
+<div gem="banner" icon="spark"><p>A new version is here. <a href="#content">See what has changed</a></p></div>
 ```
 
 Loading, gem="loader": Waiting. For content that is still loading, put `aria-busy="true"` on it.
@@ -716,7 +715,7 @@ Loading, gem="loader": Waiting. For content that is still loading, put `aria-bus
 
 ## Adjust
 :root { --breath: 8s; --r: 14px; --width: 1120px; --font: …; --ink: …; --paper: … }
-All durations are fractions of --breath. GEM sits in @layer gem, so any normal CSS rule of yours wins.
+--r-lg, --r-sm and --r-xs follow --r; pills such as buttons stay round. All durations are fractions of --breath. GEM sits in @layer gem, so any normal CSS rule of yours wins.
 
 ## JavaScript
 GEM.toast(text, { icon, time }), GEM.theme('yin' | 'yang' | 'auto'), GEM.still(true | false), GEM.check(), GEM.icons, GEM.svg(name)

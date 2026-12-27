@@ -6,7 +6,7 @@ A black and white web framework with one rhythm. One script, plain HTML, seven a
 
 ```html
 <head>
-  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.8.0/dist/gem.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/DesignStraub/gem-css@0.9.0/dist/gem.js"></script>
 </head>
 <body>
   <button gem="flow">Balance</button>
@@ -45,7 +45,7 @@ GEM needs JavaScript: styles, icons and behaviour live in one file. It uses curr
 
 ## Status
 
-0.8.0 is an early version, names may still change. It has been checked on macOS in Chromium, Firefox 162 and WebKit, the engine of Safari 27. iPhone and Android are still untested.
+0.9.0 is an early version, names may still change. It has been checked on macOS in Chromium, Firefox 162 and WebKit, the engine of Safari 27. iPhone and Android are still untested.
 
 ## Develop
 

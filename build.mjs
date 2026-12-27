@@ -113,7 +113,7 @@ ${groups.map(g => `### ${g.en}\n${g.items.map(i => `${i[5]}${i[0] ? `, gem="${i[
 
 ## Adjust
 :root { --breath: 8s; --r: 14px; --width: 1120px; --font: …; --ink: …; --paper: … }
-All durations are fractions of --breath. GEM sits in @layer gem, so any normal CSS rule of yours wins.
+--r-lg, --r-sm and --r-xs follow --r; pills such as buttons stay round. All durations are fractions of --breath. GEM sits in @layer gem, so any normal CSS rule of yours wins.
 
 ## JavaScript
 GEM.toast(text, { icon, time }), GEM.theme('yin' | 'yang' | 'auto'), GEM.still(true | false), GEM.check(), GEM.icons, GEM.svg(name)
